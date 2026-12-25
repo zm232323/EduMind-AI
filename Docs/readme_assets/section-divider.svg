@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" role="img" aria-label="Animated glowing section divider">
+  <defs>
+    <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#4F46E5" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#4CD7F6" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="orbGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divLine)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Gliding Pulses -->
+  <circle cx="600" cy="14" r="4" fill="#4CD7F6" filter="url(#orbGlow)">
+    <animate attributeName="cx" values="600;1100;600" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.95;0.1;0.95" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="600" cy="14" r="4" fill="#A78BFA" filter="url(#orbGlow)">
+    <animate attributeName="cx" values="600;100;600" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.95;0.1;0.95" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Central Node -->
+  <polygon points="600,5 609,14 600,23 591,14" fill="#0D1322" stroke="#4CD7F6" stroke-width="2" filter="url(#orbGlow)">
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+  </polygon>
+</svg>

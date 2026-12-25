@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="EduMind AI 6-Tool Gemini Agent Workflow Diagram">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#121B36"/>
+    </linearGradient>
+    <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#4CD7F6"/>
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="trackTop" d="M 110,235 L 1090,235"/>
+    <path id="loopBack" d="M 1090,322 C 1090,382 110,382 110,322"/>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="426" rx="20" fill="url(#cardBg)" stroke="#334169" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="42" y="44" fill="#4CD7F6" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">AUTONOMOUS MULTI-TOOL LOOP  ·  MAX_AGENT_STEPS = 10</text>
+  <text x="42" y="76" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="800">Gemini Function-Calling Agent Workflow (Not a Plain Chatbot)</text>
+
+  <!-- Gemini Orchestrator Pill -->
+  <rect x="330" y="98" width="540" height="58" rx="14" fill="#172347" stroke="url(#edgeGrad)" stroke-width="2" filter="url(#glowSoft)"/>
+  <circle cx="364" cy="127" r="8" fill="#4CD7F6">
+    <animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="605" y="123" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700">Gemini Function-Calling Orchestrator (google-genai)</text>
+  <text x="605" y="143" text-anchor="middle" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Session-bound student_profile • Pydantic arg validation • Live NDJSON Stream</text>
+
+  <!-- Vertical Connectors from Orchestrator to Pipeline -->
+  <g stroke="#4F46E5" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4">
+    <line x1="600" y1="156" x2="600" y2="188"/>
+    <line x1="115" y1="188" x2="1085" y2="188"/>
+    <line x1="115" y1="188" x2="115" y2="206"/>
+    <line x1="309" y1="188" x2="309" y2="206"/>
+    <line x1="503" y1="188" x2="503" y2="206"/>
+    <line x1="697" y1="188" x2="697" y2="206"/>
+    <line x1="891" y1="188" x2="891" y2="206"/>
+    <line x1="1085" y1="188" x2="1085" y2="206"/>
+  </g>
+
+  <!-- Pipeline Horizontal Track & Loop Return -->
+  <use href="#trackTop" stroke="url(#edgeGrad)" stroke-width="3" stroke-opacity="0.65"/>
+  <use href="#loopBack" fill="none" stroke="#4CD7F6" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="6 6"/>
+  <text x="600" y="395" text-anchor="middle" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="13">
+    Every tool input, output, status, and duration_ms is logged to SQLite (AgentRun &amp; AgentStep) and streamed live to /agent/
+  </text>
+
+  <!-- Animated Signal Packet Moving Across Tools 1 -> 6 -->
+  <circle r="6" fill="#4CD7F6" filter="url(#glowSoft)">
+    <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#trackTop"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#A78BFA" filter="url(#glowSoft)">
+    <animateMotion dur="6s" begin="3s" repeatCount="indefinite"><mpath href="#loopBack"/></animateMotion>
+  </circle>
+
+  <!-- 6 Tool Cards -->
+  <!-- Tool 1 -->
+  <g transform="translate(28, 206)">
+    <rect width="174" height="118" rx="14" fill="#111A36" stroke="#4F46E5" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5;0.5" keyTimes="0;0.08;0.18;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="12" width="54" height="22" rx="11" fill="#312E81"/>
+    <text x="39" y="27" text-anchor="middle" fill="#C7D2FE" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">TOOL 1</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">get_student_</text>
+    <text x="12" y="70" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">performance</text>
+    <text x="12" y="96" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">Records &amp; QuizHistory</text>
+  </g>
+
+  <!-- Tool 2 -->
+  <g transform="translate(222, 206)">
+    <rect width="174" height="118" rx="14" fill="#111A36" stroke="#6366F1" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;0.5;1;0.5;0.5" keyTimes="0;0.16;0.24;0.34;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="12" width="54" height="22" rx="11" fill="#312E81"/>
+    <text x="39" y="27" text-anchor="middle" fill="#C7D2FE" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">TOOL 2</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">predict_perfor-</text>
+    <text x="12" y="70" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">mance_and_risk</text>
+    <text x="12" y="96" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">Scikit-learn .joblib ML</text>
+  </g>
+
+  <!-- Tool 3 -->
+  <g transform="translate(416, 206)">
+    <rect width="174" height="118" rx="14" fill="#111A36" stroke="#7C3AED" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;0.5;1;0.5;0.5" keyTimes="0;0.32;0.41;0.52;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="12" width="54" height="22" rx="11" fill="#4C1D95"/>
+    <text x="39" y="27" text-anchor="middle" fill="#DDD6FE" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">TOOL 3</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">find_weak_</text>
+    <text x="12" y="70" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">topics</text>
+    <text x="12" y="96" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">Accuracy &lt; 80% filter</text>
+  </g>
+
+  <!-- Tool 4 -->
+  <g transform="translate(610, 206)">
+    <rect width="174" height="118" rx="14" fill="#111A36" stroke="#A78BFA" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;0.5;1;0.5;0.5" keyTimes="0;0.50;0.58;0.68;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="12" width="54" height="22" rx="11" fill="#4C1D95"/>
+    <text x="39" y="27" text-anchor="middle" fill="#DDD6FE" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">TOOL 4</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">recommend_</text>
+    <text x="12" y="70" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">resources</text>
+    <text x="12" y="96" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">Curated DB StudyResource</text>
+  </g>
+
+  <!-- Tool 5 -->
+  <g transform="translate(804, 206)">
+    <rect width="174" height="118" rx="14" fill="#111A36" stroke="#06B6D4" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;0.5;1;0.5;0.5" keyTimes="0;0.66;0.75;0.85;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="12" width="54" height="22" rx="11" fill="#164E63"/>
+    <text x="39" y="27" text-anchor="middle" fill="#A5F3FC" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">TOOL 5</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">create_study_</text>
+    <text x="12" y="70" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">plan</text>
+    <text x="12" y="96" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">Recovery vs Enrichment</text>
+  </g>
+
+  <!-- Tool 6 -->
+  <g transform="translate(998, 206)">
+    <rect width="174" height="118" rx="14" fill="#111A36" stroke="#4CD7F6" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.5;0.5;1;0.5" keyTimes="0;0.82;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="12" width="54" height="22" rx="11" fill="#14532D"/>
+    <text x="39" y="27" text-anchor="middle" fill="#BBF7D0" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">TOOL 6</text>
+    <text x="12" y="54" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">save_study_</text>
+    <text x="12" y="70" fill="#F8FAFC" font-family="'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700">plan</text>
+    <text x="12" y="96" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">StudyPlan -> Roadmap</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="Designed and Developed by Zaid Malik">
+  <defs>
+    <linearGradient id="ftrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090E1C"/>
+      <stop offset="50%" stop-color="#0D1322"/>
+      <stop offset="100%" stop-color="#151D3B"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#4CD7F6"/>
+    </linearGradient>
+    <clipPath id="ftrClip">
+      <rect x="2" y="2" width="1196" height="166" rx="18"/>
+    </clipPath>
+    <filter id="ftrGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="166" rx="18" fill="url(#ftrGrad)" stroke="#334169" stroke-width="2"/>
+
+  <!-- Animated Waves Clipped Inside Card -->
+  <g clip-path="url(#ftrClip)">
+    <path d="M -200,130 Q 100,90 400,130 T 1000,130 T 1600,130 L 1600,180 L -200,180 Z" fill="#4F46E5" fill-opacity="0.18">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-300,0;0,0" dur="10s" repeatCount="indefinite"/>
+    </path>
+    <path d="M -200,142 Q 150,108 450,142 T 1050,142 T 1650,142 L 1650,180 L -200,180 Z" fill="#4CD7F6" fill-opacity="0.14">
+      <animateTransform attributeName="transform" type="translate" values="-250,0;50,0;-250,0" dur="12s" repeatCount="indefinite"/>
+    </path>
+
+    <circle cx="140" cy="48" r="2.5" fill="#4CD7F6">
+      <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1050" cy="54" r="2.5" fill="#A78BFA">
+      <animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="960" cy="110" r="2" fill="#818CF8">
+      <animate attributeName="cy" values="115;40;115" dur="7s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <text x="600" y="64" text-anchor="middle" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2">EDUMIND AI  •  FINAL EXAMINATION PROJECT</text>
+  <text x="600" y="106" text-anchor="middle" fill="url(#nameGrad)" font-family="'Segoe UI', system-ui, sans-serif" font-size="32" font-weight="800" filter="url(#ftrGlow)">Designed &amp; Developed by Zaid Malik</text>
+  <text x="600" y="136" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="14">
+    Django 5  •  Scikit-learn ML  •  TensorFlow CNN  •  Google Gemini GenAI  •  6-Tool Agentic AI
+  </text>
+</svg>
