@@ -3,41 +3,41 @@
 {% block title %}Quiz Management &amp; Studio — EduMind AI{% endblock %}
 
 {% block header_actions %}
-<button id="open-create-modal" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+<a href="#create-quiz-panel" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
   <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add</span>
-  <span>Create Quiz</span>
-</button>
+  <span>New Quiz</span>
+</a>
 {% endblock %}
 
 {% block content %}
-<!-- Top Bank Overview + Pass Rate Chart (Placeholder Data) -->
+<!-- Top Bank Overview + Difficulty Pass Rates (Real DB Stats) -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
   <div class="lg:col-span-5 gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 class="font-headline text-title-lg text-on-surface">Quiz Bank Overview</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Spring Term · 4 AP STEM Sections (Sample)</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Your created assessments &amp; student attempts</p>
         </div>
-        <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">64% AI-Assisted</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">{{ published_count }} Published</span>
       </div>
 
       <div class="grid grid-cols-2 gap-gutter-sm">
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
-          <p class="font-label text-label-sm text-on-surface-variant">Active Quizzes</p>
-          <p class="font-display text-headline-md text-on-surface tabular-nums">12</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Your Quizzes</p>
+          <p class="font-display text-headline-md text-on-surface tabular-nums">{{ quizzes|length }}</p>
         </div>
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
           <p class="font-label text-label-sm text-on-surface-variant">Total Questions</p>
-          <p class="font-display text-headline-md text-tertiary tabular-nums">168</p>
+          <p class="font-display text-headline-md text-tertiary tabular-nums">{{ total_questions }}</p>
         </div>
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
-          <p class="font-label text-label-sm text-on-surface-variant">Avg. Completion</p>
-          <p class="font-display text-title-lg text-success tabular-nums">91.4%</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Avg. Student Score</p>
+          <p class="font-display text-title-lg text-success tabular-nums">{{ avg_score_val }}%</p>
         </div>
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
-          <p class="font-label text-label-sm text-on-surface-variant">OCR-Enabled</p>
-          <p class="font-display text-title-lg text-primary tabular-nums">9 / 12</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Total Submissions</p>
+          <p class="font-display text-title-lg text-primary tabular-nums">{{ attempts_count }}</p>
         </div>
       </div>
     </article>
@@ -47,106 +47,214 @@
     <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
         <div>
-          <h2 class="font-headline text-title-lg text-on-surface">Question Pass Rate by Type</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Student accuracy across difficulty tiers &amp; OCR FRQs (Sample)</p>
+          <h2 class="font-headline text-title-lg text-on-surface">Question Pass Rate by Difficulty</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Calculated from submitted student answers</p>
         </div>
-        <span class="font-label text-label-sm text-tertiary">Target: 75%+</span>
+        <span class="font-label text-label-sm text-tertiary">Live DB Metrics</span>
       </div>
 
-      <div class="grid grid-cols-4 items-end gap-gutter-md h-40 rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md" role="img" aria-label="Pass rate bar chart">
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-tertiary tabular-nums">94%</span><div class="w-full h-[88%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">Easy MCQ</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-primary tabular-nums">82%</span><div class="w-full h-[74%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container"></div><span class="font-label text-label-sm text-on-surface-variant">Medium MCQ</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-warning tabular-nums">69%</span><div class="w-full h-[58%] rounded-sm bg-gradient-to-t from-error-container to-warning"></div><span class="font-label text-label-sm text-warning">Hard Proof</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-tertiary tabular-nums">76%</span><div class="w-full h-[66%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">OCR FRQ</span></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- Quizzes List + Question Studio -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <div class="lg:col-span-5 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <h2 class="font-headline text-headline-sm text-on-surface">Your Quizzes</h2>
-        <span class="font-label text-label-sm text-on-surface-variant">Sample Assessments</span>
-      </div>
-
-      <div id="teacher-quiz-list" class="flex flex-col gap-gutter-sm">
-        {% for q in quizzes %}
-          <div class="quiz-bank-item rounded-lg {% if forloop.first %}bg-primary-container/20 border-2 border-primary{% else %}bg-surface-dim/85 border border-outline-variant/60{% endif %} p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <div>
-                <p class="font-label text-label-sm text-tertiary">{{ q.subject }}</p>
-                <p class="font-headline text-title-md text-on-surface">{{ q.title }}</p>
-              </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full {% if q.status == 'draft' %}bg-warning text-on-warning{% else %}bg-success text-on-success{% endif %} font-label text-label-sm">{{ q.status|title }}</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="font-body text-body-sm text-on-surface-variant">{{ q.questions }} Questions · {{ q.duration }} min</span>
-              <span class="font-label text-label-sm text-primary">{{ q.mode }}</span>
-            </div>
+      <div class="grid grid-cols-3 items-end gap-gutter-md h-40 rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md" role="img" aria-label="Pass rate by difficulty">
+        {% for dr in diff_rates %}
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+            <span class="font-label text-label-sm text-tertiary tabular-nums">{{ dr.rate }}%</span>
+            <div class="w-full rounded-sm bg-gradient-to-t from-primary-container to-tertiary" style="height: {% if dr.rate > 8 %}{{ dr.rate }}%{% else %}8%{% endif %};"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">{{ dr.label }}</span>
           </div>
         {% endfor %}
       </div>
     </article>
   </div>
+</section>
 
-  <div class="lg:col-span-7 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
-        <div>
-          <p class="font-label text-label-sm text-tertiary">Editing Active Quiz (Sample Studio)</p>
-          <h2 class="font-headline text-headline-sm text-on-surface">Integration by Parts &amp; Series</h2>
+<!-- Quizzes List + Create/Edit Quiz & Questions Studio -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <!-- Left Column: Teacher's Quizzes + Create New Quiz Form -->
+  <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+    <div class="gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface">Your Quizzes</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          {% for q in quizzes %}
+            <div class="rounded-lg {% if active_quiz and active_quiz.id == q.id %}bg-primary-container/20 border-2 border-primary{% else %}bg-surface-dim/85 border border-outline-variant/60{% endif %} p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <a href="{% url 'quizzes:quiz_manage' %}?quiz={{ q.id }}" class="min-w-0 flex-1">
+                  <p class="font-label text-label-sm text-tertiary">{{ q.subject.name }}</p>
+                  <p class="font-headline text-title-md text-on-surface hover:text-primary transition-colors">{{ q.title }}</p>
+                </a>
+                <span class="px-gutter-sm py-gutter-xs rounded-full {% if q.is_published %}bg-success text-on-success{% else %}bg-warning text-on-warning{% endif %} font-label text-label-sm shrink-0">
+                  {% if q.is_published %}Published{% else %}Draft{% endif %}
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-on-surface-variant">{{ q.questions.count }} Questions · {{ q.time_limit_minutes }} min</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <a href="{% url 'quizzes:quiz_manage' %}?quiz={{ q.id }}" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-sm hover:border-primary">Manage</a>
+                  <form method="post" action="{% url 'quizzes:quiz_delete' q.id %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-sm">Delete</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          {% empty %}
+            <p class="font-body text-body-sm text-on-surface-variant">You haven't created any quizzes yet. Create one below.</p>
+          {% endfor %}
         </div>
-        <div class="flex items-center gap-gutter-xs">
-          <a href="{% url 'agent:teacher_curriculum' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
-            <span>AI Generate</span>
-          </a>
+      </article>
+    </div>
+
+    <div id="create-quiz-panel" class="gradient-border-wrap">
+      <form method="post" action="{% url 'quizzes:quiz_create' %}" class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        {% csrf_token %}
+        <h2 class="font-headline text-title-lg text-on-surface">Create New Quiz</h2>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-quiz-title" class="font-label text-label-sm text-on-surface">Quiz Title</label>
+          <input id="new-quiz-title" name="title" type="text" required placeholder="e.g. Series & Convergence Check" class="rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-quiz-subject" class="font-label text-label-sm text-on-surface">Subject</label>
+            <select id="new-quiz-subject" name="subject_id" required class="rounded bg-surface-dim/90 border border-outline-variant px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface">
+              {% for subj in subjects %}
+                <option value="{{ subj.id }}">{{ subj.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-quiz-time" class="font-label text-label-sm text-on-surface">Time Limit (min)</label>
+            <input id="new-quiz-time" name="time_limit_minutes" type="number" min="1" max="180" value="20" class="rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-quiz-desc" class="font-label text-label-sm text-on-surface">Description</label>
+          <textarea id="new-quiz-desc" name="description" rows="2" placeholder="Topics and instructions..." class="rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface"></textarea>
+        </div>
+        <label class="inline-flex items-center gap-gutter-sm font-label text-label-sm text-on-surface">
+          <input type="checkbox" name="is_published" checked class="rounded bg-surface-container-high border-outline-variant text-primary-container">
+          <span>Publish immediately for students</span>
+        </label>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">Create Quiz</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Column: Edit Active Quiz + Questions CRUD -->
+  <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+    {% if active_quiz %}
+      <div class="gradient-border-wrap">
+        <form method="post" action="{% url 'quizzes:quiz_edit' active_quiz.id %}" class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+          {% csrf_token %}
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-label text-label-sm text-tertiary">Editing Quiz Settings</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">{{ active_quiz.title }}</h2>
+            </div>
+            <button type="submit" class="px-gutter-lg py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Save Quiz</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+            <input name="title" type="text" value="{{ active_quiz.title }}" required class="sm:col-span-5 rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+            <select name="subject_id" class="sm:col-span-4 rounded bg-surface-dim/90 border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface">
+              {% for subj in subjects %}
+                <option value="{{ subj.id }}" {% if subj.id == active_quiz.subject_id %}selected{% endif %}>{{ subj.name }}</option>
+              {% endfor %}
+            </select>
+            <input name="time_limit_minutes" type="number" min="1" max="180" value="{{ active_quiz.time_limit_minutes }}" class="sm:col-span-3 rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+          </div>
+          <input name="description" type="text" value="{{ active_quiz.description }}" placeholder="Description" class="rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+          <label class="inline-flex items-center gap-gutter-sm font-label text-label-sm text-on-surface">
+            <input type="checkbox" name="is_published" {% if active_quiz.is_published %}checked{% endif %} class="rounded bg-surface-container-high border-outline-variant text-primary-container">
+            <span>Published</span>
+          </label>
+        </form>
       </div>
 
-      <div class="rounded-lg bg-surface-dim/85 border border-tertiary/40 p-gutter-md flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between">
-          <span class="font-label text-label-md text-on-surface">AI Question Generator Preview</span>
-          <span class="font-label text-label-sm text-tertiary">Phase 5 GenAI Integration</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
-          <input type="text" value="Lagrange Error Bound for Maclaurin sin(x)" class="sm:col-span-7 rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
-          <select class="sm:col-span-3 rounded bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface">
-            <option>Medium</option>
-            <option selected>Hard</option>
-            <option>OCR FRQ</option>
-          </select>
-          <button type="button" class="sm:col-span-2 px-gutter-md py-gutter-xs rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Preview</button>
-        </div>
-      </div>
+      <!-- Questions List + Add/Edit Question Form -->
+      <div class="gradient-border-wrap">
+        <div class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-lg text-on-surface">Questions ({{ active_quiz.questions.count }})</h3>
 
-      <div class="flex flex-col gap-gutter-sm">
-        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-start justify-between gap-gutter-md">
-          <div>
-            <p class="font-label text-label-sm text-tertiary">Q1 · MCQ + OCR · 4 pts · Medium</p>
-            <p class="font-body text-body-sm text-on-surface mt-gutter-xs">Evaluate the indefinite integral &#x222B; x&#x00B2; &#x00B7; e&#x02E3; dx using repeated integration by parts.</p>
+          <div class="flex flex-col gap-gutter-sm">
+            {% for q in active_quiz.questions.all %}
+              <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-start justify-between gap-gutter-md">
+                <div class="min-w-0 flex-1">
+                  <p class="font-label text-label-sm text-tertiary">
+                    Q{{ forloop.counter }} · {{ q.get_difficulty_display }} · {{ q.points }} pts
+                    {% if q.topic %} · {{ q.topic.name }}{% endif %}
+                  </p>
+                  <p class="font-body text-body-sm text-on-surface mt-gutter-xs">{{ q.prompt }}</p>
+                  <ul class="mt-gutter-xs space-y-0.5 font-body text-body-sm text-on-surface-variant">
+                    {% for opt in q.options.all %}
+                      <li class="{% if opt.is_correct %}text-success font-semibold{% endif %}">
+                        • {{ opt.text }}{% if opt.is_correct %} (Correct){% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <a href="{% url 'quizzes:quiz_manage' %}?quiz={{ active_quiz.id }}&edit_q={{ q.id }}" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-sm">Edit</a>
+                  <form method="post" action="{% url 'quizzes:question_delete' q.id %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-sm">Delete</button>
+                  </form>
+                </div>
+              </div>
+            {% empty %}
+              <p class="font-body text-body-sm text-on-surface-variant">No questions yet. Add the first question below.</p>
+            {% endfor %}
           </div>
-          <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Active</span>
-        </div>
-        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-start justify-between gap-gutter-md">
-          <div>
-            <p class="font-label text-label-sm text-secondary">Q2 · AI-Generated · 5 pts · Hard</p>
-            <p class="font-body text-body-sm text-on-surface mt-gutter-xs">Find the Lagrange error bound for the 3rd-degree Maclaurin polynomial of sin(x) at x = 0.5.</p>
-          </div>
-          <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Active</span>
-        </div>
-        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-start justify-between gap-gutter-md">
-          <div>
-            <p class="font-label text-label-sm text-primary">Q3 · Ratio Test · 4 pts · Medium</p>
-            <p class="font-body text-body-sm text-on-surface mt-gutter-xs">Determine the interval of convergence for the power series &#x2211; (x &#x2212; 2)&#x207F; / (n &#x00B7; 3&#x207F;), including endpoints.</p>
-          </div>
-          <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Active</span>
+
+          <form method="post" action="{% if edit_question %}{% url 'quizzes:question_edit' edit_question.id %}{% else %}{% url 'quizzes:question_add' active_quiz.id %}{% endif %}" class="rounded-lg bg-surface-dim/90 border border-tertiary/40 p-gutter-md flex flex-col gap-gutter-sm mt-gutter-sm">
+            {% csrf_token %}
+            <div class="flex items-center justify-between">
+              <h4 class="font-headline text-title-md text-on-surface">
+                {% if edit_question %}Edit Question{% else %}Add New Question{% endif %}
+              </h4>
+              {% if edit_question %}
+                <a href="{% url 'quizzes:quiz_manage' %}?quiz={{ active_quiz.id }}" class="font-label text-label-sm text-tertiary">Cancel Edit</a>
+              {% endif %}
+            </div>
+
+            <textarea name="prompt" rows="2" required placeholder="Enter question prompt..." class="rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">{% if edit_question %}{{ edit_question.prompt }}{% endif %}</textarea>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <select name="topic_id" class="rounded bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface">
+                <option value="">General Topic</option>
+                {% for t in topics %}
+                  <option value="{{ t.id }}" {% if edit_question and edit_question.topic_id == t.id %}selected{% endif %}>{{ t.subject.code }}: {{ t.name }}</option>
+                {% endfor %}
+              </select>
+              <select name="difficulty" class="rounded bg-surface-container-high border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface">
+                <option value="easy" {% if edit_question and edit_question.difficulty == 'easy' %}selected{% endif %}>Easy</option>
+                <option value="medium" {% if not edit_question or edit_question.difficulty == 'medium' %}selected{% endif %}>Medium</option>
+                <option value="hard" {% if edit_question and edit_question.difficulty == 'hard' %}selected{% endif %}>Hard</option>
+              </select>
+              <input name="points" type="number" min="1" max="50" value="{% if edit_question %}{{ edit_question.points }}{% else %}4{% endif %}" placeholder="Points" class="rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              {% if edit_question %}
+                {% for opt in edit_question.options.all %}
+                  <label class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant/60 px-gutter-sm py-gutter-xs">
+                    <input type="radio" name="correct_option" value="{{ forloop.counter0 }}" {% if opt.is_correct %}checked{% endif %} class="text-success">
+                    <input name="option_{{ forloop.counter0 }}" type="text" value="{{ opt.text }}" required class="w-full bg-transparent border-0 text-body-sm text-on-surface focus:ring-0 p-0">
+                  </label>
+                {% endfor %}
+              {% else %}
+                <label class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant/60 px-gutter-sm py-gutter-xs"><input type="radio" name="correct_option" value="0" checked class="text-success"><input name="option_0" type="text" required placeholder="Option A (Correct)" class="w-full bg-transparent border-0 text-body-sm text-on-surface focus:ring-0 p-0"></label>
+                <label class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant/60 px-gutter-sm py-gutter-xs"><input type="radio" name="correct_option" value="1" class="text-success"><input name="option_1" type="text" required placeholder="Option B" class="w-full bg-transparent border-0 text-body-sm text-on-surface focus:ring-0 p-0"></label>
+                <label class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant/60 px-gutter-sm py-gutter-xs"><input type="radio" name="correct_option" value="2" class="text-success"><input name="option_2" type="text" placeholder="Option C" class="w-full bg-transparent border-0 text-body-sm text-on-surface focus:ring-0 p-0"></label>
+                <label class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant/60 px-gutter-sm py-gutter-xs"><input type="radio" name="correct_option" value="3" class="text-success"><input name="option_3" type="text" placeholder="Option D" class="w-full bg-transparent border-0 text-body-sm text-on-surface focus:ring-0 p-0"></label>
+              {% endif %}
+            </div>
+
+            <input name="explanation" type="text" value="{% if edit_question %}{{ edit_question.explanation }}{% endif %}" placeholder="Optional explanation shown after grading" class="rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+            <button type="submit" class="self-end px-gutter-lg py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm">
+              {% if edit_question %}Save Question{% else %}Add Question{% endif %}
+            </button>
+          </form>
         </div>
       </div>
-    </article>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

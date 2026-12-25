@@ -10,211 +10,105 @@
   </a>
   <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/50 text-tertiary font-display text-label-lg tabular-nums">
     <span class="material-symbols-outlined text-title-md" aria-hidden="true">timer</span>
-    <span id="quiz-timer">24:17</span>
+    <span id="quiz-timer" data-seconds="{{ remaining_seconds }}">--:--</span>
   </div>
-  <a href="{% url 'quizzes:quiz_result' quiz.id %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+  <button type="submit" form="quiz-submit-form" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
     <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
     <span>Submit Quiz</span>
-  </a>
+  </button>
 </div>
 {% endblock %}
 
 {% block content %}
-<!-- Progress Bar & Question Navigator -->
-<section class="gradient-border-wrap">
-  <div class="rounded-lg glass-card p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
-    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<form id="quiz-submit-form" method="post" action="{% url 'quizzes:quiz_take' quiz.id %}" class="flex flex-col gap-gutter-lg">
+  {% csrf_token %}
+  <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
+
+  <!-- Progress Header -->
+  <section class="gradient-border-wrap">
+    <div class="rounded-lg glass-card p-gutter-md sm:p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-sm">
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 text-primary font-label text-label-sm tabular-nums">Question 4 of {{ quiz.questions }}</span>
-        <span class="font-body text-body-sm text-on-surface-variant">3 answered · 1 flagged (Sample Mode)</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 text-primary font-label text-label-sm tabular-nums">{{ questions|length }} Questions</span>
+        <span id="answered-status" class="font-body text-body-sm text-on-surface-variant">0 of {{ questions|length }} answered</span>
       </div>
-      <span class="font-label text-label-sm text-tertiary tabular-nums">27% Complete</span>
+      <span class="font-label text-label-sm text-tertiary">Server-enforced timer: {{ quiz.time_limit_minutes }} minutes</span>
     </div>
+  </section>
 
-    <div class="h-2.5 rounded-full bg-surface-dim overflow-hidden">
-      <div class="h-full w-[27%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary-container"></div>
-    </div>
-
-    <div class="flex flex-wrap items-center gap-gutter-xs">
-      <span class="w-8 h-8 rounded-full bg-success/20 border border-success/50 text-success font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
-      <span class="w-8 h-8 rounded-full bg-success/20 border border-success/50 text-success font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
-      <span class="w-8 h-8 rounded-full bg-success/20 border border-success/50 text-success font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
-      <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center tabular-nums shadow">4</span>
-      <span class="w-8 h-8 rounded-full bg-warning/20 border border-warning/50 text-warning font-label text-label-sm flex items-center justify-center tabular-nums">5</span>
-      <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm flex items-center justify-center tabular-nums">6</span>
-      <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm flex items-center justify-center tabular-nums">7</span>
-      <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm flex items-center justify-center tabular-nums">8</span>
-    </div>
-  </div>
-</section>
-
-<!-- Main Split: Question + Handwritten OCR Upload -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <!-- Question Card (Span 7) -->
-  <div class="lg:col-span-7 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
-      <div class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label text-label-sm">Integration by Parts</span>
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 Points</span>
+  <!-- Questions List -->
+  <div class="flex flex-col gap-gutter-lg">
+    {% for q in questions %}
+      <div class="gradient-border-wrap">
+        <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">Q{{ forloop.counter }}</span>
+              {% if q.topic %}
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label text-label-sm">{{ q.topic.name }}</span>
+              {% endif %}
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">{{ q.points }} pts · {{ q.get_difficulty_display }}</span>
           </div>
-          <button id="flag-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-warning font-label text-label-sm">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
-            <span>Flag Question</span>
-          </button>
-        </div>
 
-        <h2 class="font-display text-headline-sm sm:text-headline-md text-on-surface text-pretty">
-          Evaluate the indefinite integral &#x222B; x&#x00B2; &#x00B7; e&#x02E3; dx using repeated integration by parts.
-        </h2>
-        <p class="font-body text-body-md text-on-surface-variant">
-          Select the simplified antiderivative below, and optionally upload a photo of your handwritten derivation for step-by-step AI OCR verification.
-        </p>
+          <h2 class="font-display text-title-lg sm:text-headline-sm text-on-surface text-pretty">{{ q.prompt }}</h2>
 
-        <div class="flex flex-col gap-gutter-sm pt-gutter-xs" role="radiogroup" aria-label="Answer Choices">
-          <button type="button" class="quiz-option w-full text-left rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center shrink-0">A</span>
-              <span class="font-body text-body-md text-on-surface">x&#x00B2; e&#x02E3; &#x2212; 2x e&#x02E3; &#x2212; 2e&#x02E3; + C</span>
-            </div>
-          </button>
-
-          <button type="button" class="quiz-option w-full text-left rounded-lg bg-primary-container/25 border-2 border-tertiary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">B</span>
-              <span class="font-body text-body-md text-on-surface">x&#x00B2; e&#x02E3; &#x2212; 2x e&#x02E3; + 2e&#x02E3; + C</span>
-            </div>
-            <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">check_circle</span>
-          </button>
-
-          <button type="button" class="quiz-option w-full text-left rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center shrink-0">C</span>
-              <span class="font-body text-body-md text-on-surface">x&#x00B2; e&#x02E3; + 2x e&#x02E3; + 2e&#x02E3; + C</span>
-            </div>
-          </button>
-
-          <button type="button" class="quiz-option w-full text-left rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md flex items-center justify-center shrink-0">D</span>
-              <span class="font-body text-body-md text-on-surface">(x&#x00B2; &#x2212; 2x) e&#x02E3; + C</span>
-            </div>
-          </button>
-        </div>
+          <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Question {{ forloop.counter }} options">
+            {% for opt in q.options.all %}
+              <label class="quiz-choice rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md cursor-pointer transition-colors">
+                <input type="radio" name="question_{{ q.id }}" value="{{ opt.id }}" class="quiz-radio h-4 w-4 text-primary-container bg-surface-container-high border-outline-variant focus:ring-tertiary">
+                <span class="font-body text-body-md text-on-surface">{{ opt.text }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </article>
       </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant/40">
-        <a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary/60">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
-          <span>Previous</span>
-        </a>
-        <a href="{% url 'genai:assistant' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-tertiary/50 text-tertiary font-label text-label-sm">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
-          <span>AI Hint</span>
-        </a>
-        <a href="{% url 'quizzes:quiz_result' quiz.id %}" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
-          <span>Next Question</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
-        </a>
-      </div>
-    </article>
+    {% endfor %}
   </div>
 
-  <!-- Handwritten Upload & OCR Preview (Span 5) -->
-  <div class="lg:col-span-5 gradient-border-wrap">
-    <aside class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-      <div class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="w-10 h-10 rounded bg-tertiary-container/25 border border-tertiary/40 flex items-center justify-center text-tertiary shrink-0">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">document_scanner</span>
-            </span>
-            <div>
-              <h2 class="font-headline text-title-lg text-on-surface">Handwritten Upload</h2>
-              <p class="font-body text-body-sm text-on-surface-variant">AI Vision OCR (Sample Preview)</p>
-            </div>
-          </div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">98.6% OCR</span>
-        </div>
-
-        <label class="rounded-lg border-2 border-dashed border-tertiary/50 bg-surface-dim/80 p-gutter-lg text-center flex flex-col items-center gap-gutter-sm cursor-pointer hover:border-tertiary transition-colors">
-          <span class="w-12 h-12 rounded-full bg-tertiary-container/20 border border-tertiary/40 flex items-center justify-center text-tertiary">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">cloud_upload</span>
-          </span>
-          <p class="font-label text-label-md text-on-surface">Drop handwritten work or tap to scan</p>
-          <p class="font-body text-body-sm text-on-surface-variant">calc_bc_q4_derivation.jpg · Uploaded 12s ago</p>
-          <input type="file" accept="image/*" class="sr-only">
-        </label>
-
-        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-tertiary">Recognized Derivation Steps</span>
-            <span class="font-label text-label-sm text-success tabular-nums">4 / 4 Valid</span>
-          </div>
-          <div class="space-y-gutter-xs font-body text-body-sm">
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant/30 pb-gutter-xs">
-              <span class="text-on-surface">1. Let u = x&#x00B2;, dv = e&#x02E3; dx</span>
-              <span class="text-success tabular-nums">99%</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant/30 pb-gutter-xs">
-              <span class="text-on-surface">2. x&#x00B2; e&#x02E3; &#x2212; &#x222B; 2x e&#x02E3; dx</span>
-              <span class="text-success tabular-nums">98%</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant/30 pb-gutter-xs">
-              <span class="text-on-surface">3. Apply parts again: u&#x2082; = 2x</span>
-              <span class="text-success tabular-nums">99%</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <span class="text-on-surface">4. Result: e&#x02E3;(x&#x00B2; &#x2212; 2x + 2) + C</span>
-              <span class="text-tertiary tabular-nums">97%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between font-label text-label-sm">
-          <span class="text-on-surface-variant">OCR Step Confidence</span>
-          <span class="text-tertiary tabular-nums">Avg 98.3%</span>
-        </div>
-        <div class="grid grid-cols-4 items-end gap-gutter-sm h-16">
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[94%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">Step 1</span></div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[90%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">Step 2</span></div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[96%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">Step 3</span></div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[88%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container"></div><span class="font-label text-label-sm text-tertiary">Step 4</span></div>
-        </div>
-      </div>
-    </aside>
+  <div class="flex justify-end">
+    <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+      <span>Submit &amp; Grade Quiz</span>
+    </button>
   </div>
-</section>
+</form>
 
 <script>
   (function () {
-    var options = document.querySelectorAll('.quiz-option');
-    options.forEach(function (opt) {
-      opt.addEventListener('click', function () {
-        options.forEach(function (o) {
-          o.className = 'quiz-option w-full text-left rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors';
-          var icon = o.querySelector('.material-symbols-outlined');
-          if (icon) icon.remove();
-        });
-        opt.className = 'quiz-option w-full text-left rounded-lg bg-primary-container/25 border-2 border-tertiary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors';
-        var check = document.createElement('span');
-        check.className = 'material-symbols-outlined text-title-md text-tertiary shrink-0';
-        check.setAttribute('aria-hidden', 'true');
-        check.textContent = 'check_circle';
-        opt.appendChild(check);
-      });
-    });
+    var timerEl = document.getElementById('quiz-timer');
+    var form = document.getElementById('quiz-submit-form');
+    var remaining = parseInt(timerEl ? timerEl.getAttribute('data-seconds') : '0', 10) || 0;
 
-    var flagBtn = document.getElementById('flag-btn');
-    if (flagBtn) {
-      flagBtn.addEventListener('click', function () {
-        var flagged = flagBtn.classList.toggle('border-warning');
-        flagBtn.classList.toggle('text-warning', flagged);
-      });
+    function renderTime(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      timerEl.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
+
+    if (timerEl) {
+      renderTime(remaining);
+      var interval = setInterval(function () {
+        remaining = Math.max(0, remaining - 1);
+        renderTime(remaining);
+        if (remaining <= 0) {
+          clearInterval(interval);
+          if (form) form.submit();
+        }
+      }, 1000);
+    }
+
+    var statusEl = document.getElementById('answered-status');
+    var totalQ = {{ questions|length }};
+    function updateAnsweredCount() {
+      var names = new Set();
+      document.querySelectorAll('.quiz-radio:checked').forEach(function (el) {
+        names.add(el.name);
+      });
+      if (statusEl) statusEl.textContent = names.size + ' of ' + totalQ + ' answered';
+    }
+    document.querySelectorAll('.quiz-radio').forEach(function (r) {
+      r.addEventListener('change', updateAnsweredCount);
+    });
   })();
 </script>
 {% endblock %}

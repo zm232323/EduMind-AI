@@ -8,52 +8,64 @@
     <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
     <span class="hidden sm:inline">Retake Quiz</span>
   </a>
-  <a href="{% url 'agent:roadmap' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
-    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
-    <span class="hidden sm:inline">Generate Study Plan</span>
+  <a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">quiz</span>
+    <span class="hidden sm:inline">All Quizzes</span>
   </a>
 </div>
 {% endblock %}
 
 {% block content %}
-<!-- Top Score & Topic Accuracy Row (Placeholder Data) -->
+{% if attempt.timed_out %}
+  <div role="alert" class="rounded-lg bg-error-container border border-error/60 px-gutter-lg py-gutter-md text-on-error-container font-label text-label-md">
+    This attempt exceeded the server time limit and was marked timed out.
+  </div>
+{% endif %}
+
+<!-- Score Summary & Topic Accuracy Breakdown -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
   <div class="lg:col-span-5 gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 class="font-headline text-title-lg text-on-surface">Final Score</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">52 / 60 Points · OCR Verified (Sample)</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ attempt.score }} / {{ attempt.max_score }} Points</p>
         </div>
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">+5% vs. Last</span>
+        {% if attempt.percentage >= 80 %}
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Mastered</span>
+        {% elif attempt.percentage >= 60 %}
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">Developing</span>
+        {% else %}
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Needs Review</span>
+        {% endif %}
       </div>
 
       <div class="flex items-center gap-gutter-lg">
         <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
           <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
             <circle cx="50" cy="50" r="42" fill="none" stroke="#242A3A" stroke-width="10"></circle>
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#4CD7F6" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="35"></circle>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#4CD7F6" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="{{ ring_offset }}"></circle>
           </svg>
-          <span class="absolute font-display text-headline-md text-on-surface tabular-nums">87%</span>
+          <span class="absolute font-display text-headline-sm text-on-surface tabular-nums">{{ attempt.percentage|floatformat:0 }}%</span>
         </div>
         <div class="flex flex-col gap-gutter-xs">
-          <p class="font-headline text-title-lg text-tertiary">Strong Mastery</p>
-          <p class="font-body text-body-sm text-on-surface-variant">Partial credit from handwritten derivation added +4 points.</p>
+          <p class="font-headline text-title-lg text-tertiary">{{ quiz.title }}</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ quiz.subject.name }}</p>
         </div>
       </div>
 
       <div class="grid grid-cols-3 gap-gutter-sm">
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
           <p class="font-label text-label-sm text-success">Correct</p>
-          <p class="font-display text-title-lg text-on-surface tabular-nums">13 / 15</p>
+          <p class="font-display text-title-lg text-on-surface tabular-nums">{{ correct_count }} / {{ total_questions }}</p>
         </div>
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
           <p class="font-label text-label-sm text-error">Wrong</p>
-          <p class="font-display text-title-lg text-on-surface tabular-nums">2 / 15</p>
+          <p class="font-display text-title-lg text-on-surface tabular-nums">{{ wrong_count }} / {{ total_questions }}</p>
         </div>
         <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
-          <p class="font-label text-label-sm text-tertiary">Time</p>
-          <p class="font-display text-title-lg text-on-surface tabular-nums">21:42</p>
+          <p class="font-label text-label-sm text-tertiary">Duration</p>
+          <p class="font-display text-title-lg text-on-surface tabular-nums">{{ attempt.duration_display }}</p>
         </div>
       </div>
     </article>
@@ -63,100 +75,99 @@
     <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
       <div>
         <h2 class="font-headline text-title-lg text-on-surface">Topic Accuracy Breakdown</h2>
-        <p class="font-body text-body-sm text-on-surface-variant">Performance across 5 tested sub-topics (Sample)</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Real per-topic accuracy from your submitted answers</p>
       </div>
 
-      <div class="grid grid-cols-5 items-end gap-gutter-sm h-40 rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md" role="img" aria-label="Topic accuracy bar chart">
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-tertiary tabular-nums">96%</span><div class="w-full h-[90%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant truncate max-w-full">Tabular</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-tertiary tabular-nums">92%</span><div class="w-full h-[84%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container"></div><span class="font-label text-label-sm text-on-surface-variant truncate max-w-full">LIATE</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-warning tabular-nums">68%</span><div class="w-full h-[54%] rounded-sm bg-gradient-to-t from-error-container to-warning"></div><span class="font-label text-label-sm text-warning truncate max-w-full">Taylor</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-warning tabular-nums">74%</span><div class="w-full h-[62%] rounded-sm bg-gradient-to-t from-warning to-secondary"></div><span class="font-label text-label-sm text-warning truncate max-w-full">Ratio</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-tertiary tabular-nums">95%</span><div class="w-full h-[88%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant truncate max-w-full">Improper</span></div>
+      <div class="flex flex-col gap-gutter-md">
+        {% for tb in topic_breakdown %}
+          <div>
+            <div class="flex justify-between font-label text-label-md mb-gutter-xs">
+              <span class="text-on-surface">{{ tb.topic }} ({{ tb.correct }}/{{ tb.total }})</span>
+              <span class="{% if tb.is_weak %}text-warning{% else %}text-tertiary{% endif %} tabular-nums">{{ tb.accuracy }}%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-surface-dim overflow-hidden">
+              <div class="h-full rounded-full {% if tb.is_weak %}bg-warning{% else %}bg-gradient-to-r from-primary-container to-tertiary{% endif %}" style="width: {{ tb.accuracy }}%;"></div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="font-body text-body-sm text-on-surface-variant">No topic breakdown available.</p>
+        {% endfor %}
       </div>
     </article>
   </div>
 </section>
 
-<!-- Weak Topics + Answer Review -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <div class="lg:col-span-7 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+<!-- Weak Topics Detected + Full Answer Review -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <div class="lg:col-span-5 gradient-border-wrap">
+    <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 class="font-headline text-title-lg text-on-surface">Weak Topics Detected</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">AI-diagnosed gaps holding back your 95% target</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Topics below 80% accuracy on this attempt</p>
         </div>
-        <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">2 Focus Areas</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full {% if weak_topics %}bg-warning text-on-warning{% else %}bg-success text-on-success{% endif %} font-label text-label-sm">
+          {{ weak_topics|length }} Focus Area{% if weak_topics|length != 1 %}s{% endif %}
+        </span>
       </div>
 
-      <div class="flex flex-col gap-gutter-md">
-        <div class="rounded bg-surface-dim/85 border border-warning/40 p-gutter-md flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <p class="font-label text-label-md text-on-surface">1. Taylor Remainder &amp; Lagrange Error Bound</p>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">68% · 1 Missed</span>
+      <div class="flex flex-col gap-gutter-sm">
+        {% for wt in weak_topics %}
+          <div class="rounded bg-surface-dim/85 border border-warning/40 p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-label text-label-md text-on-surface">{{ wt.topic }}</p>
+              <p class="font-body text-body-sm text-on-surface-variant">{{ wt.missed }} missed of {{ wt.total }}</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums">{{ wt.accuracy }}%</span>
           </div>
-          <p class="font-body text-body-sm text-on-surface-variant">Your handwritten step 3 used f^(n)(c) instead of the (n+1)th derivative upper bound M on [0, 0.5].</p>
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-tertiary">Est. Recovery: 35 min</span>
-            <a href="{% url 'quizzes:quiz_take' quiz.id %}" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary/60">Practice 5 MCQs &rarr;</a>
+        {% empty %}
+          <div class="rounded bg-surface-dim/85 border border-success/40 p-gutter-md text-body-sm text-success">
+            No weak topics detected on this attempt. Great job!
           </div>
-        </div>
-
-        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <p class="font-label text-label-md text-on-surface">2. Ratio Test Boundary Cases (L = 1)</p>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">74% · 1 Missed</span>
-          </div>
-          <p class="font-body text-body-sm text-on-surface-variant">Concluded divergence when lim |a_(n+1) / a_n| = 1; remember to fall back to p-series or alternating series test.</p>
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-tertiary">Est. Recovery: 20 min</span>
-            <a href="{% url 'genai:assistant' %}" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary/60">Review AI Notes</a>
-          </div>
-        </div>
+        {% endfor %}
       </div>
 
-      <div class="rounded-lg bg-gradient-to-r from-primary-container/25 to-tertiary-container/20 border border-tertiary/40 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-        <div>
-          <p class="font-label text-label-md text-on-surface">Ready to close both gaps?</p>
-          <p class="font-body text-body-sm text-on-surface-variant">Add a 55-minute targeted sprint to your Week 3 Study Roadmap.</p>
-        </div>
-        <a href="{% url 'agent:roadmap' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm shrink-0 text-center">Generate Study Plan</a>
-      </div>
+      <a href="{% url 'agent:roadmap' %}" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">
+        <span>Open Study Roadmap</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
     </article>
   </div>
 
-  <div class="lg:col-span-5 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
+  <div class="lg:col-span-7 gradient-border-wrap">
+    <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
         <h2 class="font-headline text-title-lg text-on-surface">Answer Review</h2>
         <div class="inline-flex p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60">
-          <button type="button" data-ans="all" class="ans-filter px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All</button>
-          <button type="button" data-ans="wrong" class="ans-filter px-gutter-sm py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">Wrong (2)</button>
-          <button type="button" data-ans="correct" class="ans-filter px-gutter-sm py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">Correct</button>
+          <button type="button" data-ans="all" class="ans-filter px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All ({{ total_questions }})</button>
+          <button type="button" data-ans="wrong" class="ans-filter px-gutter-sm py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">Wrong ({{ wrong_count }})</button>
+          <button type="button" data-ans="correct" class="ans-filter px-gutter-sm py-gutter-xs rounded-full text-on-surface-variant font-label text-label-sm">Correct ({{ correct_count }})</button>
         </div>
       </div>
 
       <div class="flex flex-col gap-gutter-sm">
-        <div data-status="correct" class="ans-item rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
-          <div><p class="font-label text-label-md text-on-surface">Q4 · &#x222B; x&#x00B2; e&#x02E3; dx</p><p class="font-body text-body-sm text-on-surface-variant">Tabular Parts · OCR Verified</p></div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">4 / 4 pts</span>
-        </div>
-        <div data-status="wrong" class="ans-item rounded bg-surface-dim/85 border border-error/40 p-gutter-md flex items-center justify-between gap-gutter-sm">
-          <div><p class="font-label text-label-md text-on-surface">Q7 · Lagrange Error Bound</p><p class="font-body text-body-sm text-on-surface-variant">Taylor Error · Partial OCR Credit</p></div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">1 / 4 pts</span>
-        </div>
-        <div data-status="wrong" class="ans-item rounded bg-surface-dim/85 border border-error/40 p-gutter-md flex items-center justify-between gap-gutter-sm">
-          <div><p class="font-label text-label-md text-on-surface">Q11 · Ratio Test L = 1 Case</p><p class="font-body text-body-sm text-on-surface-variant">Ratio Test · Selected Divergent</p></div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">0 / 4 pts</span>
-        </div>
-        <div data-status="correct" class="ans-item rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
-          <div><p class="font-label text-label-md text-on-surface">Q12 · &#x222B;&#x2081;&#x221E; x&#x207B;&#x00B2; dx</p><p class="font-body text-body-sm text-on-surface-variant">Improper Integrals · Exact</p></div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">4 / 4 pts</span>
-        </div>
-        <div data-status="correct" class="ans-item rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
-          <div><p class="font-label text-label-md text-on-surface">Q14 · &#x222B; ln(x) dx</p><p class="font-body text-body-sm text-on-surface-variant">LIATE Rule · OCR Verified</p></div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">4 / 4 pts</span>
-        </div>
+        {% for item in review_items %}
+          <div data-status="{% if item.answer.is_correct %}correct{% else %}wrong{% endif %}" class="ans-item rounded bg-surface-dim/85 border {% if item.answer.is_correct %}border-outline-variant/60{% else %}border-error/50{% endif %} p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <p class="font-label text-label-md text-on-surface">Q{{ forloop.counter }}. {{ item.question.prompt }}</p>
+              <span class="px-gutter-sm py-gutter-xs rounded-full {% if item.answer.is_correct %}bg-success text-on-success{% else %}bg-error-container text-on-error-container{% endif %} font-label text-label-sm shrink-0">
+                {{ item.answer.points_earned }} / {{ item.question.points }} pts
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Your answer:
+              <strong class="{% if item.answer.is_correct %}text-success{% else %}text-error{% endif %}">
+                {% if item.selected_option %}{{ item.selected_option.text }}{% else %}No answer selected{% endif %}
+              </strong>
+            </p>
+            {% if not item.answer.is_correct and item.correct_option %}
+              <p class="font-body text-body-sm text-tertiary">Correct answer: <strong>{{ item.correct_option.text }}</strong></p>
+            {% endif %}
+            {% if item.question.explanation %}
+              <p class="font-body text-body-sm text-on-surface-variant">{{ item.question.explanation }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
       </div>
     </article>
   </div>

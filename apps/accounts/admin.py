@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User
+from .models import StudentProfile, User
 
 
 @admin.register(User)
@@ -25,3 +25,10 @@ class UserAdmin(BaseUserAdmin):
     add_fieldsets = BaseUserAdmin.add_fieldsets + (
         ('EduMind Profile', {'fields': ('email', 'role')}),
     )
+
+
+@admin.register(StudentProfile)
+class StudentProfileAdmin(admin.ModelAdmin):
+    list_display = ('student_code', 'user', 'grade_level', 'section', 'advisor', 'is_synthetic')
+    list_filter = ('grade_level', 'section', 'is_synthetic')
+    search_fields = ('student_code', 'user__email', 'user__first_name', 'user__last_name')

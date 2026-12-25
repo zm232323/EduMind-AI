@@ -3,162 +3,64 @@
 {% block title %}Personalized Study Roadmap — EduMind AI{% endblock %}
 
 {% block header_actions %}
-<a href="{% url 'agent:workspace' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
-  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">refresh</span>
-  <span class="hidden sm:inline">Run Agent Audit</span>
+<a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">quiz</span>
+  <span class="hidden sm:inline">Practice Quizzes</span>
 </a>
 {% endblock %}
 
 {% block content %}
-<!-- Top Row: Overall Progress + 4-Week Mastery Climb (Placeholder Data) -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <div class="lg:col-span-5 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <div>
-          <h2 class="font-headline text-title-lg text-on-surface">Overall Progress</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">18 Days until AP Finals (Sample)</p>
-        </div>
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">Ahead +2.4h</span>
-      </div>
-
-      <div class="flex items-baseline justify-between gap-gutter-md">
-        <p class="font-display text-display-md-mobile text-on-surface tabular-nums">68%</p>
-        <span class="font-label text-label-sm text-tertiary tabular-nums">17 / 25 Milestones</span>
-      </div>
-
-      <div class="h-3 rounded-full bg-surface-dim overflow-hidden">
-        <div class="h-full w-[68%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary-container"></div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
-        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
-          <p class="font-label text-label-sm text-on-surface-variant">Focus Streak</p>
-          <p class="font-display text-title-lg text-on-surface tabular-nums">11 Days</p>
-        </div>
-        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
-          <p class="font-label text-label-sm text-on-surface-variant">Target Readiness</p>
-          <p class="font-display text-title-lg text-tertiary tabular-nums">96.0%</p>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="lg:col-span-7 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <div>
-          <h2 class="font-headline text-title-lg text-on-surface">4-Week Mastery Climb</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Projected readiness across roadmap phases (Sample)</p>
-        </div>
-        <span class="font-label text-label-sm text-tertiary tabular-nums">74% &rarr; 96%</span>
-      </div>
-
-      <div class="grid grid-cols-4 items-end gap-gutter-md h-40 rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md" role="img" aria-label="Weekly mastery projection">
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-on-surface-variant tabular-nums">74%</span><div class="w-full h-[54%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container opacity-80"></div><span class="font-label text-label-sm text-on-surface-variant">Week 1</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-on-surface-variant tabular-nums">82%</span><div class="w-full h-[68%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container opacity-90"></div><span class="font-label text-label-sm text-on-surface-variant">Week 2</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-tertiary tabular-nums">91%</span><div class="w-full h-[84%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary shadow-lg"></div><span class="font-label text-label-sm text-tertiary">Week 3 (Now)</span></div>
-        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-success tabular-nums">96%</span><div class="w-full h-[94%] rounded-sm bg-gradient-to-t from-tertiary-container to-success"></div><span class="font-label text-label-sm text-success">Week 4</span></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- Main Split: Weekly Timeline + Curated Resources -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-  <div class="lg:col-span-7 gradient-border-wrap">
-    <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <div>
-          <h2 class="font-headline text-headline-sm text-on-surface">Weekly Timeline</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Interactive sample tasks in Week 3</p>
-        </div>
-        <span class="font-label text-label-sm text-tertiary">4 Phases</span>
-      </div>
-
-      <div class="flex flex-col gap-gutter-md">
-        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-md">
-            <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
-            <div>
-              <p class="font-label text-label-lg text-on-surface">Week 1 · Diagnostic &amp; Core Foundations</p>
-              <p class="font-body text-body-sm text-on-surface-variant">6 of 6 milestones completed</p>
-            </div>
-          </div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Done</span>
-        </div>
-
-        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-md">
-            <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
-            <div>
-              <p class="font-label text-label-lg text-on-surface">Week 2 · Concept Repair &amp; Weak Topics</p>
-              <p class="font-body text-body-sm text-on-surface-variant">7 of 7 milestones completed</p>
-            </div>
-          </div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Done</span>
-        </div>
-
-        <div class="rounded-lg bg-primary-container/15 border border-tertiary/60 p-gutter-md flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md">
-              <span class="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span></span>
-              <div>
-                <p class="font-label text-label-lg text-on-surface">Week 3 · Timed Drills &amp; Mixed Practice</p>
-                <p class="font-body text-body-sm text-tertiary">Active phase · 4 of 6 tasks done</p>
-              </div>
-            </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">In Progress</span>
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <label class="rounded bg-surface-dim/85 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
-              <span class="flex items-center gap-gutter-sm"><input type="checkbox" checked class="h-4 w-4 rounded bg-surface-container-high border-outline-variant text-primary-container focus:ring-tertiary"><span class="font-body text-body-sm text-on-surface">Complete 25m Stereoisomer CIP Drill (Organic Chem)</span></span>
-              <span class="font-label text-label-sm text-tertiary tabular-nums">25m</span>
-            </label>
-            <label class="rounded bg-surface-dim/85 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
-              <span class="flex items-center gap-gutter-sm"><input type="checkbox" class="h-4 w-4 rounded bg-surface-container-high border-outline-variant text-primary-container focus:ring-tertiary"><span class="font-body text-body-sm text-on-surface">Solve 15 Rotational Torque Free-Body Problems</span></span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">20m</span>
-            </label>
-            <label class="rounded bg-surface-dim/85 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
-              <span class="flex items-center gap-gutter-sm"><input type="checkbox" class="h-4 w-4 rounded bg-surface-container-high border-outline-variant text-primary-container focus:ring-tertiary"><span class="font-body text-body-sm text-on-surface">Scan Handwritten Taylor Series Convergence Proof</span></span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">15m</span>
-            </label>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-
   <div class="lg:col-span-5 gradient-border-wrap">
     <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
         <div>
-          <h2 class="font-headline text-headline-sm text-on-surface">Curated Resources</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Matched to Week 3 focus areas</p>
+          <h2 class="font-headline text-title-lg text-on-surface">Overall Progress</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Real StudyPlan milestones from database</p>
         </div>
-        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm">4 Items</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">{{ completed_plans }} / {{ total_plans }}</span>
       </div>
 
+      <p class="font-display text-display-md-mobile text-on-surface tabular-nums">{{ progress_pct }}%</p>
+
+      <div class="h-3 rounded-full bg-surface-dim overflow-hidden">
+        <div class="h-full rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary-container" style="width: {{ progress_pct }}%;"></div>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-variant">
+        Click any study task to toggle completion. Automatic AI-generated roadmap updates arrive in Phase 5.
+      </p>
+    </article>
+  </div>
+
+  <div class="lg:col-span-7 gradient-border-wrap">
+    <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-on-surface">Your Study Plan Tasks</h2>
       <div class="flex flex-col gap-gutter-sm">
-        <a href="{% url 'genai:assistant' %}" class="rounded bg-surface-dim/85 border border-outline-variant/60 hover:border-tertiary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-          <div><p class="font-label text-label-md text-on-surface">CIP Priority Interactive Guide</p><p class="font-body text-body-sm text-on-surface-variant">AI Summary · 6 min read</p></div>
-          <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
-        </a>
-        <a href="{% url 'quizzes:quiz_list' %}" class="rounded bg-surface-dim/85 border border-outline-variant/60 hover:border-tertiary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-          <div><p class="font-label text-label-md text-on-surface">Organic Chem Mixed MCQ Set #4</p><p class="font-body text-body-sm text-on-surface-variant">20 Adaptive Questions</p></div>
-          <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
-        </a>
-        <a href="{% url 'quizzes:quiz_take' 1 %}" class="rounded bg-surface-dim/85 border border-outline-variant/60 hover:border-tertiary/60 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors">
-          <div><p class="font-label text-label-md text-on-surface">Taylor Series Formula Sheet &amp; Quiz</p><p class="font-body text-body-sm text-on-surface-variant">Handwritten OCR Ready</p></div>
-          <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
-        </a>
+        {% for plan in plans %}
+          <form method="post" action="{% url 'agent:roadmap' %}" class="rounded-lg bg-surface-dim/85 border {% if plan.status == 'completed' %}border-success/50{% else %}border-outline-variant/60{% endif %} p-gutter-md flex items-center justify-between gap-gutter-md">
+            {% csrf_token %}
+            <input type="hidden" name="plan_id" value="{{ plan.id }}">
+            <div class="min-w-0">
+              <p class="font-label text-label-md text-on-surface {% if plan.status == 'completed' %}line-through opacity-75{% endif %}">{{ plan.title }}</p>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                {{ plan.phase_label }} · {{ plan.recommended_minutes }} min
+                {% if plan.subject %} · {{ plan.subject.name }}{% endif %}
+              </p>
+              {% if plan.description %}
+                <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">{{ plan.description }}</p>
+              {% endif %}
+            </div>
+            <button type="submit" class="px-gutter-md py-gutter-xs rounded-full {% if plan.status == 'completed' %}bg-success text-on-success{% else %}bg-primary-container text-on-primary-container{% endif %} font-label text-label-sm shrink-0">
+              {% if plan.status == 'completed' %}Completed{% else %}Mark Done{% endif %}
+            </button>
+          </form>
+        {% empty %}
+          <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md text-body-sm text-on-surface-variant">
+            No study plan tasks assigned yet.
+          </div>
+        {% endfor %}
       </div>
-
-      <a href="{% url 'genai:assistant' %}" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-high/80 border border-outline-variant text-on-surface font-label text-label-md hover:border-tertiary/60 transition-colors">
-        <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">auto_awesome</span>
-        <span>Open in AI Study Assistant</span>
-      </a>
     </article>
   </div>
 </section>

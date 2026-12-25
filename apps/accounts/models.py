@@ -1,5 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 
 class User(AbstractUser):
@@ -62,3 +64,42 @@ class User(AbstractUser):
 
     def __str__(self):
         return f'{self.display_name} ({self.get_role_display()})'
+
+
+class StudentProfile(models.Model):
+    """Academic profile for a student user."""
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='student_profile',
+    )
+    student_code = models.CharField(max_length=24, unique=True)
+    grade_level = models.CharField(max_length=50, default='Grade 11')
+    section = models.CharField(max_length=80, default='AP STEM · Sec 1')
+    advisor = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='advised_students',
+        limit_choices_to={'role': User.Role.TEACHER},
+    )
+    is_synthetic = models.BooleanField(
+        default=False,
+        help_text='True when created by the synthetic seed_demo command.',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.user.display_name} ({self.student_code})'
+
+
+@receiver(post_save, sender=User)
+def ensure_student_profile(sender, instance, created, **kwargs):
+    """Automatically provision a StudentProfile when a student User is created."""
+    if instance.is_student and not hasattr(instance, 'student_profile'):
+        StudentProfile.objects.get_or_create(
+            user=instance,
+            defaults={'student_code': f'STU-{1000 + instance.pk}'},
+        )
