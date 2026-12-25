@@ -243,6 +243,55 @@ def get_gemini_config() -> tuple[str, str]:
     return api_key, model_name
 
 
+def create_gemini_client() -> tuple[genai.Client, str]:
+    """Build an authenticated google-genai Client and resolve the configured model name."""
+    api_key, model_name = get_gemini_config()
+    return _create_client(api_key), model_name
+
+
+def map_gemini_exception(exc: Exception) -> GenAIServiceError:
+    """Translate google-genai / network exceptions into user-friendly GenAIServiceError."""
+    if isinstance(exc, GenAIServiceError):
+        return exc
+    if isinstance(exc, genai_errors.APIError):
+        status_code = getattr(exc, 'code', None)
+        err_text = str(exc).lower()
+        if status_code == 429 or 'resource_exhausted' in err_text or 'rate' in err_text:
+            return GenAIServiceError(
+                'rate_limit',
+                429,
+                'The Gemini API rate limit was reached. Please wait a moment and try again.',
+            )
+        if status_code in (401, 403) or 'api_key' in err_text or 'permission' in err_text:
+            return GenAIServiceError(
+                'invalid_key',
+                503,
+                'Gemini API authentication failed. Verify GEMINI_API_KEY in your .env file.',
+            )
+        if status_code in (408, 504) or 'deadline' in err_text or 'timeout' in err_text:
+            return GenAIServiceError(
+                'timeout',
+                504,
+                'The AI request timed out. Please try again with a shorter prompt.',
+            )
+        return GenAIServiceError(
+            'api_error',
+            502,
+            'The Gemini service returned an unexpected error. Please try again shortly.',
+        )
+    if isinstance(exc, (TimeoutError, httpx2.TimeoutException)):
+        return GenAIServiceError(
+            'timeout',
+            504,
+            'Connection to the Gemini API timed out. Please try again.',
+        )
+    return GenAIServiceError(
+        'api_error',
+        502,
+        'Unable to reach the Gemini service right now. Please check your network and try again.',
+    )
+
+
 def _create_client(api_key: str) -> genai.Client:
     """Create a configured google-genai Client with a bounded HTTP timeout."""
     return genai.Client(

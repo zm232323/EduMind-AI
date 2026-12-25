@@ -594,6 +594,9 @@ class Command(BaseCommand):
                 },
             )
 
+        from apps.agent.tools import ensure_study_resources_seeded
+        ensure_study_resources_seeded()
+
         self.stdout.write(self.style.SUCCESS('Synthetic demo data seeded successfully!'))
         self.stdout.write('  Demo Teacher: elena.vance@edumind.demo / DemoTeacher123!')
         self.stdout.write('  Demo Student: maya.lin@edumind.demo / DemoStudent123!')

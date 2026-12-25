@@ -3,10 +3,16 @@
 {% block title %}Personalized Study Roadmap — EduMind AI{% endblock %}
 
 {% block header_actions %}
-<a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
-  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">quiz</span>
-  <span class="hidden sm:inline">Practice Quizzes</span>
-</a>
+<div class="flex items-center gap-gutter-sm">
+  <a href="{% url 'agent:workspace' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-tertiary/50 text-tertiary font-label text-label-sm">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">hub</span>
+    <span>Run AI Agent</span>
+  </a>
+  <a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">quiz</span>
+    <span class="hidden sm:inline">Practice Quizzes</span>
+  </a>
+</div>
 {% endblock %}
 
 {% block content %}
@@ -16,7 +22,7 @@
       <div class="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 class="font-headline text-title-lg text-on-surface">Overall Progress</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Real StudyPlan milestones from database</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Saved StudyPlan milestones from SQLite</p>
         </div>
         <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">{{ completed_plans }} / {{ total_plans }}</span>
       </div>
@@ -28,7 +34,7 @@
       </div>
 
       <p class="font-body text-body-sm text-on-surface-variant">
-        Click any study task to toggle completion. Automatic AI-generated roadmap updates arrive in Phase 5.
+        Click <strong>Mark Done</strong> on any task to track your completion, or run the AI Diagnostic Agent to refresh recommendations from your latest quiz scores.
       </p>
     </article>
   </div>
@@ -42,13 +48,26 @@
             {% csrf_token %}
             <input type="hidden" name="plan_id" value="{{ plan.id }}">
             <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-gutter-xs mb-1">
+                {% if plan.agent_run %}
+                  <span class="px-2 py-0.5 rounded-full bg-tertiary-container/25 border border-tertiary/40 text-tertiary font-label text-label-sm">
+                    {% if plan.agent_run.is_fallback %}Agent Fallback Plan{% else %}AI Agent Plan{% endif %}
+                  </span>
+                {% endif %}
+                <span class="font-label text-label-sm text-primary">{{ plan.phase_label }} · {{ plan.recommended_minutes }} min</span>
+                {% if plan.subject %}
+                  <span class="font-label text-label-sm text-on-surface-variant">· {{ plan.subject.name }}</span>
+                {% endif %}
+              </div>
               <p class="font-label text-label-md text-on-surface {% if plan.status == 'completed' %}line-through opacity-75{% endif %}">{{ plan.title }}</p>
-              <p class="font-body text-body-sm text-on-surface-variant">
-                {{ plan.phase_label }} · {{ plan.recommended_minutes }} min
-                {% if plan.subject %} · {{ plan.subject.name }}{% endif %}
-              </p>
               {% if plan.description %}
                 <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">{{ plan.description }}</p>
+              {% endif %}
+              {% if plan.resource %}
+                <a href="{{ plan.resource.url }}" class="inline-flex items-center gap-1 mt-gutter-xs font-label text-label-sm text-tertiary hover:underline">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+                  <span>{{ plan.resource.title }}</span>
+                </a>
               {% endif %}
             </div>
             <button type="submit" class="px-gutter-md py-gutter-xs rounded-full {% if plan.status == 'completed' %}bg-success text-on-success{% else %}bg-primary-container text-on-primary-container{% endif %} font-label text-label-sm shrink-0">
@@ -57,7 +76,7 @@
           </form>
         {% empty %}
           <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md text-body-sm text-on-surface-variant">
-            No study plan tasks assigned yet.
+            No study plan tasks assigned yet. Run the AI Diagnostic Agent to generate your personalized weekly roadmap.
           </div>
         {% endfor %}
       </div>

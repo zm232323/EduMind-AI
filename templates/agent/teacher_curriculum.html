@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}AI Curriculum Agent — EduMind AI{% endblock %}
 
@@ -10,19 +11,95 @@
 {% endblock %}
 
 {% block content %}
-<div class="gradient-border-wrap">
-  <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
-    <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label text-label-sm">
-      Phase 5 Placeholder · Teacher Tool-Calling Agent
-    </span>
-    <h2 class="font-display text-headline-md text-on-surface">AI Curriculum &amp; Intervention Agent</h2>
-    <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
-      This teacher-only view is wired and protected by role permissions. In Phase 5, the multi-tool Agentic AI workflow will analyze class weak topics and draft differentiated lesson plans here.
-    </p>
-    <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-      <a href="{% url 'dashboard:student_detail' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">Inspect Student Detail</a>
-      <a href="{% url 'quizzes:quiz_manage' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md">Quiz Studio</a>
+<div id="agent-runner-root"
+     data-run-url="{% url 'agent:run_stream' %}"
+     data-run-detail-template="/agent/runs/__ID__/"
+     class="flex flex-col gap-gutter-lg">
+  {% csrf_token %}
+
+  <section class="gradient-border-wrap">
+    <div class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
+      <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label text-label-sm">
+        Teacher Tool-Calling Intervention Agent
+      </span>
+      <h2 class="font-display text-headline-md text-on-surface">Run Student Diagnostic &amp; Study Plan Agent</h2>
+      <p class="font-body text-body-md text-on-surface-variant max-w-3xl">
+        Select an enrolled student below to run the 6-tool Gemini function-calling workflow on their database records, ML risk score, and quiz errors, and save an updated recovery plan to their Study Roadmap.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+        <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+          <label for="agent-student-select" class="font-label text-label-sm text-on-surface">Target Student</label>
+          <select id="agent-student-select" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+            {% for sp in students %}
+              <option value="{{ sp.id }}">{{ sp.user.display_name }} ({{ sp.student_code }} · {{ sp.user.email }})</option>
+            {% empty %}
+              <option value="">No students enrolled</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <label for="agent-goal-input" class="font-label text-label-sm text-on-surface">Intervention Goal (Optional)</label>
+          <input id="agent-goal-input" type="text" placeholder="e.g. Diagnose at-risk topics and assign weekly drill plan" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+        </div>
+        <div class="md:col-span-3">
+          <button id="agent-run-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span id="agent-run-label">Run AI Diagnostic Agent</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="agent-error-banner" role="alert" class="hidden rounded-lg bg-error-container/25 border border-error/60 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <p id="agent-error-text" class="font-body text-body-sm text-error"></p>
+        <button id="agent-fallback-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0">
+          Run Labeled Rule-Based Fallback
+        </button>
+      </div>
+      <div id="agent-fallback-banner" class="hidden rounded-lg bg-warning/15 border border-warning/60 p-gutter-md font-body text-body-sm text-warning"></div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <div class="lg:col-span-7 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-on-surface">Live Tool Steps</h3>
+          <span id="agent-status-badge" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-tertiary font-label text-label-sm">Ready</span>
+        </div>
+        <div id="agent-steps-container" class="flex flex-col gap-gutter-sm">
+          <p id="agent-steps-empty" class="font-body text-body-sm text-on-surface-variant">Select a student and click Run to view real-time tool calls.</p>
+        </div>
+        <div id="agent-summary-box" class="hidden rounded-lg bg-tertiary-container/15 border border-tertiary/50 p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-tertiary">Intervention Summary</span>
+          <p id="agent-summary-text" class="font-body text-body-md text-on-surface whitespace-pre-line"></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="lg:col-span-5 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <h3 class="font-headline text-title-lg text-on-surface">Recent Teacher Intervention Runs</h3>
+        <div class="flex flex-col gap-gutter-sm max-h-[520px] overflow-y-auto pr-gutter-xs">
+          {% for r in recent_runs %}
+            <button type="button" data-load-run="{{ r.id }}" class="text-left rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-tertiary/60 p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-tertiary">{{ r.student.user.display_name }} · Run #{{ r.id }}</span>
+                <span class="font-label text-label-sm {% if r.is_fallback %}text-warning{% else %}text-success{% endif %}">
+                  {% if r.is_fallback %}Fallback{% else %}Gemini{% endif %} ({{ r.step_count }} steps)
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant line-clamp-2">{{ r.summary_text|default:r.error_message }}</p>
+            </button>
+          {% empty %}
+            <p class="font-body text-body-sm text-on-surface-variant">No intervention runs logged yet.</p>
+          {% endfor %}
+        </div>
+      </article>
     </div>
   </section>
 </div>
+
+{{ latest_run_json|json_script:"initial-agent-run" }}
+<script src="{% static 'js/agent_runner.js' %}"></script>
 {% endblock %}

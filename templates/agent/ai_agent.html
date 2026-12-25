@@ -1,146 +1,124 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}AI Performance Agent — EduMind AI{% endblock %}
 
 {% block header_actions %}
-<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label text-label-sm">
-  <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
-  <span>Sample Trace · Phase 5 Agent</span>
-</span>
+<a href="{% url 'agent:roadmap' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-tertiary/50 text-tertiary font-label text-label-md">
+  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">route</span>
+  <span>Study Roadmap</span>
+</a>
 {% endblock %}
 
 {% block content %}
-<!-- Top Hero Action Banner (Placeholder Data) -->
-<section class="gradient-border-wrap">
-  <div class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
-    <div class="flex flex-col gap-gutter-xs max-w-2xl">
-      <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
-        <span class="material-symbols-outlined text-label-md" aria-hidden="true">hub</span>
-        <span>Multi-Tool Reasoning Engine</span>
-      </span>
-      <h2 class="font-display text-headline-md text-on-surface">Deep Academic Performance Audit</h2>
-      <p class="font-body text-body-md text-on-surface-variant">
-        Run the AI agent across attendance logs, handwritten scans, and quiz history to surface bottlenecks and build a 7-day score recovery plan.
-      </p>
+<div id="agent-runner-root"
+     data-run-url="{% url 'agent:run_stream' %}"
+     data-run-detail-template="/agent/runs/__ID__/"
+     class="flex flex-col gap-gutter-lg">
+  {% csrf_token %}
+
+  <!-- Top Control Banner -->
+  <section class="gradient-border-wrap">
+    <div class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">hub</span>
+            <span>6-Tool Gemini Function-Calling Agent · {{ resource_count }} Curated DB Resources</span>
+          </span>
+          <h2 class="font-display text-headline-md text-on-surface">Autonomous Academic Diagnostic &amp; Study Planner</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Gemini chooses which real Python tools to invoke in sequence (database performance, ML risk prediction, weak-topic discovery, curated DB resources, weekly plan creation, and saving to your Study Roadmap).
+          </p>
+        </div>
+
+        <button id="agent-run-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span id="agent-run-label">Run AI Diagnostic Agent</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="agent-goal-input" class="font-label text-label-sm text-on-surface-variant">Optional Focus Goal</label>
+        <input id="agent-goal-input" type="text" placeholder="e.g. Diagnose my weakest topics and build a focused weekly study schedule..." class="w-full rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+      </div>
+
+      <!-- Clear API Error Banner (with explicit Labeled Fallback option) -->
+      <div id="agent-error-banner" role="alert" class="hidden rounded-lg bg-error-container/25 border border-error/60 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <p id="agent-error-text" class="font-body text-body-sm text-error"></p>
+        <button id="agent-fallback-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0">
+          Run Labeled Rule-Based Fallback
+        </button>
+      </div>
+
+      <!-- Labeled Fallback Banner -->
+      <div id="agent-fallback-banner" class="hidden rounded-lg bg-warning/15 border border-warning/60 p-gutter-md font-body text-body-sm text-warning"></div>
     </div>
+  </section>
 
-    <a href="{% url 'agent:roadmap' %}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl shrink-0">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
-      <span>View Generated Roadmap</span>
-    </a>
-  </div>
-</section>
-
-<!-- Main Split: Tool Execution Trace + Result Summary -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <div class="lg:col-span-6 gradient-border-wrap">
-    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <div>
-          <h2 class="font-headline text-title-lg text-on-surface">Live Tool Steps (Sample)</h2>
-          <p class="font-body text-body-sm text-on-surface-variant">Real-time agent execution trace</p>
-        </div>
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-tertiary font-label text-label-sm tabular-nums">4 / 4 Tools</span>
-      </div>
-
-      <div class="flex flex-col gap-gutter-md">
-        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-start gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Fetch Attendance &amp; Study Logs</p><span class="font-label text-label-sm text-success tabular-nums">0.4s</span></div>
-            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Verified 96.8% attendance and 28.5h study cadence.</p>
-          </div>
-        </div>
-
-        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-start gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Parse Handwritten &amp; Quiz Errors</p><span class="font-label text-label-sm text-success tabular-nums">1.1s</span></div>
-            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Scanned 42 problem sets; isolated 3 recurring error patterns.</p>
-          </div>
-        </div>
-
-        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-start gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Run Risk Prediction Model</p><span class="font-label text-label-sm text-success tabular-nums">0.9s</span></div>
-            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Flagged Organic Chem Stereoisomers (68%) as priority focus.</p>
-          </div>
-        </div>
-
-        <div class="rounded-lg bg-primary-container/15 border border-tertiary/60 p-gutter-md flex items-start gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span></span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Synthesize 7-Day Recovery Plan</p><span class="font-label text-label-sm text-tertiary">Done</span></div>
-            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Generated 3 targeted drills projected to lift finals by +4.8%.</p>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-    <div class="gradient-border-wrap">
+  <!-- Live Tool Trace + Diagnostic Summary + History -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <!-- Left: Real-Time Streaming Steps (Span 7) -->
+    <div class="lg:col-span-7 gradient-border-wrap">
       <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
           <div>
-            <h2 class="font-headline text-title-lg text-on-surface">Result Summary</h2>
-            <p class="font-body text-body-sm text-on-surface-variant">Diagnostic synthesis for {{ request.user.display_name }}</p>
+            <h2 class="font-headline text-title-lg text-on-surface">Live Tool Execution Trace</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Steps stream from the server as each real tool executes</p>
           </div>
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Low Overall Risk</span>
+          <span id="agent-status-badge" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-tertiary font-label text-label-sm">Ready</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-gutter-sm">
-          <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
-            <p class="font-label text-label-sm text-on-surface-variant">Current Average</p>
-            <p class="font-display text-headline-sm text-on-surface tabular-nums">91.4%</p>
+        <div id="agent-steps-container" class="flex flex-col gap-gutter-sm">
+          <p id="agent-steps-empty" class="font-body text-body-sm text-on-surface-variant">
+            Click <strong>Run AI Diagnostic Agent</strong> above to watch Gemini inspect your records, run the ML risk model, find weak topics, match curated resources, and save a new Study Plan.
+          </p>
+        </div>
+
+        <!-- Final Summary Card -->
+        <div id="agent-summary-box" class="hidden rounded-lg bg-tertiary-container/15 border border-tertiary/50 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-tertiary">Agent Diagnostic Summary</span>
+            <a id="agent-roadmap-link" href="{% url 'agent:roadmap' %}" class="hidden px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Open Updated Roadmap</a>
           </div>
-          <div class="rounded bg-surface-dim/80 border border-tertiary/40 p-gutter-md">
-            <p class="font-label text-label-sm text-tertiary">Projected</p>
-            <p class="font-display text-headline-sm text-tertiary tabular-nums">96.2%</p>
-          </div>
-          <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
-            <p class="font-label text-label-sm text-on-surface-variant">Score Uplift</p>
-            <p class="font-display text-headline-sm text-success tabular-nums">+4.8%</p>
-          </div>
+          <p id="agent-summary-text" class="font-body text-body-md text-on-surface whitespace-pre-line"></p>
         </div>
       </article>
     </div>
 
-    <div class="gradient-border-wrap flex-1">
-      <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div>
-            <h2 class="font-headline text-title-lg text-on-surface">Projected Mastery Uplift</h2>
-            <p class="font-body text-body-sm text-on-surface-variant">Baseline trajectory vs. AI recovery plan</p>
-          </div>
-          <span class="font-label text-label-sm text-tertiary">7-Day Forecast</span>
+    <!-- Right: Saved Agent Run History (Span 5) -->
+    <div class="lg:col-span-5 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface">Saved Agent Run Logs</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Every tool call, input, output, status, and duration is persisted in SQLite</p>
         </div>
 
-        <div class="rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md">
-          <svg viewBox="0 0 520 150" class="w-full h-36 overflow-visible" role="img" aria-label="Projected score uplift from 88% to 96.2%">
-            <defs>
-              <linearGradient id="agentLineGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#4F46E5"></stop>
-                <stop offset="55%" stop-color="#7C3AED"></stop>
-                <stop offset="100%" stop-color="#4CD7F6"></stop>
-              </linearGradient>
-            </defs>
-            <line x1="30" y1="25" x2="500" y2="25" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
-            <line x1="30" y1="70" x2="500" y2="70" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
-            <line x1="30" y1="115" x2="500" y2="115" stroke="#464555" stroke-opacity="0.5"></line>
-            <polyline points="40,95 260,88 490,80" fill="none" stroke="#918FA1" stroke-width="2" stroke-dasharray="5 5"></polyline>
-            <polyline points="40,95 260,58 490,32" fill="none" stroke="url(#agentLineGrad)" stroke-width="3.5" stroke-linecap="round"></polyline>
-            <circle cx="40" cy="95" r="4" fill="#C3C0FF"></circle>
-            <circle cx="260" cy="58" r="4" fill="#D2BBFF"></circle>
-            <circle cx="490" cy="32" r="5.5" fill="#4CD7F6" stroke="#0D1322" stroke-width="2"></circle>
-            <text x="32" y="136" fill="#C7C4D8" font-size="10" font-family="Inter">Day 1</text>
-            <text x="248" y="136" fill="#C7C4D8" font-size="10" font-family="Inter">Day 4</text>
-            <text x="468" y="136" fill="#4CD7F6" font-size="10" font-family="Inter" font-weight="600">Day 7</text>
-          </svg>
+        <div class="flex flex-col gap-gutter-sm max-h-[520px] overflow-y-auto pr-gutter-xs">
+          {% for r in recent_runs %}
+            <button type="button" data-load-run="{{ r.id }}" class="text-left rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-tertiary/60 p-gutter-md flex flex-col gap-1 transition-colors">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-tertiary">
+                  Run #{{ r.id }} · {% if r.is_fallback %}Rule-Based Fallback{% else %}{{ r.model_name }}{% endif %}
+                </span>
+                <span class="px-2 py-0.5 rounded-full font-label text-label-sm {% if r.status == 'completed' %}bg-success/20 text-success{% else %}bg-error/20 text-error{% endif %}">
+                  {{ r.get_status_display }} ({{ r.step_count }} steps)
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant line-clamp-2">
+                {{ r.summary_text|default:r.error_message|default:r.goal_prompt }}
+              </p>
+              <span class="font-body text-body-sm text-outline">{{ r.started_at|date:"M d, Y H:i" }}</span>
+            </button>
+          {% empty %}
+            <p class="font-body text-body-sm text-on-surface-variant">No agent runs recorded yet.</p>
+          {% endfor %}
         </div>
       </article>
     </div>
-  </div>
-</section>
+  </section>
+</div>
+
+{{ latest_run_json|json_script:"initial-agent-run" }}
+<script src="{% static 'js/agent_runner.js' %}"></script>
 {% endblock %}
