@@ -11,27 +11,42 @@
 
 {% block content %}
 {% if profile %}
-  <!-- Top Student Summary (Real DB Metrics + ML "Coming soon") -->
+  <!-- Top Student Summary (Real DB Metrics + Live ML Predictions) -->
   <section aria-label="Student Prediction Summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
     <div class="gradient-border-wrap">
       <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
           <span class="font-label text-label-md text-on-surface-variant">Predicted Performance</span>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-tertiary font-label text-label-sm">ML Phase</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-tertiary font-label text-label-sm">{{ ml_pred.predicted_category }}</span>
         </div>
-        <p class="font-display text-headline-md text-tertiary">Coming soon</p>
-        <p class="font-body text-body-sm text-on-surface-variant">Scikit-learn forecast will render here once trained.</p>
+        {% if ml_pred.has_data %}
+          <p class="font-display text-headline-lg text-tertiary tabular-nums">{{ ml_pred.predicted_score }}%</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ ml_pred.best_regressor }} · {{ ml_pred.best_classifier }}</p>
+        {% else %}
+          <p class="font-display text-headline-md text-on-surface-variant">No Data</p>
+          <p class="font-body text-body-sm text-on-surface-variant">No academic records found yet.</p>
+        {% endif %}
       </article>
     </div>
 
     <div class="gradient-border-wrap">
       <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
-          <span class="font-label text-label-md text-on-surface-variant">Risk Status</span>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-tertiary font-label text-label-sm">ML Phase</span>
+          <span class="font-label text-label-md text-on-surface-variant">Risk Status (ML)</span>
+          {% if ml_pred.risk_tier == 'high' %}
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">{{ ml_pred.risk_status }}</span>
+          {% elif ml_pred.risk_tier == 'watchlist' %}
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">{{ ml_pred.risk_status }}</span>
+          {% else %}
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">{{ ml_pred.risk_status }}</span>
+          {% endif %}
         </div>
-        <p class="font-display text-headline-md text-on-surface">Coming soon</p>
-        <p class="font-body text-body-sm text-on-surface-variant">At-risk classifier will populate this card.</p>
+        <p class="font-display text-headline-md text-on-surface tabular-nums">{{ ml_pred.at_risk_probability }}% At-Risk Prob</p>
+        <div class="space-y-0.5">
+          {% for reason in ml_pred.reasons %}
+            <p class="font-body text-body-sm text-on-surface-variant">• {{ reason }}</p>
+          {% endfor %}
+        </div>
       </article>
     </div>
 

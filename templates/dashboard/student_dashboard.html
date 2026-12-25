@@ -16,7 +16,7 @@
 {% endblock %}
 
 {% block content %}
-<!-- Top KPI Bento Row (Real DB Data + ML "Coming soon") -->
+<!-- Top KPI Bento Row (Real DB Data + Live ML Prediction) -->
 <section aria-label="Key Academic Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
   <div class="gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
@@ -76,18 +76,22 @@
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
         </span>
       </div>
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <p class="font-display text-headline-sm text-tertiary">Coming soon</p>
-        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm">ML Phase</span>
-      </div>
-      <p class="font-body text-body-sm text-on-surface-variant">Scikit-learn forecast will appear here</p>
+      {% if ml_pred.has_data %}
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p class="font-display text-headline-lg text-on-surface tabular-nums">{{ ml_pred.predicted_score }}%</p>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">{{ ml_pred.predicted_category }}</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">ML forecast · {{ ml_pred.best_regressor }}</p>
+      {% else %}
+        <p class="font-display text-headline-sm text-on-surface-variant">No Records Yet</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Add academic records to unlock predictions</p>
+      {% endif %}
     </article>
   </div>
 </section>
 
 <!-- Charts & Risk Status Row -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <!-- Scores & Assignment Trajectory Chart -->
   <div class="lg:col-span-8 gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
@@ -135,23 +139,27 @@
     </article>
   </div>
 
-  <!-- Risk Status (Coming Soon) + Weak Topics from Quizzes -->
+  <!-- Live ML Risk Status + Weak Topics -->
   <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
     <div class="gradient-border-wrap">
       <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
           <div>
-            <h2 class="font-headline text-title-lg text-on-surface">Risk Status</h2>
-            <p class="font-body text-body-sm text-on-surface-variant">ML Early-Warning Classifier</p>
+            <h2 class="font-headline text-title-lg text-on-surface">Risk Status (ML)</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">At-Risk Probability: {{ ml_pred.at_risk_probability }}%</p>
           </div>
-          <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-tertiary font-label text-label-sm">Coming soon</span>
+          {% if ml_pred.risk_tier == 'high' %}
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">{{ ml_pred.risk_status }}</span>
+          {% elif ml_pred.risk_tier == 'watchlist' %}
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">{{ ml_pred.risk_status }}</span>
+          {% else %}
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">{{ ml_pred.risk_status }}</span>
+          {% endif %}
         </div>
-        <div class="flex items-center justify-between gap-gutter-md rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
-          <div>
-            <p class="font-display text-title-lg text-on-surface">Coming soon</p>
-            <p class="font-body text-body-sm text-on-surface-variant">Available once ML phase is trained</p>
-          </div>
-          <span class="material-symbols-outlined text-display-md text-secondary shrink-0" aria-hidden="true">shield_with_heart</span>
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md space-y-1">
+          {% for reason in ml_pred.reasons %}
+            <p class="font-body text-body-sm text-on-surface-variant">• {{ reason }}</p>
+          {% endfor %}
         </div>
       </article>
     </div>
@@ -185,7 +193,6 @@
 
 <!-- Attendance & Study Hours Charts + Subject Mastery -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <!-- Attendance Trend Chart -->
   <div class="lg:col-span-4 gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between">
@@ -216,7 +223,6 @@
     </article>
   </div>
 
-  <!-- Study Hours Bar Chart -->
   <div class="lg:col-span-4 gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between">
@@ -241,7 +247,6 @@
     </article>
   </div>
 
-  <!-- Subject Scores & Mastery -->
   <div class="lg:col-span-4 gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between">

@@ -4,6 +4,10 @@
 
 {% block header_actions %}
 <div class="flex items-center gap-gutter-sm">
+  <a href="{% url 'ml:analytics' %}" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-tertiary/60">
+    <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">analytics</span>
+    <span>ML Metrics</span>
+  </a>
   <a href="{% url 'quizzes:quiz_manage' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02]">
     <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add_circle</span>
     <span class="hidden sm:inline">Manage Quizzes</span>
@@ -12,7 +16,7 @@
 {% endblock %}
 
 {% block content %}
-<!-- Top Class KPIs (Real DB Data + ML "Coming soon") -->
+<!-- Top Class KPIs (Real DB Data + Live ML Risk Counts) -->
 <section aria-label="Class Overview Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
   <div class="gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
@@ -43,13 +47,16 @@
   <div class="gradient-border-wrap">
     <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
       <div class="flex items-center justify-between gap-gutter-sm">
-        <span class="font-label text-label-md text-on-surface-variant">Risk Status (ML)</span>
+        <span class="font-label text-label-md text-on-surface-variant">At-Risk Flagged (ML)</span>
         <span class="w-9 h-9 rounded bg-warning/15 border border-warning/40 flex items-center justify-center text-warning shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
         </span>
       </div>
-      <p class="font-display text-headline-sm text-tertiary">Coming soon</p>
-      <p class="font-body text-body-sm text-on-surface-variant">Risk model arrives in ML phase</p>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <p class="font-display text-headline-lg text-warning tabular-nums">{{ at_risk_total }}</p>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums">{{ high_risk_count }} High Risk</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">{{ watchlist_count }} on Watchlist</p>
     </article>
   </div>
 
@@ -127,35 +134,37 @@
   </div>
 </section>
 
-<!-- Real Enrolled Students Table -->
+<!-- Enrolled Students Table with Live ML Predictions & Risk Filter -->
 <section class="gradient-border-wrap">
   <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
       <div>
-        <h2 class="font-headline text-headline-sm text-on-surface">Enrolled Students</h2>
-        <p class="font-body text-body-sm text-on-surface-variant">Click any student to inspect detailed records and quiz history</p>
+        <h2 class="font-headline text-headline-sm text-on-surface">Enrolled Students &amp; ML Risk Watchlist</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">Live scikit-learn final score forecast and risk flags</p>
       </div>
-      <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm">
-        Predicted Risk: Coming soon
-      </span>
+      <div class="inline-flex flex-wrap gap-gutter-xs p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60 self-start">
+        <button type="button" data-filter="all" class="risk-filter px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All ({{ student_count }})</button>
+        <button type="button" data-filter="high" class="risk-filter px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm">High Risk ({{ high_risk_count }})</button>
+        <button type="button" data-filter="watchlist" class="risk-filter px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm">Watchlist ({{ watchlist_count }})</button>
+      </div>
     </div>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse min-w-[680px]">
+      <table class="w-full text-left border-collapse min-w-[740px]">
         <thead>
           <tr class="border-b border-outline-variant/40 font-label text-label-sm text-on-surface-variant">
             <th class="pb-gutter-sm pr-gutter-md">Student</th>
             <th class="pb-gutter-sm pr-gutter-md">Section &amp; Lowest Subject</th>
             <th class="pb-gutter-sm pr-gutter-md">Attendance</th>
-            <th class="pb-gutter-sm pr-gutter-md">Study Hours</th>
             <th class="pb-gutter-sm pr-gutter-md">Current Avg</th>
+            <th class="pb-gutter-sm pr-gutter-md">ML Predicted</th>
             <th class="pb-gutter-sm pr-gutter-md">Risk Status</th>
             <th class="pb-gutter-sm text-right">Details</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-outline-variant/30 font-body text-body-sm">
           {% for row in student_rows %}
-            <tr class="hover:bg-surface-container-high/35 transition-colors">
+            <tr data-risk="{{ row.ml_pred.risk_tier }}" class="student-row hover:bg-surface-container-high/35 transition-colors">
               <td class="py-gutter-md pr-gutter-md">
                 <a href="{% url 'dashboard:student_detail_by_id' row.profile.id %}" class="flex items-center gap-gutter-sm group">
                   <span class="w-9 h-9 rounded-full bg-primary-container/30 border border-primary/40 flex items-center justify-center font-label text-label-sm text-primary shrink-0">{{ row.profile.user.initials }}</span>
@@ -170,10 +179,23 @@
                 <p class="text-on-surface-variant">{{ row.weak_summary }}</p>
               </td>
               <td class="py-gutter-md pr-gutter-md tabular-nums text-on-surface">{{ row.attendance }}%</td>
-              <td class="py-gutter-md pr-gutter-md tabular-nums text-on-surface">{{ row.study_hours }}h</td>
-              <td class="py-gutter-md pr-gutter-md tabular-nums {% if row.avg_score < 75 and row.has_records %}text-warning{% else %}text-success{% endif %}">{{ row.avg_score }}%</td>
+              <td class="py-gutter-md pr-gutter-md tabular-nums text-on-surface">{{ row.avg_score }}%</td>
+              <td class="py-gutter-md pr-gutter-md tabular-nums">
+                {% if row.ml_pred.has_data %}
+                  <p class="text-tertiary font-medium">{{ row.ml_pred.predicted_score }}%</p>
+                  <p class="text-on-surface-variant">{{ row.ml_pred.predicted_category }}</p>
+                {% else %}
+                  <span class="text-on-surface-variant">No Data</span>
+                {% endif %}
+              </td>
               <td class="py-gutter-md pr-gutter-md">
-                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-tertiary font-label text-label-sm">Coming soon</span>
+                {% if row.ml_pred.risk_tier == 'high' %}
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">{{ row.ml_pred.risk_status }}</span>
+                {% elif row.ml_pred.risk_tier == 'watchlist' %}
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">{{ row.ml_pred.risk_status }}</span>
+                {% else %}
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">{{ row.ml_pred.risk_status }}</span>
+                {% endif %}
               </td>
               <td class="py-gutter-md text-right">
                 <a href="{% url 'dashboard:student_detail_by_id' row.profile.id %}" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:opacity-90">
@@ -191,4 +213,23 @@
     </div>
   </article>
 </section>
+
+<script>
+  (function () {
+    var filters = document.querySelectorAll('.risk-filter');
+    var rows = document.querySelectorAll('.student-row');
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-filter');
+        filters.forEach(function (b) {
+          b.className = 'risk-filter px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+        });
+        btn.className = 'risk-filter px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+        rows.forEach(function (row) {
+          row.classList.toggle('hidden', mode !== 'all' && row.getAttribute('data-risk') !== mode);
+        });
+      });
+    });
+  })();
+</script>
 {% endblock %}

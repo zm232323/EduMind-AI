@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Performance Charts — EduMind AI{% endblock %}
+{% block title %}ML Performance Models — EduMind AI{% endblock %}
 
 {% block header_actions %}
 <a href="{% url 'dashboard:teacher_dashboard' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">
@@ -10,19 +10,146 @@
 {% endblock %}
 
 {% block content %}
-<div class="gradient-border-wrap">
-  <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
-    <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
-      Phase 3 Placeholder · Scikit-Learn ML Analytics
-    </span>
-    <h2 class="font-display text-headline-md text-on-surface">Cohort Risk &amp; Performance Models</h2>
-    <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
-      This teacher-only view is wired and protected by role permissions. In Phase 3, scikit-learn regression and at-risk classification models will populate live cohort predictions here.
-    </p>
-    <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-      <a href="{% url 'dashboard:teacher_dashboard' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">Back to Class Overview</a>
-      <a href="{% url 'dashboard:student_detail' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md">Inspect Sample Student</a>
+{% if metadata %}
+  <!-- Model Selection Summary -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+    <div class="gradient-border-wrap">
+      <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Selected Regressor</span>
+        <p class="font-display text-title-lg text-tertiary">{{ metadata.best_regressor }}</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Trained on {{ metadata.train_rows }} / tested on {{ metadata.test_rows }}</p>
+      </article>
+    </div>
+    <div class="gradient-border-wrap">
+      <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Selected Classifier</span>
+        <p class="font-display text-title-lg text-primary">{{ metadata.best_classifier }}</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Prioritizes At-Risk Recall</p>
+      </article>
+    </div>
+    <div class="gradient-border-wrap">
+      <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Cohort High Risk</span>
+        <p class="font-display text-headline-md text-error tabular-nums">{{ risk_counts.high }}</p>
+        <p class="font-body text-body-sm text-on-surface-variant">{{ risk_counts.watchlist }} Watchlist · {{ risk_counts.low }} Low Risk</p>
+      </article>
+    </div>
+    <div class="gradient-border-wrap">
+      <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Training Dataset</span>
+        <p class="font-display text-title-lg text-on-surface tabular-nums">{{ metadata.clean_rows }} Records</p>
+        <p class="font-body text-body-sm text-on-surface-variant">{% if metadata.is_synthetic %}Synthetic (seed {{ metadata.random_state }}){% else %}{{ metadata.dataset_source }}{% endif %}</p>
+      </article>
     </div>
   </section>
-</div>
+
+  <!-- Regression & Classification Tables -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <div class="lg:col-span-6 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface">Regression Model Comparison (Score Prediction)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/40 font-label text-label-sm text-on-surface-variant">
+                <th class="pb-gutter-sm pr-gutter-sm">Model</th>
+                <th class="pb-gutter-sm pr-gutter-sm">MAE</th>
+                <th class="pb-gutter-sm pr-gutter-sm">RMSE</th>
+                <th class="pb-gutter-sm">R&#x00B2;</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30 font-body text-body-sm">
+              {% for r in metadata.regression_comparison %}
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm text-on-surface font-medium">{{ r.Model }}</td>
+                  <td class="py-gutter-sm pr-gutter-sm tabular-nums text-on-surface-variant">{{ r.MAE }}</td>
+                  <td class="py-gutter-sm pr-gutter-sm tabular-nums text-tertiary">{{ r.RMSE }}</td>
+                  <td class="py-gutter-sm tabular-nums text-success">{{ r.R2 }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="lg:col-span-6 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface">Classification Comparison (At-Risk Recall Priority)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/40 font-label text-label-sm text-on-surface-variant">
+                <th class="pb-gutter-sm pr-gutter-sm">Model</th>
+                <th class="pb-gutter-sm pr-gutter-sm">Acc</th>
+                <th class="pb-gutter-sm pr-gutter-sm">F1 (W)</th>
+                <th class="pb-gutter-sm pr-gutter-sm">At-Risk Recall</th>
+                <th class="pb-gutter-sm">At-Risk F1</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30 font-body text-body-sm">
+              {% for c in metadata.classification_comparison %}
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-sm text-on-surface font-medium">{{ c.Model }}</td>
+                  <td class="py-gutter-sm pr-gutter-sm tabular-nums text-on-surface-variant">{{ c.Accuracy }}</td>
+                  <td class="py-gutter-sm pr-gutter-sm tabular-nums text-on-surface-variant">{{ c.F1_Weighted }}</td>
+                  <td class="py-gutter-sm pr-gutter-sm tabular-nums text-tertiary font-semibold">{{ c.At_Risk_Recall }}</td>
+                  <td class="py-gutter-sm tabular-nums text-success">{{ c.At_Risk_F1 }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Confusion Matrix & Documented At-Risk Rules -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <div class="lg:col-span-6 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface">Test Confusion Matrix ({{ metadata.best_classifier }})</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/40 font-label text-label-sm text-on-surface-variant">
+                <th class="pb-gutter-sm text-left">Actual \ Pred</th>
+                {% for lbl in metadata.class_order %}
+                  <th class="pb-gutter-sm">{{ lbl }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/30 font-body text-body-sm">
+              {% for row in cm_rows %}
+                <tr>
+                  <td class="py-gutter-sm text-left font-label text-label-sm text-on-surface">{{ row.label }}</td>
+                  {% for v in row.values %}
+                    <td class="py-gutter-sm tabular-nums {% if forloop.counter == forloop.parentloop.counter %}text-tertiary font-semibold{% else %}text-on-surface-variant{% endif %}">{{ v }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="lg:col-span-6 gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface">Documented At-Risk Flagging Rules</h2>
+        <ul class="space-y-gutter-sm font-body text-body-sm text-on-surface-variant">
+          {% for rule in metadata.at_risk_rules %}
+            <li class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md text-on-surface">{{ rule }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+  </section>
+{% else %}
+  <div class="gradient-border-wrap">
+    <div class="rounded-lg glass-card p-gutter-xl text-center text-body-md text-on-surface-variant">
+      ML metadata not found. Execute <code class="text-tertiary">notebooks/01_eda_ml.ipynb</code> to train models.
+    </div>
+  </div>
+{% endif %}
 {% endblock %}

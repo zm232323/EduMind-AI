@@ -229,24 +229,25 @@ class Phase3QuizAndDataIsolationTests(TestCase):
         self.assertTrue(s2_attempt.timed_out)
         self.assertEqual(s2_attempt.score, Decimal('0.00'))
 
-    def test_student_dashboard_shows_only_own_data_and_ml_coming_soon(self):
+    def test_student_dashboard_shows_only_own_data_and_ml_predictions(self):
         self.client.force_login(self.student_1)
         resp = self.client.get(reverse('dashboard:student_dashboard'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, '89.0%')
         self.assertContains(resp, '95.0%')
-        self.assertContains(resp, 'Coming soon')
+        self.assertContains(resp, 'Predicted Performance')
+        self.assertContains(resp, 'Risk Status (ML)')
         # Student 2's 58.0% / 71.0% must never leak onto Student 1's dashboard
         self.assertNotContains(resp, '58.0%')
         self.assertNotContains(resp, '71.0%')
 
-    def test_teacher_dashboard_and_student_detail_real_data_and_coming_soon(self):
+    def test_teacher_dashboard_and_student_detail_real_data_and_ml_predictions(self):
         self.client.force_login(self.teacher_a)
         dash = self.client.get(reverse('dashboard:teacher_dashboard'))
         self.assertEqual(dash.status_code, 200)
         self.assertContains(dash, 'Alice One')
         self.assertContains(dash, 'Bob Two')
-        self.assertContains(dash, 'Coming soon')
+        self.assertContains(dash, 'High Risk')
 
         detail = self.client.get(
             reverse('dashboard:student_detail_by_id', args=[self.student_2.student_profile.id])
@@ -254,4 +255,4 @@ class Phase3QuizAndDataIsolationTests(TestCase):
         self.assertEqual(detail.status_code, 200)
         self.assertContains(detail, 'Bob Two')
         self.assertContains(detail, '58.0%')
-        self.assertContains(detail, 'Coming soon')
+        self.assertContains(detail, 'At-Risk Prob')

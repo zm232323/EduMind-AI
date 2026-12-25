@@ -1,11 +1,11 @@
 from collections import defaultdict
 from pathlib import Path
 from django.conf import settings
-from django.db.models import Avg, Count, Sum
 from django.shortcuts import get_object_or_404, render
 from apps.accounts.decorators import student_required, teacher_required
 from apps.accounts.models import StudentProfile
 from apps.agent.models import StudyPlan
+from apps.ml.services import predict_student_performance
 from apps.quizzes.models import AttemptAnswer, Quiz, QuizAttempt
 from .models import AcademicRecord
 
@@ -104,7 +104,7 @@ def home(request):
 
 @student_required
 def student_dashboard(request):
-    """Student Overview dashboard powered strictly by the logged-in student's own DB data."""
+    """Student Overview dashboard powered strictly by the logged-in student's DB data & ML predictions."""
     profile = _get_or_create_profile(request.user)
     records = list(
         AcademicRecord.objects.filter(student=profile)
@@ -133,7 +133,6 @@ def student_dashboard(request):
 
     quiz_avg = round(sum(float(a.percentage) for a in attempts) / len(attempts), 1) if attempts else None
 
-    # Per-subject breakdown for this student only
     subj_buckets = defaultdict(lambda: {'exams': [], 'assigns': [], 'hours': 0.0})
     for r in records:
         b = subj_buckets[r.subject.name]
@@ -163,6 +162,7 @@ def student_dashboard(request):
 
     weak_topics = _student_weak_topics(request.user)
     study_plans_count = StudyPlan.objects.filter(student=profile).exclude(status=StudyPlan.Status.COMPLETED).count()
+    ml_pred = predict_student_performance(records)
 
     return render(
         request,
@@ -186,13 +186,14 @@ def student_dashboard(request):
             'subject_scores': subject_scores,
             'weak_topics': weak_topics[:4],
             'study_plans_count': study_plans_count,
+            'ml_pred': ml_pred,
         },
     )
 
 
 @teacher_required
 def teacher_dashboard(request):
-    """Teacher Command Center powered by real database students, records, and quizzes."""
+    """Teacher Command Center powered by real database records and live ML risk predictions."""
     profiles = list(
         StudentProfile.objects.select_related('user', 'advisor')
         .prefetch_related('academic_records__subject')
@@ -211,11 +212,15 @@ def teacher_dashboard(request):
         class_avg = 0.0
         class_att = 0.0
 
-    # Score distribution & per-student real table rows
     bands = {'90_100': 0, '80_89': 0, '70_79': 0, 'under_70': 0}
     student_rows = []
+    high_risk_count = 0
+    watchlist_count = 0
+
     for prof in profiles:
         recs = list(prof.academic_records.all())
+        ml_pred = predict_student_performance(recs)
+
         if recs:
             s_avg = round(sum(float(r.exam_score) for r in recs) / len(recs), 1)
             s_att = round(sum(float(r.attendance_rate) for r in recs) / len(recs), 1)
@@ -241,6 +246,12 @@ def teacher_dashboard(request):
         elif recs:
             bands['under_70'] += 1
 
+        if ml_pred['has_data']:
+            if ml_pred['risk_tier'] == 'high':
+                high_risk_count += 1
+            elif ml_pred['risk_tier'] == 'watchlist':
+                watchlist_count += 1
+
         student_rows.append({
             'profile': prof,
             'avg_score': s_avg,
@@ -248,6 +259,7 @@ def teacher_dashboard(request):
             'study_hours': s_hrs,
             'weak_summary': weak_summary,
             'has_records': bool(recs),
+            'ml_pred': ml_pred,
         })
 
     max_band = max(bands.values(), default=1) or 1
@@ -271,6 +283,9 @@ def teacher_dashboard(request):
             'student_count': len(profiles),
             'quiz_count': teacher_quizzes.count(),
             'attempts_count': completed_attempts.count(),
+            'high_risk_count': high_risk_count,
+            'watchlist_count': watchlist_count,
+            'at_risk_total': high_risk_count + watchlist_count,
             'weekly_points': weekly_points,
             'band_bars': band_bars,
             'student_rows': student_rows,
@@ -280,7 +295,7 @@ def teacher_dashboard(request):
 
 @teacher_required
 def student_detail(request, student_id=None):
-    """Detailed view for a single student's real academic records and quiz history."""
+    """Detailed view for a single student's real academic records, quiz history, and ML risk forecast."""
     if student_id is not None:
         profile = get_object_or_404(StudentProfile.objects.select_related('user'), id=student_id)
     else:
@@ -311,6 +326,7 @@ def student_detail(request, student_id=None):
     )
     weak_topics = _student_weak_topics(profile.user)
     study_plans = list(StudyPlan.objects.filter(student=profile).select_related('subject', 'topic'))
+    ml_pred = predict_student_performance(records)
 
     if records:
         course_avg = round(sum(float(r.exam_score) for r in records) / len(records), 1)
@@ -335,5 +351,6 @@ def student_detail(request, student_id=None):
             'attempts': attempts[:6],
             'weak_topics': weak_topics,
             'study_plans': study_plans,
+            'ml_pred': ml_pred,
         },
     )

@@ -1,0 +1,123 @@
+{
+  "dataset_source": "synthetic_student_records.csv",
+  "is_synthetic": true,
+  "random_state": 42,
+  "raw_rows": 2040,
+  "duplicates_removed": 40,
+  "clean_rows": 2000,
+  "train_rows": 1600,
+  "test_rows": 400,
+  "features": [
+    "study_hours",
+    "attendance",
+    "assignment_score",
+    "previous_exam_score"
+  ],
+  "class_order": [
+    "At-Risk",
+    "Developing",
+    "Proficient",
+    "Excellent"
+  ],
+  "best_regressor": "Linear Regression",
+  "regression_comparison": [
+    {
+      "Model": "Linear Regression",
+      "MAE": 3.664,
+      "RMSE": 4.739,
+      "R2": 0.8734
+    },
+    {
+      "Model": "Ridge Regression",
+      "MAE": 3.665,
+      "RMSE": 4.739,
+      "R2": 0.8734
+    },
+    {
+      "Model": "Random Forest Regressor",
+      "MAE": 3.791,
+      "RMSE": 4.885,
+      "R2": 0.8655
+    },
+    {
+      "Model": "Gradient Boosting Regressor",
+      "MAE": 3.81,
+      "RMSE": 4.886,
+      "R2": 0.8655
+    }
+  ],
+  "best_classifier": "Logistic Regression (Balanced)",
+  "classification_comparison": [
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "Accuracy": 0.71,
+      "Precision_Weighted": 0.7275,
+      "Recall_Weighted": 0.71,
+      "F1_Weighted": 0.711,
+      "At_Risk_Precision": 0.7209,
+      "At_Risk_Recall": 0.8378,
+      "At_Risk_F1": 0.775
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "Accuracy": 0.745,
+      "Precision_Weighted": 0.7499,
+      "Recall_Weighted": 0.745,
+      "F1_Weighted": 0.7454,
+      "At_Risk_Precision": 0.7625,
+      "At_Risk_Recall": 0.8243,
+      "At_Risk_F1": 0.7922
+    },
+    {
+      "Model": "HistGradientBoosting (Balanced)",
+      "Accuracy": 0.74,
+      "Precision_Weighted": 0.7418,
+      "Recall_Weighted": 0.74,
+      "F1_Weighted": 0.7404,
+      "At_Risk_Precision": 0.7895,
+      "At_Risk_Recall": 0.8108,
+      "At_Risk_F1": 0.8
+    },
+    {
+      "Model": "Gradient Boosting Classifier",
+      "Accuracy": 0.735,
+      "Precision_Weighted": 0.7362,
+      "Recall_Weighted": 0.735,
+      "F1_Weighted": 0.7352,
+      "At_Risk_Precision": 0.7971,
+      "At_Risk_Recall": 0.7432,
+      "At_Risk_F1": 0.7692
+    }
+  ],
+  "confusion_matrix": [
+    [
+      62,
+      12,
+      0,
+      0
+    ],
+    [
+      24,
+      116,
+      25,
+      0
+    ],
+    [
+      0,
+      22,
+      79,
+      29
+    ],
+    [
+      0,
+      0,
+      4,
+      27
+    ]
+  ],
+  "at_risk_rules": [
+    "High Risk: predicted_category == At-Risk OR P(At-Risk) >= 40% OR predicted_score < 62.0%",
+    "Watchlist: not High Risk AND (predicted_score < 74.0% OR attendance < 80.0% OR study_hours < 2.0h/wk)",
+    "Low Risk: all remaining students"
+  ]
+}
