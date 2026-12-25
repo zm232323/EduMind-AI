@@ -3,6 +3,7 @@ Django settings for EduMind AI project.
 """
 
 import os
+import secrets
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -12,14 +13,38 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables from .env if present
 load_dotenv(BASE_DIR / '.env')
 
+# Hugging Face Spaces detection (Spaces automatically injects SPACE_ID)
+IS_HF_SPACE = bool(os.getenv('SPACE_ID'))
+
 # Core security & debug settings
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-dev-placeholder-change-me')
-DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or (
+    secrets.token_urlsafe(50) if IS_HF_SPACE else 'django-insecure-dev-placeholder-change-me'
+)
+DEBUG = os.getenv('DJANGO_DEBUG', 'False' if IS_HF_SPACE else 'True').lower() in ('1', 'true', 'yes')
+
+default_hosts = '127.0.0.1,localhost,.hf.space' if IS_HF_SPACE else '127.0.0.1,localhost'
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.getenv('DJANGO_ALLOWED_HOSTS', default_hosts).split(',')
     if host.strip()
 ]
+
+default_csrf = 'https://*.hf.space,https://huggingface.co' if IS_HF_SPACE else ''
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', default_csrf).split(',')
+    if origin.strip()
+]
+
+if IS_HF_SPACE or os.getenv('DJANGO_USE_PROXY_SSL', 'False').lower() in ('1', 'true', 'yes'):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+if IS_HF_SPACE:
+    # Allow Django session & CSRF cookies inside Hugging Face's embedded Space iframe
+    SESSION_COOKIE_SAMESITE = 'None'
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SAMESITE = 'None'
+    CSRF_COOKIE_SECURE = True
 
 # Application definition
 INSTALLED_APPS = [
@@ -41,13 +66,16 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+if not IS_HF_SPACE:
+    MIDDLEWARE.append('django.middleware.clickjacking.XFrameOptionsMiddleware')
 
 ROOT_URLCONF = 'config.urls'
 
@@ -99,8 +127,17 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images, 3D)
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
 
 # Project directories for AI/ML artifacts
 DATA_DIR = BASE_DIR / 'data'
