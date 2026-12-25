@@ -106,9 +106,11 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 DATA_DIR = BASE_DIR / 'data'
 MODELS_DIR = BASE_DIR / 'models'
 
-# Generative AI configuration (loaded from environment; never hardcode keys)
-GENAI_API_KEY = os.getenv('GENAI_API_KEY', '')
-GENAI_MODEL = os.getenv('GENAI_MODEL', 'gemini-2.5-flash')
+# Generative AI configuration (loaded from .env; never hardcode keys)
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY') or os.getenv('GENAI_API_KEY', '')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL') or os.getenv('GENAI_MODEL', 'gemini-2.5-flash')
+GENAI_API_KEY = GEMINI_API_KEY
+GENAI_MODEL = GEMINI_MODEL
 
 # Custom User Model & Auth Redirects
 AUTH_USER_MODEL = 'accounts.User'

@@ -32,6 +32,10 @@
           <span class="material-symbols-outlined text-title-md {% if active_nav == 'quiz_manage' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">edit_note</span>
           <span>Quiz Management</span>
         </a>
+        <a href="{% url 'genai:teacher_mcqs' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'teacher_genai' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'teacher_genai' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">quiz</span>
+          <span>AI MCQ Studio</span>
+        </a>
         <a href="{% url 'ml:analytics' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'ml_charts' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
           <span class="material-symbols-outlined text-title-md {% if active_nav == 'ml_charts' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">analytics</span>
           <span>Performance Charts</span>

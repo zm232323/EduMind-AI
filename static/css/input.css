@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .genai-prose h3 {
+    @apply font-display text-title-lg text-tertiary mt-2;
+  }
+  .genai-prose h4 {
+    @apply font-headline text-title-md text-primary mt-3;
+  }
+  .genai-prose p {
+    @apply text-body-md text-on-surface leading-relaxed;
+  }
+  .genai-prose ul {
+    @apply list-disc pl-6 space-y-1 text-on-surface-variant;
+  }
+  .genai-prose ol {
+    @apply list-decimal pl-6 space-y-1 text-on-surface-variant;
+  }
+  .genai-prose code {
+    @apply px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary font-mono text-body-sm;
+  }
+}

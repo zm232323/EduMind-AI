@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AI MCQ Studio — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<a href="{% url 'quizzes:quiz_manage' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">
+  <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+  <span>Quiz Management</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div id="teacher-mcq-root"
+     data-generate-url="{% url 'genai:teacher_generate_mcqs' %}"
+     data-save-url="{% url 'genai:teacher_save_mcqs' %}"
+     class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  {% csrf_token %}
+
+  <!-- Left: Generate Form & Recent Drafts (Span 4) -->
+  <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+    <section class="gradient-border-wrap">
+      <form id="teacher-generate-form" class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 text-tertiary font-label text-label-sm">
+          Structured JSON · Gemini SDK
+        </span>
+        <h2 class="font-display text-title-lg text-on-surface">Generate Topic MCQs</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Generate structured 4-option MCQs, review and edit every field, then save directly to a Quiz.
+        </p>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="tmcq-subject" class="font-label text-label-sm text-on-surface">Subject</label>
+          <select id="tmcq-subject" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+            {% for subj in subjects %}
+              <option value="{{ subj.id }}" {% if active_draft and active_draft.subject_id == subj.id %}selected{% endif %}>{{ subj.name }} ({{ subj.code }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="tmcq-topic-select" class="font-label text-label-sm text-on-surface">Curriculum Topic (Optional)</label>
+          <select id="tmcq-topic-select" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+            <option value="">Custom Topic</option>
+            {% for t in topics %}
+              <option value="{{ t.id }}" data-topic-name="{{ t.name }}" {% if active_draft and active_draft.topic_id == t.id %}selected{% endif %}>{{ t.subject.code }}: {{ t.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="tmcq-topic-text" class="font-label text-label-sm text-on-surface">Topic Focus</label>
+          <input id="tmcq-topic-text" type="text" value="{% if active_draft %}{{ active_draft.topic_label }}{% endif %}" placeholder="e.g. CIP R/S Stereochemistry Rules" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="tmcq-count" class="font-label text-label-sm text-on-surface">Questions</label>
+            <select id="tmcq-count" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+              <option value="2">2 MCQs</option>
+              <option value="3">3 MCQs</option>
+              <option value="4" selected>4 MCQs</option>
+              <option value="5">5 MCQs</option>
+              <option value="6">6 MCQs</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="tmcq-difficulty" class="font-label text-label-sm text-on-surface">Difficulty</label>
+            <select id="tmcq-difficulty" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="tmcq-gen-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span id="tmcq-gen-label">Generate Draft MCQs</span>
+        </button>
+
+        <div id="tmcq-loading" class="hidden rounded-lg bg-surface-container-high/80 border border-tertiary/50 p-gutter-sm flex items-center gap-gutter-sm" role="status">
+          <span class="inline-block w-4 h-4 rounded-full border-2 border-tertiary border-t-transparent animate-spin shrink-0"></span>
+          <span class="font-body text-body-sm text-on-surface">Generating structured JSON MCQs...</span>
+        </div>
+
+        <div id="tmcq-error" role="alert" class="hidden rounded-lg bg-error-container/25 border border-error/60 p-gutter-sm font-body text-body-sm text-error"></div>
+      </form>
+    </section>
+
+    <!-- Recent Drafts -->
+    <section class="gradient-border-wrap">
+      <div class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-sm">
+        <h3 class="font-display text-title-md text-on-surface">Recent Generated Drafts</h3>
+        {% for d in recent_drafts %}
+          <a href="{% url 'genai:teacher_mcqs' %}?draft={{ d.id }}" class="rounded-lg bg-surface-dim/85 border {% if active_draft and active_draft.id == d.id %}border-tertiary{% else %}border-outline-variant/60{% endif %} p-gutter-sm hover:border-primary/60 transition-colors">
+            <p class="font-label text-label-md text-on-surface truncate">{{ d.topic_label }}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              {{ d.questions_json|length }} MCQs · {{ d.difficulty|title }}
+              {% if d.saved_quiz %}· Saved to "{{ d.saved_quiz.title }}"{% endif %}
+            </p>
+          </a>
+        {% empty %}
+          <p class="font-body text-body-sm text-on-surface-variant">No MCQ drafts generated yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <!-- Right: Review, Edit & Save to Quiz Workbench (Span 8) -->
+  <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+    <section class="gradient-border-wrap">
+      <div class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant/40">
+          <div>
+            <h2 class="font-display text-headline-sm text-on-surface">Review &amp; Edit Generated MCQs</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Verify every question, edit options or correct answer, then validate &amp; save to a Quiz.</p>
+          </div>
+          <button id="tmcq-add-blank" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface hover:border-tertiary/50">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span>Add Blank MCQ</span>
+          </button>
+        </div>
+
+        <input id="tmcq-draft-id" type="hidden" value="{% if active_draft %}{{ active_draft.id }}{% endif %}">
+
+        <div id="tmcq-cards-container" class="flex flex-col gap-gutter-md">
+          <p id="tmcq-empty-state" class="font-body text-body-md text-on-surface-variant py-gutter-md">
+            Generate MCQs on the left (or open a saved draft) to review and edit them here before saving to a quiz.
+          </p>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="rounded-lg bg-surface-container-high/60 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center gap-gutter-xs text-body-sm font-body text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md text-tertiary shrink-0" aria-hidden="true">info</span>
+          <span>Note: AI-generated questions and answer keys may contain mistakes. Always review carefully before saving to a student quiz.</span>
+        </div>
+
+        <!-- Save Target Form -->
+        <div class="rounded-lg bg-surface-dim/90 border border-tertiary/40 p-gutter-lg flex flex-col gap-gutter-md">
+          <h3 class="font-display text-title-md text-on-surface">Save Validated MCQs to Quiz</h3>
+          <div class="flex flex-wrap gap-gutter-md">
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface cursor-pointer">
+              <input type="radio" name="tmcq_save_mode" value="new" checked class="text-tertiary">
+              <span>Create New Quiz</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface cursor-pointer">
+              <input type="radio" name="tmcq_save_mode" value="existing" class="text-tertiary">
+              <span>Add to Existing Quiz</span>
+            </label>
+          </div>
+
+          <div id="tmcq-new-quiz-fields" class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+            <input id="tmcq-quiz-title" type="text" placeholder="New Quiz Title (e.g. AI-Assisted Stereochemistry Quiz)" class="sm:col-span-6 rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+            <input id="tmcq-time-limit" type="number" min="1" max="180" value="20" placeholder="Minutes" class="sm:col-span-3 rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+            <input id="tmcq-points" type="number" min="1" max="50" value="4" placeholder="Pts/Q" class="sm:col-span-3 rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+            <label class="sm:col-span-12 inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface">
+              <input id="tmcq-publish" type="checkbox" checked class="rounded bg-surface-container-high border-outline-variant text-primary-container">
+              <span>Publish quiz immediately for students</span>
+            </label>
+          </div>
+
+          <div id="tmcq-existing-quiz-fields" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+            <select id="tmcq-existing-quiz" class="sm:col-span-9 rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+              {% for q in teacher_quizzes %}
+                <option value="{{ q.id }}">{{ q.title }} ({{ q.subject.code }})</option>
+              {% empty %}
+                <option value="">No existing quizzes created yet</option>
+              {% endfor %}
+            </select>
+            <input id="tmcq-existing-points" type="number" min="1" max="50" value="4" placeholder="Pts/Q" class="sm:col-span-3 rounded bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface">
+          </div>
+
+          <div id="tmcq-save-success" class="hidden rounded-lg bg-success/15 border border-success/50 p-gutter-sm font-body text-body-sm text-success flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span id="tmcq-save-success-msg"></span>
+            <a id="tmcq-manage-link" href="{% url 'quizzes:quiz_manage' %}" class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Open in Quiz Studio</a>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="tmcq-save-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span>Validate &amp; Save to Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+{{ active_draft_questions_json|json_script:"initial-teacher-mcqs" }}
+<script src="{% static 'js/teacher_mcqs.js' %}"></script>
+{% endblock %}

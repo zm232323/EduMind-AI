@@ -3,10 +3,16 @@
 {% block title %}Quiz Management &amp; Studio — EduMind AI{% endblock %}
 
 {% block header_actions %}
-<a href="#create-quiz-panel" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
-  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add</span>
-  <span>New Quiz</span>
-</a>
+<div class="flex items-center gap-gutter-sm">
+  <a href="{% url 'genai:teacher_mcqs' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-tertiary/50 text-tertiary font-label text-label-md">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+    <span>AI MCQ Generator</span>
+  </a>
+  <a href="#create-quiz-panel" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add</span>
+    <span>New Quiz</span>
+  </a>
+</div>
 {% endblock %}
 
 {% block content %}

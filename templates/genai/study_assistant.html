@@ -1,176 +1,204 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}AI Study Assistant — EduMind AI{% endblock %}
 
 {% block header_actions %}
 <div class="flex items-center gap-gutter-sm">
-  <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-success/40 text-success font-label text-label-sm">
-    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
-    <span>Sample Preview · Phase 5 GenAI</span>
-  </span>
-  <a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
-    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">upload_file</span>
-    <span class="hidden sm:inline">Upload Notes</span>
+  <a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface font-label text-label-md hover:border-tertiary/50">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">quiz</span>
+    <span>Practice Quizzes</span>
   </a>
 </div>
 {% endblock %}
 
 {% block content %}
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-  <!-- Left: Chat Tutor Interface (Span 7) -->
-  <section class="lg:col-span-7 gradient-border-wrap flex flex-col">
-    <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md min-h-[560px]">
-      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant/40">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center text-on-primary-container shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
-          </span>
+<div id="genai-assistant-root"
+     data-generate-url="{% url 'genai:student_generate' %}"
+     data-saved-detail-template="/genai/assistant/saved/__ID__/"
+     data-saved-delete-template="/genai/assistant/saved/__ID__/delete/"
+     class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  {% csrf_token %}
+
+  <!-- Left / Main AI Workspace (Span 8) -->
+  <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+    <!-- Mode Tabs + Generation Form -->
+    <section class="gradient-border-wrap">
+      <div class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <div>
-            <h2 class="font-headline text-title-lg text-on-surface">EduMind Tutor</h2>
-            <p class="font-body text-body-sm text-tertiary">Context: Ch. 5 Stereochemistry PDF (Sample)</p>
-          </div>
-        </div>
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant">24 Sources Linked</span>
-      </div>
-
-      <div id="chat-thread" class="flex-1 overflow-y-auto flex flex-col gap-gutter-md pr-gutter-xs">
-        <div class="self-end max-w-[85%] rounded-lg rounded-br-sm bg-gradient-to-r from-primary-container to-secondary-container px-gutter-md py-gutter-md text-on-primary-container shadow-md">
-          <p class="font-body text-body-md">Can you break down Cahn-Ingold-Prelog (CIP) R/S priority rules and give me a quick memory trick?</p>
-        </div>
-
-        <div class="self-start max-w-[92%] rounded-lg rounded-bl-sm bg-surface-dim/90 border border-outline-variant/60 p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-tertiary">
-              <span class="material-symbols-outlined text-label-md" aria-hidden="true">lightbulb</span>
-              <span>Step-by-Step Breakdown</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 text-tertiary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+              <span>Gemini AI Study Suite</span>
             </span>
-            <span class="font-label text-label-sm text-on-surface-variant">Sample Output</span>
-          </div>
-
-          <p class="font-body text-body-md text-on-surface">
-            Assign priorities <strong>1 to 4</strong> around the chiral carbon by <strong>atomic number</strong> of the directly attached atom: higher atomic number gets Priority 1 (e.g., <span class="text-tertiary">Br (35) &gt; Cl (17) &gt; O (8) &gt; C (6) &gt; H (1)</span>).
-          </p>
-
-          <div class="rounded bg-surface-container-low border border-outline-variant/50 p-gutter-md font-body text-body-sm text-on-surface-variant">
-            <p class="font-label text-label-sm text-primary mb-gutter-xs">Quick Rule</p>
-            Put Priority 4 in the back (dashed). Trace 1 &rarr; 2 &rarr; 3: clockwise = <strong class="text-on-surface">R</strong> (Right), counter-clockwise = <strong class="text-on-surface">S</strong> (Sinister/Left).
+            <h2 class="font-display text-headline-sm text-on-surface mt-gutter-xs">Choose a Study Tool</h2>
           </div>
         </div>
-      </div>
 
-      <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
-        <div class="flex flex-wrap gap-gutter-xs">
-          <button type="button" data-prompt="Explain meso compounds in simple words." class="quick-prompt px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-tertiary/50 font-label text-label-sm">Explain</button>
-          <button type="button" data-prompt="Summarize Ch. 5 Stereochemistry in 4 bullets." class="quick-prompt px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-tertiary/50 font-label text-label-sm">Summarize</button>
-          <button type="button" data-prompt="Generate 3 practice MCQs on R/S configuration." class="quick-prompt px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-tertiary/50 font-label text-label-sm">Generate MCQs</button>
-        </div>
-
-        <form id="chat-form" class="flex items-center gap-gutter-sm">
-          <input id="chat-input" type="text" placeholder="Ask a follow-up (sample preview)..." class="flex-1 rounded-full bg-surface-dim/90 border border-outline-variant px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
-          <button type="submit" aria-label="Send message" class="w-11 h-11 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container flex items-center justify-center shadow-lg shrink-0">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        <!-- 5 GenAI Tool Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-xs" role="tablist" aria-label="AI Study Tools">
+          <button type="button" data-genai-tab="notes" class="px-gutter-sm py-gutter-sm rounded-lg border border-primary/60 bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+            <span>Study Notes</span>
           </button>
+          <button type="button" data-genai-tab="mcqs" class="px-gutter-sm py-gutter-sm rounded-lg border border-outline-variant/60 bg-surface-container-high text-on-surface-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">fact_check</span>
+            <span>Practice MCQs</span>
+          </button>
+          <button type="button" data-genai-tab="explain" class="px-gutter-sm py-gutter-sm rounded-lg border border-outline-variant/60 bg-surface-container-high text-on-surface-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lightbulb</span>
+            <span>Explain Simply</span>
+          </button>
+          <button type="button" data-genai-tab="summary" class="px-gutter-sm py-gutter-sm rounded-lg border border-outline-variant/60 bg-surface-container-high text-on-surface-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">summarize</span>
+            <span>Summarize Text</span>
+          </button>
+          <button type="button" data-genai-tab="qa" class="px-gutter-sm py-gutter-sm rounded-lg border border-outline-variant/60 bg-surface-container-high text-on-surface-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+            <span>Ask Question</span>
+          </button>
+        </div>
+
+        <form id="genai-study-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="genai-subject" class="font-label text-label-sm text-on-surface-variant">Subject (Optional)</label>
+              <select id="genai-subject" name="subject_id" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+                <option value="">Any Subject</option>
+                {% for subj in subjects %}
+                  <option value="{{ subj.id }}">{{ subj.name }} ({{ subj.code }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="genai-topic-select" class="font-label text-label-sm text-on-surface-variant">Curriculum Topic (Optional)</label>
+              <select id="genai-topic-select" name="topic_id" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+                <option value="">Custom Topic / Free Input</option>
+                {% for t in topics %}
+                  <option value="{{ t.id }}" data-topic-name="{{ t.name }}">{{ t.subject.code }}: {{ t.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <!-- Extra MCQ Options (only shown for MCQs tab) -->
+          <div id="genai-mcq-options" class="hidden grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="genai-mcq-count" class="font-label text-label-sm text-on-surface-variant">Number of MCQs</label>
+              <select id="genai-mcq-count" name="mcq_count" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+                <option value="3">3 Questions</option>
+                <option value="4" selected>4 Questions</option>
+                <option value="5">5 Questions</option>
+                <option value="6">6 Questions</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="genai-difficulty" class="font-label text-label-sm text-on-surface-variant">Difficulty</label>
+              <select id="genai-difficulty" name="difficulty" class="rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label id="genai-input-label" for="genai-prompt-input" class="font-label text-label-sm text-on-surface">Topic for Study Notes</label>
+            <textarea id="genai-prompt-input" name="prompt_input" rows="3" placeholder="e.g. Cahn-Ingold-Prelog R/S configuration or Integration by Parts..." class="w-full rounded-lg bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Saved automatically to your study library so you can reopen anytime.
+            </p>
+            <button id="genai-submit-btn" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span id="genai-submit-label">Generate Study Notes</span>
+            </button>
+          </div>
         </form>
-      </div>
-    </div>
-  </section>
 
-  <!-- Right: Generated Notes / MCQs Panel (Span 5) -->
-  <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
-    <div class="gradient-border-wrap flex-1">
-      <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
-        <div class="flex flex-col gap-gutter-md">
-          <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60" role="tablist">
-            <button id="tab-notes" type="button" role="tab" aria-selected="true" class="py-gutter-xs px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">AI Notes</button>
-            <button id="tab-mcqs" type="button" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">Practice MCQs</button>
-          </div>
-
-          <div id="panel-notes" class="flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="font-headline text-title-lg text-on-surface">Ch. 5 Smart Notes</h3>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-tertiary font-label text-label-sm">Sample Notes</span>
-            </div>
-            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
-              <p class="font-label text-label-md text-primary">1. Chiral Carbon Identification</p>
-              <p class="font-body text-body-sm text-on-surface-variant">A tetrahedral carbon bonded to four distinct substituents lacks an internal plane of symmetry.</p>
-            </div>
-            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
-              <p class="font-label text-label-md text-secondary">2. Tie-Breaker Rule (CIP)</p>
-              <p class="font-body text-body-sm text-on-surface-variant">If two attached atoms are identical, move outward bond by bond until the first point of difference.</p>
-            </div>
-            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
-              <p class="font-label text-label-md text-tertiary">3. Meso Compounds</p>
-              <p class="font-body text-body-sm text-on-surface-variant">Contain chiral centers yet remain optically inactive due to an internal mirror plane.</p>
-            </div>
-          </div>
-
-          <div id="panel-mcqs" class="hidden flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="font-headline text-title-lg text-on-surface">Generated MCQ Drill</h3>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary font-label text-label-sm">Sample MCQs</span>
-            </div>
-            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
-              <p class="font-label text-label-md text-on-surface">Q1. Which substituent receives Priority 1 under CIP rules?</p>
-              <p class="font-body text-body-sm text-tertiary">A) -OCH&#x2083; &nbsp; B) -CH&#x2082;Br &nbsp; C) -NH&#x2082; &nbsp; D) -COOH</p>
-            </div>
-            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
-              <p class="font-label text-label-md text-on-surface">Q2. Enantiomers always differ in which property?</p>
-              <p class="font-body text-body-sm text-on-surface-variant">Direction of rotation of plane-polarized light.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="gradient-border-wrap">
-      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div>
-            <h3 class="font-headline text-title-md text-on-surface">Topic Recall Readiness</h3>
-            <p class="font-body text-body-sm text-on-surface-variant">Live retention across subtopics (Sample)</p>
-          </div>
-          <span class="font-display text-title-lg text-tertiary tabular-nums">84%</span>
+        <!-- Loading Indicator -->
+        <div id="genai-loading" class="hidden rounded-lg bg-surface-container-high/80 border border-tertiary/50 p-gutter-md flex items-center gap-gutter-md" role="status" aria-live="polite">
+          <span class="inline-block w-5 h-5 rounded-full border-2 border-tertiary border-t-transparent animate-spin shrink-0"></span>
+          <p class="font-body text-body-sm text-on-surface">Contacting Gemini AI and validating structured output...</p>
         </div>
 
-        <div class="grid grid-cols-4 items-end gap-gutter-sm h-20" role="img" aria-label="Topic recall readiness bar chart">
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[88%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">CIP</span></div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[76%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container"></div><span class="font-label text-label-sm text-on-surface-variant">R / S</span></div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[92%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">Meso</span></div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[64%] rounded-sm bg-gradient-to-t from-warning to-tertiary-container"></div><span class="font-label text-label-sm text-warning">Isomers</span></div>
+        <!-- Friendly Error Banner -->
+        <div id="genai-error" role="alert" class="hidden rounded-lg bg-error-container/25 border border-error/60 p-gutter-md font-body text-body-sm text-error"></div>
+      </div>
+    </section>
+
+    <!-- Generated Content Viewer -->
+    <section class="gradient-border-wrap">
+      <article id="genai-output-card" class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant/40">
+          <div class="min-w-0">
+            <span id="genai-output-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
+              {% if active_item %}{{ active_item.get_feature_type_display }}{% else %}AI Study Output{% endif %}
+            </span>
+            <h3 id="genai-output-title" class="font-display text-headline-sm text-on-surface mt-gutter-xs">
+              {% if active_item %}{{ active_item.title }}{% else %}Your Generated Content Appears Here{% endif %}
+            </h3>
+          </div>
+          <span id="genai-output-meta" class="font-label text-label-sm text-on-surface-variant">
+            {% if active_item %}{{ active_item.model_name }} · {{ active_item.created_at|date:"M d, Y H:i" }}{% endif %}
+          </span>
+        </div>
+
+        <div id="genai-output-body" class="genai-prose font-body text-body-md text-on-surface flex flex-col gap-gutter-sm">
+          {% if active_item %}
+            {{ active_item.rendered_html|safe }}
+          {% else %}
+            <p class="text-on-surface-variant">Pick any tool above (Study Notes, Practice MCQs, Explain Simply, Summarize Text, or Ask Question) and click Generate to create and save study material.</p>
+          {% endif %}
+        </div>
+
+        <!-- Interactive Practice MCQ Container (shown when viewing MCQs) -->
+        <div id="genai-interactive-mcqs" class="hidden flex flex-col gap-gutter-md"></div>
+
+        <!-- Mandatory AI Mistakes Disclaimer -->
+        <div class="rounded-lg bg-surface-container-high/60 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center gap-gutter-xs text-body-sm font-body text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md text-tertiary shrink-0" aria-hidden="true">info</span>
+          <span>Note: AI-generated study notes, MCQs, summaries, and explanations may contain mistakes. Always verify important details against your course textbook or teacher.</span>
         </div>
       </article>
+    </section>
+  </div>
+
+  <!-- Right: Saved History Library (Span 4) -->
+  <aside class="lg:col-span-4 lg:sticky lg:top-6">
+    <div class="gradient-border-wrap">
+      <section class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-display text-title-lg text-on-surface">Saved Study Library</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Click any saved item to reopen it</p>
+          </div>
+          <span id="saved-count-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-tertiary tabular-nums">{{ saved_items|length }}</span>
+        </div>
+
+        <div id="saved-history-list" class="flex flex-col gap-gutter-sm max-h-[620px] overflow-y-auto pr-gutter-xs">
+          {% for item in saved_items %}
+            <div data-saved-row="{{ item.id }}" class="rounded-lg bg-surface-dim/85 border {% if active_item and active_item.id == item.id %}border-tertiary{% else %}border-outline-variant/60{% endif %} p-gutter-md flex items-start justify-between gap-gutter-sm">
+              <button type="button" data-open-saved="{{ item.id }}" class="text-left min-w-0 flex-1 group">
+                <span class="font-label text-label-sm text-tertiary">{{ item.get_feature_type_display }}</span>
+                <p class="font-headline text-title-sm text-on-surface truncate group-hover:text-tertiary transition-colors">{{ item.title }}</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">{{ item.created_at|date:"M d, H:i" }}</p>
+              </button>
+              <button type="button" data-delete-saved="{{ item.id }}" aria-label="Delete saved item" class="p-gutter-xs rounded text-on-surface-variant hover:text-error shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          {% empty %}
+            <p id="saved-empty-msg" class="font-body text-body-sm text-on-surface-variant">No saved generations yet. Your notes, MCQs, summaries, explanations, and Q&amp;A answers will appear here.</p>
+          {% endfor %}
+        </div>
+      </section>
     </div>
-  </section>
+  </aside>
 </div>
 
-<script>
-  (function () {
-    var tabNotes = document.getElementById('tab-notes');
-    var tabMcqs = document.getElementById('tab-mcqs');
-    var panelNotes = document.getElementById('panel-notes');
-    var panelMcqs = document.getElementById('panel-mcqs');
-    tabNotes.addEventListener('click', function () {
-      tabNotes.className = 'py-gutter-xs px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md';
-      tabMcqs.className = 'py-gutter-xs px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md';
-      panelNotes.classList.remove('hidden');
-      panelMcqs.classList.add('hidden');
-      panelMcqs.classList.remove('flex');
-    });
-    tabMcqs.addEventListener('click', function () {
-      tabMcqs.className = 'py-gutter-xs px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md';
-      tabNotes.className = 'py-gutter-xs px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md';
-      panelMcqs.classList.remove('hidden');
-      panelMcqs.classList.add('flex');
-      panelNotes.classList.add('hidden');
-    });
-
-    var chatInput = document.getElementById('chat-input');
-    document.querySelectorAll('.quick-prompt').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        chatInput.value = btn.getAttribute('data-prompt');
-        chatInput.focus();
-      });
-    });
-  })();
-</script>
+{{ active_item_json|json_script:"initial-study-item" }}
+<script src="{% static 'js/genai_assistant.js' %}"></script>
 {% endblock %}
