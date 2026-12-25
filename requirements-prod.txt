@@ -1,0 +1,22 @@
+# Lightweight production runtime dependencies (fits inside 512 MB free-tier containers)
+Django>=5.1,<6.0
+python-dotenv>=1.0.1
+
+# ML & Data
+pandas>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+# Deep Learning inference (LiteRT runtime instead of full TensorFlow)
+pillow>=10.0.0
+ai-edge-litert>=1.0.0
+
+# Generative AI & Agentic AI
+google-genai>=1.0.0
+pydantic>=2.0.0
+nh3>=0.2.18
+
+# Production WSGI & Static Files
+whitenoise>=6.7.0
+gunicorn>=23.0.0; sys_platform != 'win32'

@@ -15,9 +15,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Non-root user recommended by Hugging Face Spaces
 RUN useradd -m -u 1000 user
 
-COPY requirements.txt .
+COPY requirements-prod.txt .
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
+    && pip install --no-cache-dir -r requirements-prod.txt
 
 COPY --chown=user:user . .
 RUN chmod +x /app/docker_entrypoint.sh \

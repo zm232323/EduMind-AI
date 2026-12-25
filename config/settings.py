@@ -13,30 +13,48 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables from .env if present
 load_dotenv(BASE_DIR / '.env')
 
-# Hugging Face Spaces detection (Spaces automatically injects SPACE_ID)
+# Cloud host detection (Hugging Face Spaces / Render)
 IS_HF_SPACE = bool(os.getenv('SPACE_ID'))
+IS_RENDER = bool(os.getenv('RENDER'))
+IS_CLOUD_DEPLOY = IS_HF_SPACE or IS_RENDER
 
 # Core security & debug settings
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or (
-    secrets.token_urlsafe(50) if IS_HF_SPACE else 'django-insecure-dev-placeholder-change-me'
+    secrets.token_urlsafe(50) if IS_CLOUD_DEPLOY else 'django-insecure-dev-placeholder-change-me'
 )
-DEBUG = os.getenv('DJANGO_DEBUG', 'False' if IS_HF_SPACE else 'True').lower() in ('1', 'true', 'yes')
+DEBUG = os.getenv('DJANGO_DEBUG', 'False' if IS_CLOUD_DEPLOY else 'True').lower() in ('1', 'true', 'yes')
 
-default_hosts = '127.0.0.1,localhost,.hf.space' if IS_HF_SPACE else '127.0.0.1,localhost'
+default_hosts = '127.0.0.1,localhost'
+if IS_HF_SPACE:
+    default_hosts += ',.hf.space'
+if IS_RENDER:
+    default_hosts += ',.onrender.com'
+    render_host = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
+    if render_host:
+        default_hosts += f',{render_host}'
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv('DJANGO_ALLOWED_HOSTS', default_hosts).split(',')
     if host.strip()
 ]
 
-default_csrf = 'https://*.hf.space,https://huggingface.co' if IS_HF_SPACE else ''
+default_csrf = []
+if IS_HF_SPACE:
+    default_csrf.extend(['https://*.hf.space', 'https://huggingface.co'])
+if IS_RENDER:
+    default_csrf.append('https://*.onrender.com')
+    render_host = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
+    if render_host:
+        default_csrf.append(f'https://{render_host}')
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
-    for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', default_csrf).split(',')
+    for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', ','.join(default_csrf)).split(',')
     if origin.strip()
 ]
 
-if IS_HF_SPACE or os.getenv('DJANGO_USE_PROXY_SSL', 'False').lower() in ('1', 'true', 'yes'):
+if IS_CLOUD_DEPLOY or os.getenv('DJANGO_USE_PROXY_SSL', 'False').lower() in ('1', 'true', 'yes'):
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if IS_HF_SPACE:
@@ -44,6 +62,9 @@ if IS_HF_SPACE:
     SESSION_COOKIE_SAMESITE = 'None'
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SAMESITE = 'None'
+    CSRF_COOKIE_SECURE = True
+elif IS_RENDER:
+    SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
 # Application definition

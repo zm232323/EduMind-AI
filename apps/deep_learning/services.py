@@ -7,6 +7,7 @@ import json
 import os
 import re
 import tempfile
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -28,17 +29,46 @@ LOW_CONFIDENCE_THRESHOLD = 0.65
 _DATA_URL_RE = re.compile(r'^data:image/(png|jpeg|jpg|webp);base64,(.+)$', re.IGNORECASE | re.DOTALL)
 
 
+class _TFLiteLetterModel:
+    """Thread-safe LiteRT/TFLite wrapper matching Keras `.predict(tensor)` for low-RAM containers."""
+
+    def __init__(self, tflite_path: Path):
+        from ai_edge_litert.interpreter import Interpreter
+
+        self._lock = threading.Lock()
+        self._interpreter = Interpreter(model_path=str(tflite_path))
+        self._interpreter.allocate_tensors()
+        self._input_index = self._interpreter.get_input_details()[0]['index']
+        self._output_index = self._interpreter.get_output_details()[0]['index']
+
+    def predict(self, tensor: np.ndarray, verbose: int = 0) -> np.ndarray:
+        """Run thread-safe inference on a (1, 28, 28, 1) float32 tensor."""
+        with self._lock:
+            self._interpreter.set_tensor(self._input_index, tensor.astype(np.float32, copy=False))
+            self._interpreter.invoke()
+            return self._interpreter.get_tensor(self._output_index).copy()
+
+
 @lru_cache(maxsize=1)
 def get_letter_model():
-    """Load and cache the trained TensorFlow/Keras CNN model once per worker process."""
-    model_path = Path(settings.MODELS_DIR) / 'letter_cnn.keras'
-    if not model_path.exists():
-        raise FileNotFoundError(
-            f'Trained CNN model not found at {model_path}. Run notebooks/02_deep_learning.ipynb first.'
-        )
-    import tensorflow as tf  # Imported lazily after KERAS_HOME is configured
+    """Load and cache the trained CNN model once per worker process (Keras locally, LiteRT in slim Docker)."""
+    keras_path = Path(settings.MODELS_DIR) / 'letter_cnn.keras'
+    tflite_path = Path(settings.MODELS_DIR) / 'letter_cnn.tflite'
 
-    return tf.keras.models.load_model(model_path)
+    try:
+        import tensorflow as tf  # Imported lazily after KERAS_HOME is configured
+
+        if keras_path.exists():
+            return tf.keras.models.load_model(keras_path)
+    except ModuleNotFoundError:
+        pass
+
+    if tflite_path.exists():
+        return _TFLiteLetterModel(tflite_path)
+
+    raise FileNotFoundError(
+        f'Trained CNN model not found at {keras_path} or {tflite_path}. Run notebooks/02_deep_learning.ipynb first.'
+    )
 
 
 def get_dl_metadata() -> dict:
