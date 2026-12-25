@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Roadmap — EduMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#7C3AED',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#06B6D4',
+        'on-tertiary-container': '#080E1D',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#F1F4FF',
+        'on-surface-variant': '#C7C4D8',
+        'outline': '#918FA1',
+        'outline-variant': '#464555',
+        'indigo-glow': '#4F46E5',
+        'violet-glow': '#7C3AED',
+        'cyan-glow': '#06B6D4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -12px rgba(8, 14, 29, 0.7), inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+    }
+    .gradient-border-wrap {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.45), rgba(124, 58, 237, 0.34), rgba(6, 182, 212, 0.45));
+      padding: 1px;
+      border-radius: 20px;
+    }
+    .aurora-radial-roadmap {
+      background: radial-gradient(circle at 75% 20%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="relative min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="aurora-radial-roadmap absolute inset-0"></div>
+      <div class="absolute bottom-0 left-1/3 w-[480px] h-[480px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface-dim/80 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Responsive Sidebar (Matching Student Shell) -->
+    <aside id="app-sidebar" aria-label="Student Navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-surface-container-low/95 backdrop-blur-xl border-r border-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-xl transform -translate-x-full lg:translate-x-0 lg:static lg:flex transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../landing-page/EduMindAILanding.html" class="flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg shrink-0">
+              <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+            </span>
+            <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden p-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/EduMindAIStudentDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../ai-agent/EduMindAIAgent.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+            <span>Performance</span>
+          </a>
+          <a href="#roadmap" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">route</span>
+            <span>Study Roadmap</span>
+          </a>
+          <a href="../study-assistant/EduMindAIStudyAssistant.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_stories</span>
+            <span>AI Notes &amp; MCQs</span>
+          </a>
+          <a href="#scans" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span>
+            <span>Handwritten Scans</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Profile Card -->
+      <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-gutter-md flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0">
+          ML
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="font-label text-label-md text-on-surface">Maya Lin</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Grade 11 · AP Track</p>
+        </div>
+        <a href="../auth/EduMindAIAuth.html" aria-label="Account settings" class="text-on-surface-variant hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div id="roadmap" class="relative z-10 flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/40 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden p-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-md text-on-surface">Personalized Study Roadmap</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">AP Finals Sprint · 4-Week Adaptive Schedule</p>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">autorenew</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Recalculate Plan</span>
+        </button>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Top Row: Progress Summary + Weekly Mastery Gradient Chart -->
+        <section aria-label="Roadmap Progress and Velocity" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Progress Summary (Span 5) -->
+          <div class="lg:col-span-5 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Overall Progress</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">18 Days until AP Finals</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Ahead +2.4h</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <p id="progress-pct" class="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">68%</p>
+                <span id="progress-count" class="font-label text-label-md text-tertiary tabular-nums">17 / 25 Milestones</span>
+              </div>
+
+              <div class="h-3 rounded-full bg-surface-dim overflow-hidden border border-outline-variant/40">
+                <div id="progress-bar" class="h-full w-[68%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+                  <p class="font-label text-label-sm text-on-surface-variant">Focus Streak</p>
+                  <p class="font-display text-title-lg text-on-surface tabular-nums">11 Days</p>
+                </div>
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+                  <p class="font-label text-label-sm text-on-surface-variant">Target Readiness</p>
+                  <p class="font-display text-title-lg text-tertiary tabular-nums">96.0%</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Weekly Mastery Gradient Chart (Span 7) -->
+          <div class="lg:col-span-7 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">4-Week Mastery Climb</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Projected readiness across roadmap phases</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-tertiary font-label text-label-sm tabular-nums">74% → 96%</span>
+              </div>
+
+              <div class="grid grid-cols-4 items-end gap-gutter-md h-40 rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md" role="img" aria-label="Four-week mastery climb bar chart from 74% in Week 1 to 96% in Week 4">
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums">74%</span>
+                  <div class="w-full h-[55%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container opacity-80"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Week 1</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums">82%</span>
+                  <div class="w-full h-[68%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container opacity-90"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">Week 2</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-label text-label-sm text-tertiary tabular-nums">91%</span>
+                  <div class="w-full h-[84%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary shadow-lg"></div>
+                  <span class="font-label text-label-sm text-tertiary">Week 3 (Now)</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-label text-label-sm text-success tabular-nums">96%</span>
+                  <div class="w-full h-[95%] rounded-sm bg-gradient-to-t from-tertiary-container to-success opacity-75"></div>
+                  <span class="font-label text-label-sm text-success">Week 4</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Weekly Timeline & Tasks (Left 7 cols) + Curated Resources (Right 5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left Column: Weekly Timeline & Interactive Tasks -->
+          <section aria-label="Weekly Timeline and Tasks" class="lg:col-span-7 gradient-border-wrap">
+            <div class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Weekly Timeline</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Click tasks in Week 3 to update progress</p>
+                </div>
+                <span class="font-label text-label-sm text-tertiary">4 Phases</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <!-- Week 1 (Completed) -->
+                <div class="rounded bg-surface-dim/80 border border-success/40 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Week 1 · Diagnostic &amp; Core Foundations</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">6 of 6 milestones completed</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success/15 text-success font-label text-label-sm shrink-0">Done</span>
+                </div>
+
+                <!-- Week 2 (Completed) -->
+                <div class="rounded bg-surface-dim/80 border border-success/40 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Week 2 · Concept Repair &amp; Weak Topics</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">7 of 7 milestones completed</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success/15 text-success font-label text-label-sm shrink-0">Done</span>
+                </div>
+
+                <!-- Week 3 (Active Now with Interactive Tasks) -->
+                <div class="rounded-lg bg-primary-container/15 border border-tertiary/60 p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-md">
+                    <div class="flex items-center gap-gutter-md min-w-0">
+                      <span class="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="font-label text-label-md text-on-surface">Week 3 · Timed Drills &amp; Mixed Practice</p>
+                        <p class="font-body text-body-sm text-tertiary">Active phase · 4 of 6 tasks done</p>
+                      </div>
+                    </div>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm shrink-0">In Progress</span>
+                  </div>
+
+                  <!-- Interactive Task List -->
+                  <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                    <label class="flex items-center justify-between gap-gutter-sm rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm cursor-pointer hover:border-tertiary/60">
+                      <span class="flex items-center gap-gutter-sm min-w-0">
+                        <input type="checkbox" checked class="roadmap-task rounded border-outline-variant bg-surface text-primary-container focus:ring-tertiary">
+                        <span class="font-body text-body-sm text-on-surface">Complete 25m Stereoisomer CIP Drill (Organic Chem)</span>
+                      </span>
+                      <span class="font-label text-label-sm text-tertiary shrink-0 tabular-nums">25m</span>
+                    </label>
+
+                    <label class="flex items-center justify-between gap-gutter-sm rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm cursor-pointer hover:border-tertiary/60">
+                      <span class="flex items-center gap-gutter-sm min-w-0">
+                        <input type="checkbox" class="roadmap-task rounded border-outline-variant bg-surface text-primary-container focus:ring-tertiary">
+                        <span class="font-body text-body-sm text-on-surface">Solve 15 Rotational Torque Free-Body Problems</span>
+                      </span>
+                      <span class="font-label text-label-sm text-on-surface-variant shrink-0 tabular-nums">20m</span>
+                    </label>
+
+                    <label class="flex items-center justify-between gap-gutter-sm rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm cursor-pointer hover:border-tertiary/60">
+                      <span class="flex items-center gap-gutter-sm min-w-0">
+                        <input type="checkbox" class="roadmap-task rounded border-outline-variant bg-surface text-primary-container focus:ring-tertiary">
+                        <span class="font-body text-body-sm text-on-surface">Scan Handwritten Taylor Series Convergence Proof</span>
+                      </span>
+                      <span class="font-label text-label-sm text-on-surface-variant shrink-0 tabular-nums">15m</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Week 4 (Upcoming) -->
+                <div class="rounded bg-surface-dim/60 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Week 4 · Full Mock Exams &amp; Final Polish</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Unlocks Dec 28 · 6 timed simulations</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm shrink-0">Upcoming</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Column: Curated AI Resources -->
+          <section aria-label="Curated Study Resources" class="lg:col-span-5 gradient-border-wrap">
+            <div class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Curated Resources</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Matched to Week 3 focus areas</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm">4 Items</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Resource 1 -->
+                <a href="../study-assistant/EduMindAIStudyAssistant.html" class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm hover:border-tertiary/60 transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-10 h-10 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">CIP Priority Interactive Guide</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">AI Summary · 6 min read</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <!-- Resource 2 -->
+                <a href="../study-assistant/EduMindAIStudyAssistant.html" class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm hover:border-tertiary/60 transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-10 h-10 rounded bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Organic Chem Mixed MCQ Set #4</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">20 Adaptive Questions</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <!-- Resource 3 -->
+                <a href="../study-assistant/EduMindAIStudyAssistant.html" class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm hover:border-tertiary/60 transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-10 h-10 rounded bg-tertiary-container/25 border border-tertiary/40 flex items-center justify-center text-tertiary shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Rotational Torque Video Breakdown</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">12m Visual Walkthrough</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <!-- Resource 4 -->
+                <a href="../study-assistant/EduMindAIStudyAssistant.html" class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm hover:border-tertiary/60 transition-colors duration-state-change">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <span class="w-10 h-10 rounded bg-success/15 border border-success/40 flex items-center justify-center text-success shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Taylor Series Formula Sheet</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Printable Cheat Sheet</p>
+                    </div>
+                  </div>
+                  <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <a href="../study-assistant/EduMindAIStudyAssistant.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-surface-container-high/80 border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-bright hover:border-tertiary/60 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Open in AI Study Assistant</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar');
+      var closeBtn = document.getElementById('close-sidebar');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var checkboxes = document.querySelectorAll('.roadmap-task');
+      var pctEl = document.getElementById('progress-pct');
+      var countEl = document.getElementById('progress-count');
+      var barEl = document.getElementById('progress-bar');
+
+      function updateProgress() {
+        var checkedCount = 0;
+        checkboxes.forEach(function (cb) { if (cb.checked) checkedCount++; });
+        var total = 16 + checkedCount;
+        var pct = Math.round((total / 25) * 100);
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (countEl) countEl.textContent = total + ' / 25 Milestones';
+        if (barEl) barEl.style.width = pct + '%';
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateProgress);
+      });
+    })();
+  </script>
+
+
+</body></html>

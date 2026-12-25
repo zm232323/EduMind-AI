@@ -1,0 +1,20 @@
+# Core Web Framework (Phase 1)
+Django>=5.1,<6.0
+python-dotenv>=1.0.1
+
+# --- Future Phases (install as each phase begins) ---
+# Phase 2: EDA & Machine Learning
+# pandas
+# numpy
+# matplotlib
+# seaborn
+# scikit-learn
+# joblib
+# jupyter
+
+# Phase 3: Deep Learning
+# tensorflow
+# pillow
+
+# Phase 4: Generative AI & Agentic AI
+# google-genai

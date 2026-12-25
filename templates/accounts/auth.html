@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign In or Register — EduMind AI{% endblock %}
+
+{% block body %}
+<div class="relative min-h-screen flex flex-col justify-between">
+  <!-- Ambient Aurora Background -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="aurora-radial-auth absolute inset-0"></div>
+    <div class="absolute -bottom-32 -right-32 w-[480px] h-[480px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+  </div>
+
+  <!-- Compact Top Bar -->
+  <header class="relative z-20 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-md">
+    <a href="{% url 'dashboard:home' %}" class="inline-flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg">
+        <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+      </span>
+      <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+    </a>
+
+    <a href="{% url 'dashboard:home' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/80 border border-outline-variant/60 font-label text-label-md text-on-surface-variant hover:text-on-surface hover:border-primary/50 transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      <span>Back to Home</span>
+    </a>
+  </header>
+
+  <!-- Main Split Content -->
+  <main class="relative z-10 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-xl flex-1 flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+      <!-- Left Column: 3D Illustration + Gradient Chart -->
+      <section aria-label="EduMind AI Platform Preview" class="order-2 lg:order-1 lg:col-span-6 gradient-border-wrap">
+        <div class="h-full rounded-lg glass-card p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>
+              <span>Neural Study Telemetry</span>
+            </span>
+
+            <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Your Academic Command Center Awaits
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Sync handwritten homework, adaptive MCQs, and real-time mastery curves across every device.
+            </p>
+          </div>
+
+          <div class="relative rounded-lg overflow-hidden border border-outline-variant/50 bg-surface-dim">
+            <img src="{% static 'images/auth-neural-hero.png' %}" alt="3D glowing neural study prism with floating holographic data rings and graduation cap" class="w-full h-56 sm:h-64 lg:h-72 object-cover">
+            <div class="absolute top-3 left-3 rounded-full bg-surface-dim/85 backdrop-blur-md border border-tertiary/50 px-gutter-md py-gutter-xs flex items-center gap-gutter-xs shadow-lg">
+              <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">96.4% Retention Rate</span>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Weekly Mastery Velocity</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Predicted exam readiness (Sample)</p>
+              </div>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">+22.8%</span>
+            </div>
+
+            <div class="grid grid-cols-7 items-end gap-gutter-sm h-24 pt-gutter-sm" role="img" aria-label="Weekly mastery velocity rising from Monday to Sunday">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[38%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container opacity-75"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">M</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[48%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container opacity-80"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">T</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[56%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container opacity-85"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">W</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[64%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container opacity-90"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">T</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[78%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary-container"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">F</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[86%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div>
+                <span class="font-label text-label-sm text-on-surface-variant">S</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <div class="w-full h-[96%] rounded-sm bg-gradient-to-t from-primary-container via-secondary-container to-tertiary shadow-lg"></div>
+                <span class="font-label text-label-sm text-tertiary">S</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Login / Register Glass Form -->
+      <section aria-label="Account Authentication" class="order-1 lg:order-2 lg:col-span-6 gradient-border-wrap">
+        <div class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-center gap-gutter-lg">
+
+          <!-- Auth Mode Tabs -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60" role="tablist" aria-label="Authentication Mode">
+              <button id="tab-login" type="button" role="tab" aria-selected="{% if auth_mode == 'login' %}true{% else %}false{% endif %}" class="py-gutter-sm px-gutter-md rounded-full font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary {% if auth_mode == 'login' %}bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">
+                Sign In
+              </button>
+              <button id="tab-register" type="button" role="tab" aria-selected="{% if auth_mode == 'register' %}true{% else %}false{% endif %}" class="py-gutter-sm px-gutter-md rounded-full font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary {% if auth_mode == 'register' %}bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container{% else %}text-on-surface-variant hover:text-on-surface{% endif %}">
+                Create Account
+              </button>
+            </div>
+
+            <div>
+              <h1 id="auth-heading" class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                {% if auth_mode == 'register' %}Create Your Account{% else %}Welcome Back{% endif %}
+              </h1>
+              <p id="auth-subheading" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+                Choose your role to access your personalized workspace.
+              </p>
+            </div>
+          </div>
+
+          <!-- Student / Teacher Role Selector -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="role-prompt-label" class="font-label text-label-md text-on-surface-variant">
+              {% if auth_mode == 'register' %}I am registering as a{% else %}I am signing in as a{% endif %}
+            </span>
+            <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Account Role">
+              <button id="role-student" type="button" role="radio" aria-checked="{% if selected_role == 'student' %}true{% else %}false{% endif %}" class="flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary {% if selected_role == 'student' %}bg-primary-container/25 border border-primary text-on-surface{% else %}bg-surface-container-high/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface{% endif %}">
+                <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">school</span>
+                <span>Student</span>
+              </button>
+              <button id="role-teacher" type="button" role="radio" aria-checked="{% if selected_role == 'teacher' %}true{% else %}false{% endif %}" class="flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary {% if selected_role == 'teacher' %}bg-secondary-container/25 border border-secondary text-on-surface{% else %}bg-surface-container-high/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface{% endif %}">
+                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">co_present</span>
+                <span>Teacher</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Error State Banner (shown only on real validation/auth errors) -->
+          <div id="auth-error-banner" role="alert" class="{% if not error_title %}hidden {% endif %}rounded bg-error-container border border-error/60 px-gutter-md py-gutter-md flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-error mt-0.5 shrink-0" aria-hidden="true">error</span>
+              <div>
+                <p id="auth-error-title" class="font-label text-label-md text-on-error-container">{{ error_title }}</p>
+                <p id="auth-error-detail" class="font-body text-body-sm text-on-error-container">{{ error_detail }}</p>
+              </div>
+            </div>
+            <button id="dismiss-error" type="button" aria-label="Dismiss error alert" class="text-on-error-container hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error rounded shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Django Auth Form -->
+          <form id="auth-form" method="post" action="{% if auth_mode == 'register' %}{% url 'accounts:register' %}{% else %}{% url 'accounts:login' %}{% endif %}" class="flex flex-col gap-gutter-md" novalidate>
+            {% csrf_token %}
+            <input id="role-input" type="hidden" name="role" value="{{ selected_role }}">
+            {% if request.GET.next %}
+              <input type="hidden" name="next" value="{{ request.GET.next }}">
+            {% endif %}
+
+            <!-- Full Name (Register only) -->
+            <div id="name-field-group" class="flex flex-col gap-gutter-xs {% if auth_mode != 'register' %}hidden{% endif %}">
+              <label for="full-name" class="font-label text-label-md text-on-surface">Full Name</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person</span>
+                <input id="full-name" name="full_name" type="text" value="{{ form.full_name.value|default:'' }}" placeholder="Maya Lin" class="w-full rounded bg-surface-dim/90 border border-outline-variant pl-11 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+              </div>
+            </div>
+
+            <!-- Email Input -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label id="email-label" for="email" class="font-label text-label-md text-on-surface">
+                {% if selected_role == 'teacher' %}Teacher Email{% else %}Student Email{% endif %}
+              </label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md {% if email_error %}text-error{% else %}text-on-surface-variant{% endif %} absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="email" name="email" type="email" value="{{ form.email.value|default:'' }}" placeholder="maya.lin@edumind.edu" required class="w-full rounded bg-surface-dim/90 border {% if email_error %}border-error focus:border-error focus:ring-error{% else %}border-outline-variant focus:border-tertiary focus:ring-tertiary{% endif %} pl-11 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-outline focus:ring-1">
+              </div>
+              <p id="email-error-msg" class="{% if not email_error %}hidden {% endif %}font-body text-body-sm text-error flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-label-md shrink-0" aria-hidden="true">info</span>
+                <span id="email-error-text">{{ email_error|default:"Enter a valid email address." }}</span>
+              </p>
+            </div>
+
+            <!-- Password Input -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="password" class="font-label text-label-md text-on-surface">Password</label>
+                <span class="font-label text-label-sm text-on-surface-variant">Min. 8 characters</span>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="password" name="password" type="password" placeholder="••••••••••••" required class="w-full rounded bg-surface-dim/90 border border-outline-variant pl-11 pr-11 py-gutter-md font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+                <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="submit-btn" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span id="submit-btn-label">
+                {% if auth_mode == 'register' %}
+                  Create {% if selected_role == 'teacher' %}Teacher{% else %}Student{% endif %} Account
+                {% else %}
+                  Sign In as {% if selected_role == 'teacher' %}Teacher{% else %}Student{% endif %}
+                {% endif %}
+              </span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="h-px flex-1 bg-outline-variant/50"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">or continue with</span>
+            <div class="h-px flex-1 bg-outline-variant/50"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" disabled title="SSO available in future release" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/50 border border-outline-variant/50 text-on-surface-variant font-label text-label-md opacity-70 cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">account_circle</span>
+              <span>Google Workspace</span>
+            </button>
+            <button type="button" disabled title="SSO available in future release" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/50 border border-outline-variant/50 text-on-surface-variant font-label text-label-md opacity-70 cursor-not-allowed">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">domain</span>
+              <span>Microsoft Edu</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="relative z-10 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin pb-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+    <p>&copy; 2026 EduMind AI · FERPA &amp; SOC 2 Compliant</p>
+    <div class="flex items-center gap-gutter-lg">
+      <a href="{% url 'dashboard:home' %}" class="hover:text-on-surface">Home</a>
+      <a href="{% url 'accounts:login' %}" class="hover:text-on-surface">Sign In</a>
+      <a href="{% url 'accounts:register' %}" class="hover:text-on-surface">Register</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var mode = '{{ auth_mode }}';
+    var role = '{{ selected_role }}';
+    var loginUrl = "{% url 'accounts:login' %}";
+    var registerUrl = "{% url 'accounts:register' %}";
+
+    var tabLogin = document.getElementById('tab-login');
+    var tabRegister = document.getElementById('tab-register');
+    var roleStudent = document.getElementById('role-student');
+    var roleTeacher = document.getElementById('role-teacher');
+    var roleInput = document.getElementById('role-input');
+    var rolePrompt = document.getElementById('role-prompt-label');
+    var nameFieldGroup = document.getElementById('name-field-group');
+    var fullNameInput = document.getElementById('full-name');
+    var authHeading = document.getElementById('auth-heading');
+    var emailLabel = document.getElementById('email-label');
+    var submitBtnLabel = document.getElementById('submit-btn-label');
+    var errorBanner = document.getElementById('auth-error-banner');
+    var dismissError = document.getElementById('dismiss-error');
+    var passwordInput = document.getElementById('password');
+    var togglePassword = document.getElementById('toggle-password');
+    var togglePasswordIcon = document.getElementById('toggle-password-icon');
+    var authForm = document.getElementById('auth-form');
+
+    function roleTitle() {
+      return role === 'teacher' ? 'Teacher' : 'Student';
+    }
+
+    function updateUI() {
+      roleInput.value = role;
+      emailLabel.textContent = roleTitle() + ' Email';
+      authForm.action = mode === 'register' ? registerUrl : loginUrl;
+      rolePrompt.textContent = mode === 'register' ? 'I am registering as a' : 'I am signing in as a';
+
+      if (mode === 'login') {
+        authHeading.textContent = 'Welcome Back';
+        submitBtnLabel.textContent = 'Sign In as ' + roleTitle();
+        nameFieldGroup.classList.add('hidden');
+        fullNameInput.required = false;
+      } else {
+        authHeading.textContent = 'Create Your Account';
+        submitBtnLabel.textContent = 'Create ' + roleTitle() + ' Account';
+        nameFieldGroup.classList.remove('hidden');
+        fullNameInput.required = true;
+      }
+
+      var activeTabCls = 'py-gutter-sm px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+      var inactiveTabCls = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+      tabLogin.className = mode === 'login' ? activeTabCls : inactiveTabCls;
+      tabRegister.className = mode === 'register' ? activeTabCls : inactiveTabCls;
+      tabLogin.setAttribute('aria-selected', mode === 'login' ? 'true' : 'false');
+      tabRegister.setAttribute('aria-selected', mode === 'register' ? 'true' : 'false');
+
+      var studentActiveCls = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-primary-container/25 border border-primary text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+      var teacherActiveCls = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-secondary-container/25 border border-secondary text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+      var inactiveRoleCls = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-surface-container-high/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+      roleStudent.className = role === 'student' ? studentActiveCls : inactiveRoleCls;
+      roleTeacher.className = role === 'teacher' ? teacherActiveCls : inactiveRoleCls;
+      roleStudent.setAttribute('aria-checked', role === 'student' ? 'true' : 'false');
+      roleTeacher.setAttribute('aria-checked', role === 'teacher' ? 'true' : 'false');
+    }
+
+    tabLogin.addEventListener('click', function () { mode = 'login'; updateUI(); });
+    tabRegister.addEventListener('click', function () { mode = 'register'; updateUI(); });
+    roleStudent.addEventListener('click', function () { role = 'student'; updateUI(); });
+    roleTeacher.addEventListener('click', function () { role = 'teacher'; updateUI(); });
+
+    if (dismissError && errorBanner) {
+      dismissError.addEventListener('click', function () { errorBanner.classList.add('hidden'); });
+    }
+
+    togglePassword.addEventListener('click', function () {
+      var isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      togglePassword.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+  })();
+</script>
+{% endblock %}

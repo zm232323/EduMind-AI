@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In or Register — EduMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#7C3AED',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#06B6D4',
+        'on-tertiary-container': '#080E1D',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#F1F4FF',
+        'on-surface-variant': '#C7C4D8',
+        'outline': '#918FA1',
+        'outline-variant': '#464555',
+        'indigo-glow': '#4F46E5',
+        'violet-glow': '#7C3AED',
+        'cyan-glow': '#06B6D4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 48px -12px rgba(8, 14, 29, 0.72), inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+    }
+    .gradient-border-wrap {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.48), rgba(124, 58, 237, 0.36), rgba(6, 182, 212, 0.48));
+      padding: 1px;
+      border-radius: 20px;
+    }
+    .aurora-radial-auth {
+      background: radial-gradient(circle at 30% 35%, rgba(79, 70, 229, 0.28) 0%, rgba(124, 58, 237, 0.16) 40%, rgba(6, 182, 212, 0.10) 68%, transparent 82%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="relative min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="aurora-radial-auth absolute inset-0"></div>
+      <div class="absolute -bottom-32 -right-32 w-[480px] h-[480px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+    </div>
+
+    <!-- Compact Top Bar -->
+    <header class="relative z-20 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-md">
+      <a href="../landing-page/EduMindAILanding.html" class="inline-flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+        </span>
+        <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+      </a>
+
+      <a href="../landing-page/EduMindAILanding.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/80 border border-outline-variant/60 font-label text-label-md text-on-surface-variant hover:text-on-surface hover:border-primary/50 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Home</span>
+      </a>
+    </header>
+
+    <!-- Main Split Content -->
+    <main class="relative z-10 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-xl flex-1 flex items-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left Column: 3D Illustration + Gradient Chart + Glowing Highlights -->
+        <section aria-label="EduMind AI Platform Preview" class="order-2 lg:order-1 lg:col-span-6 gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm">Neural Study Telemetry</span>
+              </span>
+
+              <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Your Academic Command Center Awaits
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Sync handwritten homework, adaptive MCQs, and real-time mastery curves across every device.
+              </p>
+            </div>
+
+            <!-- 3D Illustration Container -->
+            <div class="relative rounded-lg overflow-hidden border border-outline-variant/50 bg-surface-dim">
+              <img src="images/image_1.png" alt="3D glowing neural study prism with floating holographic data rings and graduation cap" class="w-full h-56 sm:h-64 lg:h-72 object-cover">
+              <!-- Glowing Highlight Chip -->
+              <div class="absolute top-3 left-3 rounded-full bg-surface-dim/85 backdrop-blur-md border border-tertiary/50 px-gutter-md py-gutter-xs flex items-center gap-gutter-xs shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-on-surface tabular-nums">96.4% Retention Rate</span>
+              </div>
+            </div>
+
+            <!-- Gradient Chart Card -->
+            <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Weekly Mastery Velocity</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Predicted exam readiness</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">+22.8%</span>
+              </div>
+
+              <!-- Gradient Bar Chart -->
+              <div class="grid grid-cols-7 items-end gap-gutter-sm h-24 pt-gutter-sm" role="img" aria-label="Weekly mastery velocity rising from Monday to Sunday">
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[38%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container opacity-75"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">M</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[48%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container opacity-80"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">T</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[56%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container opacity-85"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">W</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[64%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container opacity-90"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">T</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[78%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary-container"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">F</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[86%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">S</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <div class="w-full h-[96%] rounded-sm bg-gradient-to-t from-primary-container via-secondary-container to-tertiary shadow-lg"></div>
+                  <span class="font-label text-label-sm text-tertiary">S</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Login / Register Glass Form -->
+        <section aria-label="Account Authentication" class="order-1 lg:order-2 lg:col-span-6 gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-center gap-gutter-lg">
+
+            <!-- Auth Mode Tabs (Login / Register) -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60" role="tablist" aria-label="Authentication Mode">
+                <button id="tab-login" type="button" role="tab" aria-selected="true" class="py-gutter-sm px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  Sign In
+                </button>
+                <button id="tab-register" type="button" role="tab" aria-selected="false" class="py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  Create Account
+                </button>
+              </div>
+
+              <div>
+                <h1 id="auth-heading" class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                  Welcome Back
+                </h1>
+                <p id="auth-subheading" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+                  Choose your role to access your personalized workspace.
+                </p>
+              </div>
+            </div>
+
+            <!-- Student / Teacher Toggle -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">I am signing in as a</span>
+              <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Account Role">
+                <button id="role-student" type="button" role="radio" aria-checked="true" class="flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-primary-container/25 border border-primary text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">school</span>
+                  <span>Student</span>
+                </button>
+                <button id="role-teacher" type="button" role="radio" aria-checked="false" class="flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-surface-container-high/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">co_present</span>
+                  <span>Teacher</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Error State Banner -->
+            <div id="auth-error-banner" role="alert" class="rounded bg-error-container border border-error/60 px-gutter-md py-gutter-md flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-error mt-0.5 shrink-0" aria-hidden="true">error</span>
+                <div>
+                  <p class="font-label text-label-md text-on-error-container">Invalid credentials or email format</p>
+                  <p id="auth-error-detail" class="font-body text-body-sm text-on-error-container">
+                    Please enter a valid institutional email address and check your password.
+                  </p>
+                </div>
+              </div>
+              <button id="dismiss-error" type="button" aria-label="Dismiss error alert" class="text-on-error-container hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error rounded shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="auth-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- Full Name (Register only) -->
+              <div id="name-field-group" class="flex flex-col gap-gutter-xs hidden">
+                <label for="full-name" class="font-label text-label-md text-on-surface">Full Name</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person</span>
+                  <input id="full-name" name="fullName" type="text" placeholder="Maya Lin" class="w-full rounded bg-surface-dim/90 border border-outline-variant pl-11 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+                </div>
+              </div>
+
+              <!-- Email Input (Demonstrating Error State) -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label id="email-label" for="email" class="font-label text-label-md text-on-surface">Student Email</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-error absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="email" name="email" type="email" value="alex.rivera@gmail" aria-invalid="true" aria-describedby="email-error-msg" class="w-full rounded bg-surface-dim/90 border border-error pl-11 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-outline focus:border-error focus:ring-1 focus:ring-error">
+                </div>
+                <p id="email-error-msg" class="font-body text-body-sm text-error flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-md shrink-0" aria-hidden="true">info</span>
+                  <span>Enter a complete email domain (e.g. alex@stanford.edu).</span>
+                </p>
+              </div>
+
+              <!-- Password Input -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <label for="password" class="font-label text-label-md text-on-surface">Password</label>
+                  <a href="#forgot" class="font-label text-label-sm text-tertiary hover:text-primary transition-colors duration-state-change">Forgot password?</a>
+                </div>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="password" name="password" type="password" value="••••••••••••" class="w-full rounded bg-surface-dim/90 border border-outline-variant pl-11 pr-11 py-gutter-md font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+                  <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded">
+                    <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Primary Submit CTA -->
+              <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                <span id="submit-btn-label" data-design-text-token="label-lg">Sign In as Student</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-gutter-md">
+              <div class="h-px flex-1 bg-outline-variant/50"></div>
+              <span class="font-label text-label-sm text-on-surface-variant">or continue with</span>
+              <div class="h-px flex-1 bg-outline-variant/50"></div>
+            </div>
+
+            <!-- SSO Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/80 border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-bright hover:border-primary/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">account_circle</span>
+                <span data-design-text-token="label-md">Google Workspace</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container-high/80 border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-bright hover:border-primary/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">domain</span>
+                <span data-design-text-token="label-md">Microsoft Edu</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin pb-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+      <p>© 2026 EduMind AI · FERPA &amp; SOC 2 Compliant</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#privacy" class="hover:text-on-surface">Privacy</a>
+        <a href="#terms" class="hover:text-on-surface">Terms</a>
+        <a href="#help" class="hover:text-on-surface">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var mode = 'login';
+      var role = 'Student';
+
+      var tabLogin = document.getElementById('tab-login');
+      var tabRegister = document.getElementById('tab-register');
+      var roleStudent = document.getElementById('role-student');
+      var roleTeacher = document.getElementById('role-teacher');
+      var nameFieldGroup = document.getElementById('name-field-group');
+      var authHeading = document.getElementById('auth-heading');
+      var emailLabel = document.getElementById('email-label');
+      var submitBtnLabel = document.getElementById('submit-btn-label');
+      var errorBanner = document.getElementById('auth-error-banner');
+      var dismissError = document.getElementById('dismiss-error');
+      var emailInput = document.getElementById('email');
+      var emailErrorMsg = document.getElementById('email-error-msg');
+      var passwordInput = document.getElementById('password');
+      var togglePassword = document.getElementById('toggle-password');
+      var togglePasswordIcon = document.getElementById('toggle-password-icon');
+      var authForm = document.getElementById('auth-form');
+
+      function updateCopy() {
+        emailLabel.textContent = role + ' Email';
+        if (mode === 'login') {
+          authHeading.textContent = 'Welcome Back';
+          submitBtnLabel.textContent = 'Sign In as ' + role;
+          nameFieldGroup.classList.add('hidden');
+        } else {
+          authHeading.textContent = 'Create Your Account';
+          submitBtnLabel.textContent = 'Create ' + role + ' Account';
+          nameFieldGroup.classList.remove('hidden');
+        }
+      }
+
+      tabLogin.addEventListener('click', function () {
+        mode = 'login';
+        tabLogin.setAttribute('aria-selected', 'true');
+        tabRegister.setAttribute('aria-selected', 'false');
+        tabLogin.className = 'py-gutter-sm px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        tabRegister.className = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        updateCopy();
+      });
+
+      tabRegister.addEventListener('click', function () {
+        mode = 'register';
+        tabRegister.setAttribute('aria-selected', 'true');
+        tabLogin.setAttribute('aria-selected', 'false');
+        tabRegister.className = 'py-gutter-sm px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        tabLogin.className = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        updateCopy();
+      });
+
+      roleStudent.addEventListener('click', function () {
+        role = 'Student';
+        roleStudent.setAttribute('aria-checked', 'true');
+        roleTeacher.setAttribute('aria-checked', 'false');
+        roleStudent.className = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-primary-container/25 border border-primary text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        roleTeacher.className = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-surface-container-high/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        updateCopy();
+      });
+
+      roleTeacher.addEventListener('click', function () {
+        role = 'Teacher';
+        roleTeacher.setAttribute('aria-checked', 'true');
+        roleStudent.setAttribute('aria-checked', 'false');
+        roleTeacher.className = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-secondary-container/25 border border-secondary text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        roleStudent.className = 'flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-md rounded bg-surface-container-high/70 border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
+        updateCopy();
+      });
+
+      dismissError.addEventListener('click', function () {
+        errorBanner.classList.add('hidden');
+      });
+
+      togglePassword.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePassword.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      authForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = emailInput.value.trim();
+        var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!valid) {
+          errorBanner.classList.remove('hidden');
+          emailErrorMsg.classList.remove('hidden');
+          emailInput.setAttribute('aria-invalid', 'true');
+        } else {
+          errorBanner.classList.add('hidden');
+          emailErrorMsg.classList.add('hidden');
+          emailInput.setAttribute('aria-invalid', 'false');
+          emailInput.classList.remove('border-error', 'focus:border-error', 'focus:ring-error');
+          emailInput.classList.add('border-outline-variant', 'focus:border-tertiary', 'focus:ring-tertiary');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

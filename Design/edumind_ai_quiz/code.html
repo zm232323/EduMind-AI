@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Quiz &amp; Handwritten OCR — EduMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#7C3AED',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#06B6D4',
+        'on-tertiary-container': '#080E1D',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#F1F4FF',
+        'on-surface-variant': '#C7C4D8',
+        'outline': '#918FA1',
+        'outline-variant': '#464555',
+        'indigo-glow': '#4F46E5',
+        'violet-glow': '#7C3AED',
+        'cyan-glow': '#06B6D4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -12px rgba(8, 14, 29, 0.72), inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+    }
+    .gradient-border-wrap {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.48), rgba(124, 58, 237, 0.36), rgba(6, 182, 212, 0.48));
+      padding: 1px;
+      border-radius: 20px;
+    }
+    .aurora-radial-active-quiz {
+      background: radial-gradient(circle at 22% 18%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="relative min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="aurora-radial-active-quiz absolute inset-0"></div>
+      <div class="absolute bottom-0 right-1/4 w-[520px] h-[520px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+    </div>
+
+    <!-- Focused Assessment Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/40 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../quiz-list/EduMindAIQuizList.html" aria-label="Back to Quiz List" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface hover:border-tertiary font-label text-label-md transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">arrow_back</span>
+            <span class="hidden sm:inline">Quiz List</span>
+          </a>
+          <div class="min-w-0">
+            <h1 class="font-display text-title-lg lg:text-headline-sm text-on-surface truncate">Integration by Parts &amp; Series</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">AP Calculus BC · AI-Proctored &amp; Handwritten OCR</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+          <!-- Live Countdown Timer -->
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/50 shadow-lg">
+            <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span>
+            <span id="quiz-timer" class="font-display text-title-md text-on-surface tabular-nums">24:18</span>
+          </div>
+
+          <a href="../quiz-list/EduMindAIQuizList.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">task_alt</span>
+            <span>Submit Quiz</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Progress & Question Stepper Card -->
+      <section aria-label="Quiz Progress" class="gradient-border-wrap">
+        <div class="rounded-lg glass-card p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 font-label text-label-sm text-primary">Question <span id="q-index">4</span> of 15</span>
+              <span class="font-body text-body-sm text-on-surface-variant">3 answered · 1 flagged</span>
+            </div>
+            <span id="q-progress-label" class="font-display text-label-lg text-tertiary tabular-nums">27% Complete</span>
+          </div>
+
+          <div class="h-2.5 rounded-full bg-surface-dim overflow-hidden border border-outline-variant/40">
+            <div id="q-progress-bar" class="h-full w-[27%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary transition-all duration-state-change"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Question navigator">
+            <button type="button" data-q="1" class="q-pill w-8 h-8 rounded-full bg-success/20 border border-success/50 text-success font-label text-label-sm tabular-nums">1</button>
+            <button type="button" data-q="2" class="q-pill w-8 h-8 rounded-full bg-success/20 border border-success/50 text-success font-label text-label-sm tabular-nums">2</button>
+            <button type="button" data-q="3" class="q-pill w-8 h-8 rounded-full bg-success/20 border border-success/50 text-success font-label text-label-sm tabular-nums">3</button>
+            <button type="button" data-q="4" class="q-pill w-8 h-8 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm tabular-nums shadow">4</button>
+            <button type="button" data-q="5" class="q-pill w-8 h-8 rounded-full bg-warning/20 border border-warning/50 text-warning font-label text-label-sm tabular-nums">5</button>
+            <button type="button" data-q="6" class="q-pill w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm tabular-nums">6</button>
+            <button type="button" data-q="7" class="q-pill w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm tabular-nums">7</button>
+            <button type="button" data-q="8" class="q-pill w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm tabular-nums">8</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Split: Active Question (7 cols) + Handwritten Answer Upload & OCR (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Active Question Card (Span 7) -->
+        <section aria-label="Active Question" class="lg:col-span-7 gradient-border-wrap">
+          <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 font-label text-label-sm text-secondary">Integration by Parts</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 Points</span>
+              </div>
+              <button id="flag-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-warning font-label text-label-sm transition-colors">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">flag</span>
+                <span>Flag Question</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 id="question-title" class="font-headline text-headline-sm sm:text-headline-md text-on-surface leading-snug">
+                Evaluate the indefinite integral ∫ x² · eˣ dx using repeated integration by parts.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Select the simplified antiderivative below, and optionally upload a photo of your handwritten derivation for step-by-step AI OCR verification.
+              </p>
+            </div>
+
+            <!-- Interactive MCQ Options -->
+            <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Answer choices">
+              <button type="button" class="mcq-option w-full text-left rounded-lg bg-surface-container-low/90 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md transition-colors">
+                <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center font-display text-label-lg text-on-surface shrink-0">A</span>
+                <span class="font-body text-body-md text-on-surface">x² eˣ − 2x eˣ − 2eˣ + C</span>
+              </button>
+
+              <button type="button" class="mcq-option w-full text-left rounded-lg bg-primary-container/25 border border-tertiary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors shadow-lg">
+                <span class="flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-gradient-to-r from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0">B</span>
+                  <span class="font-body text-body-md text-on-surface">x² eˣ − 2x eˣ + 2eˣ + C</span>
+                </span>
+                <span class="material-symbols-outlined text-title-lg text-tertiary shrink-0" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" class="mcq-option w-full text-left rounded-lg bg-surface-container-low/90 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md transition-colors">
+                <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center font-display text-label-lg text-on-surface shrink-0">C</span>
+                <span class="font-body text-body-md text-on-surface">x² eˣ + 2x eˣ + 2eˣ + C</span>
+              </button>
+
+              <button type="button" class="mcq-option w-full text-left rounded-lg bg-surface-container-low/90 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md transition-colors">
+                <span class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center font-display text-label-lg text-on-surface shrink-0">D</span>
+                <span class="font-body text-body-md text-on-surface">(x² − 2x) eˣ + C</span>
+              </button>
+            </div>
+
+            <!-- Question Navigation Footer -->
+            <div class="pt-gutter-sm border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button id="prev-q" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface hover:border-primary font-label text-label-md transition-colors">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chevron_left</span>
+                <span>Previous</span>
+              </button>
+
+              <a href="../study-assistant/EduMindAIStudyAssistant.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary hover:bg-tertiary-container/20 font-label text-label-md transition-colors">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+                <span>AI Hint</span>
+              </a>
+
+              <button id="next-q" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02]">
+                <span>Next Question</span>
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Handwritten Answer Upload & AI OCR Studio (Span 5) -->
+        <section aria-label="Handwritten Answer Upload" class="lg:col-span-5 gradient-border-wrap">
+          <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-full bg-tertiary-container/20 border border-tertiary/50 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">document_scanner</span>
+                </span>
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Handwritten Upload</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">AI Vision OCR · Partial Credit Ready</p>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">98.6% OCR</span>
+            </div>
+
+            <!-- Upload Dropzone -->
+            <label for="handwritten-input" class="cursor-pointer rounded-lg border border-dashed border-tertiary/60 bg-surface-dim/70 hover:bg-surface-container-high/50 p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-colors">
+              <input id="handwritten-input" type="file" accept="image/*,.pdf" class="sr-only">
+              <span class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-container/30 to-tertiary-container/30 border border-tertiary/50 flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm text-tertiary" aria-hidden="true">cloud_upload</span>
+              </span>
+              <p class="font-label text-label-lg text-on-surface">Drop handwritten work or tap to scan</p>
+              <p id="upload-filename" class="font-body text-body-sm text-on-surface-variant">calc_bc_q4_derivation.jpg · Uploaded 12s ago</p>
+            </label>
+
+            <!-- Recognized Steps Preview -->
+            <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-tertiary">Recognized Derivation Steps</span>
+                <span class="font-label text-label-sm text-success">4 / 4 Valid</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface">
+                <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/30">
+                  <span>1. Let u = x², dv = eˣ dx</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">99%</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/30">
+                  <span>2. x² eˣ − ∫ 2x eˣ dx</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">98%</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-outline-variant/30">
+                  <span>3. Apply parts again: u₂ = 2x</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">99%</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span>4. Result: eˣ(x² − 2x + 2) + C</span>
+                  <span class="font-label text-label-sm text-tertiary tabular-nums">97%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Step Confidence Gradient Bar Chart -->
+            <div class="rounded-lg bg-surface-dim/80 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant">OCR Step Confidence</span>
+                <span class="font-label text-label-sm text-tertiary tabular-nums">Avg 98.3%</span>
+              </div>
+              <svg viewBox="0 0 320 68" class="w-full h-16" role="img" aria-label="OCR confidence across 4 derivation steps: 99%, 98%, 99%, 97%">
+                <defs>
+                  <linearGradient id="ocrBarGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4CD7F6"></stop>
+                    <stop offset="55%" stop-color="#7C3AED"></stop>
+                    <stop offset="100%" stop-color="#4F46E5"></stop>
+                  </linearGradient>
+                </defs>
+                <rect x="18" y="8" width="44" height="40" rx="6" fill="url(#ocrBarGrad)"></rect>
+                <rect x="96" y="10" width="44" height="38" rx="6" fill="url(#ocrBarGrad)"></rect>
+                <rect x="174" y="8" width="44" height="40" rx="6" fill="url(#ocrBarGrad)"></rect>
+                <rect x="252" y="12" width="44" height="36" rx="6" fill="url(#ocrBarGrad)"></rect>
+                <text x="40" y="63" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Step 1</text>
+                <text x="118" y="63" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Step 2</text>
+                <text x="196" y="63" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Step 3</text>
+                <text x="274" y="63" text-anchor="middle" fill="#4CD7F6" font-size="11" font-weight="600" font-family="Inter, sans-serif">Step 4</text>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var timerEl = document.getElementById('quiz-timer');
+      var secondsLeft = 24 * 60 + 18;
+      setInterval(function () {
+        if (secondsLeft > 0) secondsLeft--;
+        var m = Math.floor(secondsLeft / 60);
+        var s = secondsLeft % 60;
+        if (timerEl) {
+          timerEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+      }, 1000);
+
+      var options = document.querySelectorAll('.mcq-option');
+      options.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          options.forEach(function (other) {
+            other.className = 'mcq-option w-full text-left rounded-lg bg-surface-container-low/90 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md transition-colors';
+            var badge = other.querySelector('span:first-child');
+            if (badge && badge.children.length > 0) {
+              var letter = badge.children[0];
+              var text = badge.children[1];
+              other.innerHTML = '';
+              letter.className = 'w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/60 flex items-center justify-center font-display text-label-lg text-on-surface shrink-0';
+              other.appendChild(letter);
+              other.appendChild(text);
+            }
+          });
+
+          var letterEl = opt.children[0];
+          var textEl = opt.children[1];
+          opt.className = 'mcq-option w-full text-left rounded-lg bg-primary-container/25 border border-tertiary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors shadow-lg';
+          opt.innerHTML = '';
+          var wrap = document.createElement('span');
+          wrap.className = 'flex items-center gap-gutter-md';
+          letterEl.className = 'w-8 h-8 rounded-full bg-gradient-to-r from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0';
+          wrap.appendChild(letterEl);
+          wrap.appendChild(textEl);
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-title-lg text-tertiary shrink-0';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = 'check_circle';
+          opt.appendChild(wrap);
+          opt.appendChild(icon);
+        });
+      });
+
+      var fileInput = document.getElementById('handwritten-input');
+      var fileLabel = document.getElementById('upload-filename');
+      if (fileInput && fileLabel) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) {
+            fileLabel.textContent = fileInput.files[0].name + ' · OCR Verified';
+          }
+        });
+      }
+
+      var flagBtn = document.getElementById('flag-btn');
+      if (flagBtn) {
+        flagBtn.addEventListener('click', function () {
+          var flagged = flagBtn.getAttribute('data-flagged') === 'true';
+          flagBtn.setAttribute('data-flagged', String(!flagged));
+          flagBtn.classList.toggle('text-warning', !flagged);
+          flagBtn.classList.toggle('border-warning/60', !flagged);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

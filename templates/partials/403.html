@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Access Restricted — EduMind AI{% endblock %}
+
+{% block body %}
+<div class="relative min-h-screen flex items-center justify-center px-gutter-lg">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="aurora-radial-auth absolute inset-0"></div>
+  </div>
+  <div class="relative z-10 gradient-border-wrap max-w-md w-full">
+    <div class="glass-card rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <div class="w-12 h-12 rounded-full bg-error-container border border-error/50 flex items-center justify-center text-error">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+      </div>
+      <h1 class="font-display text-headline-md text-on-surface">Role Access Restricted</h1>
+      <p class="font-body text-body-md text-on-surface-variant">
+        This section is available only to <strong class="text-on-surface">{{ required_role }}</strong> accounts.
+      </p>
+      <a href="{{ own_dashboard_url }}" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Return to My Dashboard</span>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

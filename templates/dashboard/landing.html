@@ -1,0 +1,495 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}EduMind AI — Smart Education Platform for Students &amp; Teachers{% endblock %}
+
+{% block body %}
+<div class="relative min-h-screen flex flex-col">
+  <!-- Ambient Aurora Background -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="aurora-radial-hero absolute -top-32 left-0 right-0 h-[760px]"></div>
+    <div class="absolute top-[1100px] -left-40 w-[560px] h-[560px] rounded-full bg-indigo-glow/10 blur-3xl"></div>
+    <div class="absolute top-[1600px] -right-40 w-[560px] h-[560px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+  </div>
+
+  {% include "partials/_navbar.html" %}
+
+  <main class="relative z-10 flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-16 pb-20 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-gutter-xl">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <span data-hero-animate data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high/90 border border-tertiary/40 text-tertiary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm">Adaptive Academic Intelligence</span>
+          </span>
+
+          <h1 data-hero-animate data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Master Every Subject with Your
+            <span class="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">Personal AI Brain</span>
+          </h1>
+
+          <p data-hero-animate data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            EduMind AI unifies real-time performance analytics, handwritten answer recognition, and adaptive study roadmaps so students learn faster and teachers spot learning gaps weeks before exams.
+          </p>
+
+          <div data-hero-animate class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="{% url 'accounts:register' %}?role=student" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-lg">Start Learning Free</span>
+            </a>
+
+            <a href="{% url 'accounts:login' %}" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface-container-high/80 backdrop-blur-md border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-bright hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Watch Live Demo</span>
+            </a>
+          </div>
+
+          <div data-hero-animate class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm text-body-sm text-on-surface-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified</span>
+              <span>Trusted by <strong class="text-on-surface tabular-nums">42,000+</strong> students</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">school</span>
+              <span><strong class="text-on-surface tabular-nums">1,850+</strong> partner classrooms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero 3D AI Brain + Floating Stat Cards -->
+        <div class="lg:col-span-6 relative flex items-center justify-center py-gutter-lg">
+          <div id="hero-brain-wrapper" class="relative w-full max-w-[540px] aspect-square flex items-center justify-center">
+            <!-- Outer Glow Ring -->
+            <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-indigo-glow/25 via-violet-glow/20 to-cyan-glow/25 blur-2xl" aria-hidden="true"></div>
+
+            <!-- Single 3D Neural Brain + Floating Books & Cap Stage (with static WebGL fallback) -->
+            <div id="hero-brain-stage"
+                 data-hero-animate
+                 data-glb-url="{% if has_brain_glb %}{% static '3d/brain.glb' %}{% endif %}"
+                 data-module-url="{% static 'js/landing-brain.js' %}"
+                 class="relative w-full h-full rounded-xl overflow-hidden border border-outline-variant/50 glass-card p-gutter-sm">
+              <img id="hero-brain-fallback"
+                   src="{% static 'images/hero-brain-fallback.png' %}"
+                   alt="3D glowing AI neural brain surrounded by floating books and a graduation cap"
+                   class="relative z-0 w-full h-full object-cover rounded-lg select-none">
+              <canvas id="hero-brain-canvas"
+                      class="absolute inset-0 z-10 w-full h-full rounded-lg pointer-events-none"
+                      aria-label="Interactive 3D glowing neural brain with floating books and graduation cap"
+                      role="img"></canvas>
+            </div>
+
+            <!-- Floating Stat Card 1: Top Left -->
+            <div data-hero-animate data-float-card data-float-delay="0" data-float-y="-9" class="hidden sm:block absolute -top-3 -left-4 lg:-left-8 gradient-border-wrap shadow-2xl">
+              <div class="glass-card rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+                </div>
+                <div>
+                  <p class="font-display text-title-lg text-on-surface tabular-nums">94.2%</p>
+                  <p class="font-label text-label-sm text-on-surface-variant">Exam Mastery Accuracy</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Stat Card 2: Top Right -->
+            <div data-hero-animate data-float-card data-float-delay="0.6" data-float-y="-11" class="hidden sm:block absolute top-10 -right-4 lg:-right-6 gradient-border-wrap shadow-2xl">
+              <div class="glass-card rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-tertiary-container/25 border border-tertiary/40 flex items-center justify-center text-tertiary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">document_scanner</span>
+                </div>
+                <div>
+                  <p class="font-display text-title-lg text-on-surface tabular-nums">0.8s</p>
+                  <p class="font-label text-label-sm text-on-surface-variant">Handwriting Recognition</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Stat Card 3: Bottom Left -->
+            <div data-hero-animate data-float-card data-float-delay="1.2" data-float-y="-8" class="hidden sm:block absolute -bottom-4 left-4 lg:left-0 gradient-border-wrap shadow-2xl">
+              <div class="glass-card rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+                </div>
+                <div>
+                  <p class="font-display text-title-lg text-on-surface tabular-nums">3.4x</p>
+                  <p class="font-label text-label-sm text-on-surface-variant">Faster Concept Retention</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Stat Card 4: Bottom Right -->
+            <div data-hero-animate data-float-card data-float-delay="1.8" data-float-y="-10" class="hidden sm:block absolute bottom-12 -right-4 lg:-right-8 gradient-border-wrap shadow-2xl">
+              <div class="glass-card rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface tabular-nums">Risk Alert: 0 Gaps</p>
+                  <p class="font-label text-label-sm text-success">AP Calculus On Track</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid of Features -->
+    <section id="features" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+      <div data-reveal class="flex flex-col items-center text-center gap-gutter-md mb-12">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-primary/40 text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">grid_view</span>
+          <span>Intelligent Learning Suite</span>
+        </span>
+        <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance max-w-3xl">
+          Five AI Engines Working in Concert
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+          Every quiz, handwritten worksheet, and lecture note feeds a unified academic intelligence layer built for clarity.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-lg items-stretch">
+        <!-- 1. Performance Analytics (Span 4) -->
+        <div data-reveal data-tilt-card class="md:col-span-4 gradient-border-wrap">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="w-11 h-11 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">analytics</span>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-tertiary font-label text-label-sm tabular-nums">+18.4% This Month</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Performance Analytics</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xl">
+                Track topic-level mastery, recall speed, and exam readiness across every course with live cognitive telemetry.
+              </p>
+            </div>
+
+            <!-- Mini Analytics Visual -->
+            <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-lg grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant">Calculus BC</span>
+                  <span class="font-label text-label-sm text-tertiary tabular-nums">92%</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full w-[92%] rounded-full bg-gradient-to-r from-primary-container to-tertiary-container"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant">Organic Chem</span>
+                  <span class="font-label text-label-sm text-secondary tabular-nums">86%</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full w-[86%] rounded-full bg-gradient-to-r from-secondary-container to-primary"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant">Physics Mech</span>
+                  <span class="font-label text-label-sm text-success tabular-nums">95%</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full w-[95%] rounded-full bg-success"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2. Risk Prediction (Span 2) -->
+        <div data-reveal data-tilt-card class="md:col-span-2 gradient-border-wrap">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded bg-warning/15 border border-warning/40 flex items-center justify-center text-warning">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">shield_with_heart</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Risk Prediction</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Early-warning models flag slipping concepts 3 weeks before midterms so teachers can intervene early.
+              </p>
+            </div>
+            <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Integration by Parts</p>
+                <p class="font-body text-body-sm text-warning">Needs 15m review</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm tabular-nums">Medium</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. AI Notes and MCQs (Span 2) -->
+        <div data-reveal data-tilt-card class="md:col-span-2 gradient-border-wrap">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">auto_stories</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AI Notes &amp; MCQs</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Turn hour-long lectures, PDFs, and slides into crisp structured notes and exam-grade multiple-choice drills.
+              </p>
+            </div>
+            <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary">Generated in 2.1s</span>
+              <p class="font-body text-body-sm text-on-surface">24 Adaptive MCQs + Summary Sheet</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4. Handwritten Answer Recognition (Span 2) -->
+        <div data-reveal data-tilt-card class="md:col-span-2 gradient-border-wrap">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded bg-tertiary-container/25 border border-tertiary/40 flex items-center justify-center text-tertiary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">draw</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Handwritten Recognition</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Snap a photo of handwritten math proofs or essays for instant step-by-step rubric grading and hint pinpointing.
+              </p>
+            </div>
+            <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-on-surface">Step 3/4 Verified</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">9.5 / 10</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 5. Personalized Study Roadmap (Span 2) -->
+        <div data-reveal data-tilt-card class="md:col-span-2 gradient-border-wrap">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">route</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Personalized Study Roadmap</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Daily study blocks adapt automatically to your exam date, weak topics, and peak focus hours.
+              </p>
+            </div>
+            <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-sm text-on-surface">Today: 25m Kinematics Sprint</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Timeline -->
+    <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+      <div data-reveal class="flex flex-col items-center text-center gap-gutter-md mb-12">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">timeline</span>
+          <span>How It Works</span>
+        </span>
+        <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance">
+          From Raw Notes to Exam Mastery in Four Steps
+        </h2>
+      </div>
+
+      <div class="relative grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+        <!-- Step 1 -->
+        <div data-reveal class="gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-display text-title-md flex items-center justify-center tabular-nums">1</span>
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">cloud_upload</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Upload Notes or Scans</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Drop lecture slides, PDFs, or photos of handwritten homework into your course workspace.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div data-reveal class="gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container font-display text-title-md flex items-center justify-center tabular-nums">2</span>
+              <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">hub</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">AI Maps Knowledge Gaps</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              EduMind parses every concept and builds a live mastery graph highlighting hidden weak spots.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div data-reveal class="gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container font-display text-title-md flex items-center justify-center tabular-nums">3</span>
+              <span class="material-symbols-outlined text-headline-md text-tertiary" aria-hidden="true">quiz</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Adaptive Practice</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Drill targeted MCQs and step-by-step problems tailored to your exact pace and exam rubric.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div data-reveal class="gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-full bg-success text-on-success font-display text-title-md flex items-center justify-center tabular-nums">4</span>
+              <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">trending_up</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Predict &amp; Excel</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Watch predicted grades climb while teachers receive clear, actionable mastery reports.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student & Teacher Benefit Sections -->
+    <section id="benefits" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+        <!-- For Students -->
+        <div data-reveal class="gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 text-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">school</span>
+                <span>For Students</span>
+              </span>
+              <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Study with Clarity, Not Cramming
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Replace endless re-reading with an AI tutor that knows what you already mastered and where you need 10 minutes of focused practice.
+              </p>
+
+              <ul class="flex flex-col gap-gutter-md pt-gutter-sm">
+                <li class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-tertiary mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Instant Handwritten Feedback</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Upload notebook work and see the exact line where a formula drifted.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-tertiary mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">One-Click Flashcards &amp; MCQs</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Turn dense syllabus chapters into spaced-repetition drills in seconds.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-tertiary mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Exam Readiness Confidence Score</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Know your projected score before walking into the exam hall.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <a href="{% url 'accounts:register' %}?role=student" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-tertiary hover:text-primary transition-colors duration-state-change">
+                <span>Explore Student Workspace</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- For Teachers -->
+        <div id="teachers" data-reveal class="gradient-border-wrap">
+          <div class="h-full rounded-lg glass-card p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">co_present</span>
+                <span>For Teachers</span>
+              </span>
+              <h2 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Spot At-Risk Learners Weeks Ahead
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Automate repetitive grading and get cohort-wide diagnostic visibility so you can spend class time mentoring, not sorting papers.
+              </p>
+
+              <ul class="flex flex-col gap-gutter-md pt-gutter-sm">
+                <li class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Cohort Risk Heatmaps</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Identify which students need support on specific standards before grades drop.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">AI-Assisted Rubric Grading</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Grade handwritten problem sets and short responses in a fraction of the time.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Differentiated Assignment Builder</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Generate tiered practice sets matched to each student&#39;s mastery level.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <a href="{% url 'accounts:register' %}?role=teacher" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span>Request Educator Access</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section id="cta" class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+      <div data-reveal class="gradient-border-wrap shadow-2xl">
+        <div class="relative overflow-hidden rounded-lg glass-card px-gutter-xl py-16 text-center flex flex-col items-center gap-gutter-lg">
+          <div class="aurora-radial-cta pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <div class="relative z-10 flex flex-col items-center gap-gutter-md max-w-2xl">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">bolt</span>
+              <span>Start in Under 60 Seconds</span>
+            </span>
+            <h2 class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance">
+              Ready to Upgrade Every Study Session?
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Join thousands of students and educators using EduMind AI to turn daily practice into measurable academic mastery.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+              <a href="{% url 'accounts:register' %}?role=student" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                <span data-design-text-token="label-lg">Start Learning Free</span>
+              </a>
+              <a href="{% url 'accounts:login' %}?role=teacher" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface-container-high/80 backdrop-blur-md border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-bright hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Book School Demo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/_footer.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/gsap.min.js' %}" defer></script>
+  <script src="{% static 'js/ScrollTrigger.min.js' %}" defer></script>
+  <script src="{% static 'js/landing-animations.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!-- Floating Glass Navbar (Landing Page) -->
+<header class="sticky top-4 z-50 px-gutter-lg lg:px-page-margin">
+  <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto rounded-full glass-card border border-outline-variant/60 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+    <a href="{% url 'dashboard:home' %}" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary rounded-full pr-gutter-sm">
+      <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg">
+        <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+      </span>
+      <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-gutter-xl">
+      <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Features</a>
+      <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">How It Works</a>
+      <a href="#benefits" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">For Students</a>
+      <a href="#teachers" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">For Teachers</a>
+    </div>
+
+    <div class="flex items-center gap-gutter-sm">
+      {% if request.user.is_authenticated %}
+        <a href="{% url 'accounts:post_login_redirect' %}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <span data-design-text-token="label-lg">Go to Dashboard</span>
+        </a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          Sign In
+        </a>
+        <a href="{% url 'accounts:register' %}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <span data-design-text-token="label-lg">Start Free</span>
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+</header>

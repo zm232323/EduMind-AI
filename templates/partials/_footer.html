@@ -1,0 +1,59 @@
+{% if compact_footer %}
+  <footer class="relative z-10 border-t border-outline-variant/30 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+    <p>&copy; 2026 EduMind AI · Placeholder Telemetry (Phase 2)</p>
+    <div class="flex items-center gap-gutter-md">
+      <a href="{% url 'accounts:profile' %}" class="hover:text-on-surface">Profile &amp; Settings</a>
+      <a href="{% url 'dashboard:home' %}" class="hover:text-on-surface">Landing Page</a>
+    </div>
+  </footer>
+{% else %}
+  <!-- Full Landing Footer -->
+  <footer class="relative z-10 border-t border-outline-variant/40 bg-surface-dim/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-xl pb-10 border-b border-outline-variant/30">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+            </span>
+            <span class="font-display text-title-lg text-on-surface">EduMind <span class="text-tertiary">AI</span></span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+            AI-powered smart education platform unifying analytics, handwriting OCR, and personalized study roadmaps.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Platform</h3>
+          <a href="#features" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Performance Analytics</a>
+          <a href="#features" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Risk Prediction</a>
+          <a href="#features" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Handwriting OCR</a>
+          <a href="#features" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Study Roadmaps</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Solutions</h3>
+          <a href="#benefits" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">For Students</a>
+          <a href="#teachers" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">For Teachers</a>
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">How It Works</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Account</h3>
+          <a href="{% url 'accounts:login' %}" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Sign In</a>
+          <a href="{% url 'accounts:register' %}?role=student" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Student Registration</a>
+          <a href="{% url 'accounts:register' %}?role=teacher" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Teacher Registration</a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant">
+          &copy; 2026 EduMind AI. All rights reserved.
+        </p>
+        <p class="font-label text-label-sm text-on-surface-variant">
+          Built for high-contrast academic clarity
+        </p>
+      </div>
+    </div>
+  </footer>
+{% endif %}

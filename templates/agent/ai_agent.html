@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}AI Performance Agent — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-tertiary/40 text-tertiary font-label text-label-sm">
+  <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+  <span>Sample Trace · Phase 5 Agent</span>
+</span>
+{% endblock %}
+
+{% block content %}
+<!-- Top Hero Action Banner (Placeholder Data) -->
+<section class="gradient-border-wrap">
+  <div class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs max-w-2xl">
+      <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">hub</span>
+        <span>Multi-Tool Reasoning Engine</span>
+      </span>
+      <h2 class="font-display text-headline-md text-on-surface">Deep Academic Performance Audit</h2>
+      <p class="font-body text-body-md text-on-surface-variant">
+        Run the AI agent across attendance logs, handwritten scans, and quiz history to surface bottlenecks and build a 7-day score recovery plan.
+      </p>
+    </div>
+
+    <a href="{% url 'agent:roadmap' %}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl shrink-0">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+      <span>View Generated Roadmap</span>
+    </a>
+  </div>
+</section>
+
+<!-- Main Split: Tool Execution Trace + Result Summary -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <div class="lg:col-span-6 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface">Live Tool Steps (Sample)</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Real-time agent execution trace</p>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-tertiary font-label text-label-sm tabular-nums">4 / 4 Tools</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Fetch Attendance &amp; Study Logs</p><span class="font-label text-label-sm text-success tabular-nums">0.4s</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Verified 96.8% attendance and 28.5h study cadence.</p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Parse Handwritten &amp; Quiz Errors</p><span class="font-label text-label-sm text-success tabular-nums">1.1s</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Scanned 42 problem sets; isolated 3 recurring error patterns.</p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-surface-dim/85 border border-success/40 p-gutter-md flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Run Risk Prediction Model</p><span class="font-label text-label-sm text-success tabular-nums">0.9s</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Flagged Organic Chem Stereoisomers (68%) as priority focus.</p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-primary-container/15 border border-tertiary/60 p-gutter-md flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm"><p class="font-label text-label-md text-on-surface">Synthesize 7-Day Recovery Plan</p><span class="font-label text-label-sm text-tertiary">Done</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Generated 3 targeted drills projected to lift finals by +4.8%.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+    <div class="gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface">Result Summary</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Diagnostic synthesis for {{ request.user.display_name }}</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Low Overall Risk</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Current Average</p>
+            <p class="font-display text-headline-sm text-on-surface tabular-nums">91.4%</p>
+          </div>
+          <div class="rounded bg-surface-dim/80 border border-tertiary/40 p-gutter-md">
+            <p class="font-label text-label-sm text-tertiary">Projected</p>
+            <p class="font-display text-headline-sm text-tertiary tabular-nums">96.2%</p>
+          </div>
+          <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Score Uplift</p>
+            <p class="font-display text-headline-sm text-success tabular-nums">+4.8%</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="gradient-border-wrap flex-1">
+      <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface">Projected Mastery Uplift</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Baseline trajectory vs. AI recovery plan</p>
+          </div>
+          <span class="font-label text-label-sm text-tertiary">7-Day Forecast</span>
+        </div>
+
+        <div class="rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md">
+          <svg viewBox="0 0 520 150" class="w-full h-36 overflow-visible" role="img" aria-label="Projected score uplift from 88% to 96.2%">
+            <defs>
+              <linearGradient id="agentLineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4F46E5"></stop>
+                <stop offset="55%" stop-color="#7C3AED"></stop>
+                <stop offset="100%" stop-color="#4CD7F6"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="30" y1="25" x2="500" y2="25" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+            <line x1="30" y1="70" x2="500" y2="70" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+            <line x1="30" y1="115" x2="500" y2="115" stroke="#464555" stroke-opacity="0.5"></line>
+            <polyline points="40,95 260,88 490,80" fill="none" stroke="#918FA1" stroke-width="2" stroke-dasharray="5 5"></polyline>
+            <polyline points="40,95 260,58 490,32" fill="none" stroke="url(#agentLineGrad)" stroke-width="3.5" stroke-linecap="round"></polyline>
+            <circle cx="40" cy="95" r="4" fill="#C3C0FF"></circle>
+            <circle cx="260" cy="58" r="4" fill="#D2BBFF"></circle>
+            <circle cx="490" cy="32" r="5.5" fill="#4CD7F6" stroke="#0D1322" stroke-width="2"></circle>
+            <text x="32" y="136" fill="#C7C4D8" font-size="10" font-family="Inter">Day 1</text>
+            <text x="248" y="136" fill="#C7C4D8" font-size="10" font-family="Inter">Day 4</text>
+            <text x="468" y="136" fill="#4CD7F6" font-size="10" font-family="Inter" font-weight="600">Day 7</text>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

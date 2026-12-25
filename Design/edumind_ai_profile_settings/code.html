@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — EduMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#7C3AED',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#06B6D4',
+        'on-tertiary-container': '#080E1D',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#F1F4FF',
+        'on-surface-variant': '#C7C4D8',
+        'outline': '#918FA1',
+        'outline-variant': '#464555',
+        'indigo-glow': '#4F46E5',
+        'violet-glow': '#7C3AED',
+        'cyan-glow': '#06B6D4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -12px rgba(8, 14, 29, 0.72), inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+    }
+    .gradient-border-wrap {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.48), rgba(124, 58, 237, 0.36), rgba(6, 182, 212, 0.48));
+      padding: 1px;
+      border-radius: 20px;
+    }
+    .aurora-radial-settings {
+      background: radial-gradient(circle at 75% 15%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.15) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="relative min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="aurora-radial-settings absolute inset-0"></div>
+      <div class="absolute bottom-0 left-1/3 w-[520px] h-[520px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface-dim/80 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Responsive Sidebar (Matching Student Shell) -->
+    <aside id="app-sidebar" aria-label="Student Navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-surface-container-low/95 backdrop-blur-xl border-r border-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-xl transform -translate-x-full lg:translate-x-0 lg:static lg:flex transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../landing-page/EduMindAILanding.html" class="flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg shrink-0">
+              <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+            </span>
+            <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden p-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/EduMindAIStudentDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../ai-agent/EduMindAIAgent.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+            <span>Performance</span>
+          </a>
+          <a href="../study-roadmap/EduMindAIStudyRoadmap.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">route</span>
+            <span>Study Roadmap</span>
+          </a>
+          <a href="../study-assistant/EduMindAIStudyAssistant.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_stories</span>
+            <span>AI Notes &amp; MCQs</span>
+          </a>
+          <a href="../quiz-list/EduMindAIQuizList.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span>
+            <span>Handwritten Scans</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Active Student Profile Card -->
+      <div class="rounded-lg bg-gradient-to-r from-primary-container/25 to-secondary-container/20 border border-primary/50 p-gutter-md flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0">
+          ML
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="font-label text-label-md text-on-surface">Maya Lin</p>
+          <p class="font-body text-body-sm text-tertiary">Profile &amp; Settings</p>
+        </div>
+        <a href="../auth/EduMindAIAuth.html" aria-label="Sign out" class="text-on-surface-variant hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div id="profile-settings" class="relative z-10 flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/40 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="open-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden p-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-md text-on-surface truncate">Profile &amp; Settings</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">Personal Info, Security &amp; AI Learning Preferences</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="save-status" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm" hidden>
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span>Saved</span>
+          </span>
+          <button id="save-settings-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">save</span>
+            <span data-design-text-token="label-md">Save Changes</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Top Row: Profile Summary (5 cols) + Weekly Study Consistency Chart (7 cols) -->
+        <section aria-label="Account Overview and Study Activity" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Profile Identity Card -->
+          <div class="lg:col-span-5 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-display text-headline-sm text-on-primary-container shadow-lg shrink-0">
+                  ML
+                </div>
+                <div class="min-w-0">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Maya Lin</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant truncate">maya.lin@edumind.edu</p>
+                  <span class="inline-block mt-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 font-label text-label-sm text-primary">Grade 11 · AP STEM Track</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-sm">
+                  <p class="font-label text-label-sm text-on-surface-variant">Study Streak</p>
+                  <p class="font-display text-title-lg text-tertiary tabular-nums">11 Days</p>
+                </div>
+                <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-sm">
+                  <p class="font-label text-label-sm text-on-surface-variant">Avg. Mastery</p>
+                  <p class="font-display text-title-lg text-success tabular-nums">91.8%</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Weekly Focus & AI Usage Chart (Span 7) -->
+          <div class="lg:col-span-7 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Weekly Study Rhythm</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Daily focus hours logged against your 2.5h goal</p>
+                </div>
+                <span class="font-label text-label-sm text-tertiary tabular-nums">17.8h This Week</span>
+              </div>
+
+              <div class="relative w-full h-36 sm:h-40">
+                <svg viewBox="0 0 600 140" class="w-full h-full overflow-visible" role="img" aria-label="Weekly study hours from Monday to Sunday averaging 2.5 hours per day">
+                  <defs>
+                    <linearGradient id="settingsAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.34"></stop>
+                      <stop offset="65%" stop-color="#7C3AED" stop-opacity="0.14"></stop>
+                      <stop offset="100%" stop-color="#0D1322" stop-opacity="0"></stop>
+                    </linearGradient>
+                    <linearGradient id="settingsLineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#4F46E5"></stop>
+                      <stop offset="50%" stop-color="#7C3AED"></stop>
+                      <stop offset="100%" stop-color="#4CD7F6"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <line x1="20" y1="28" x2="580" y2="28" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+                  <line x1="20" y1="70" x2="580" y2="70" stroke="#C3C0FF" stroke-opacity="0.35" stroke-dasharray="6 5"></line>
+                  <line x1="20" y1="112" x2="580" y2="112" stroke="#464555" stroke-opacity="0.35"></line>
+
+                  <path d="M 40 76 L 126 62 L 212 52 L 298 68 L 384 42 L 470 48 L 556 32 L 556 112 L 40 112 Z" fill="url(#settingsAreaGrad)"></path>
+                  <path d="M 40 76 L 126 62 L 212 52 L 298 68 L 384 42 L 470 48 L 556 32" fill="none" stroke="url(#settingsLineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <circle cx="40" cy="76" r="4" fill="#4F46E5" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="126" cy="62" r="4" fill="#6366F1" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="212" cy="52" r="4.5" fill="#7C3AED" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="298" cy="68" r="4" fill="#7C3AED" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="384" cy="42" r="4.5" fill="#06B6D4" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="470" cy="48" r="4.5" fill="#06B6D4" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="556" cy="32" r="5.5" fill="#4CD7F6" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+                  <text x="40" y="132" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Mon</text>
+                  <text x="126" y="132" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Tue</text>
+                  <text x="212" y="132" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Wed</text>
+                  <text x="298" y="132" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Thu</text>
+                  <text x="384" y="132" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Fri</text>
+                  <text x="470" y="132" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Sat</text>
+                  <text x="556" y="132" text-anchor="middle" fill="#4CD7F6" font-size="11" font-weight="600" font-family="Inter, sans-serif">Sun (3.1h)</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Main Forms Grid: Personal Info + Password (7 cols) | Preferences (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column (Span 7): Personal Info + Password & Security -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Personal Info Card -->
+            <section aria-label="Personal Information" class="gradient-border-wrap">
+              <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-full bg-primary-container/30 border border-primary/50 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">person</span>
+                  </span>
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-on-surface">Personal Information</h2>
+                    <p class="font-body text-body-sm text-on-surface-variant">Keep your academic profile and contact details up to date</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="full-name" class="font-label text-label-md text-on-surface-variant">Full Name</label>
+                    <input id="full-name" type="text" value="Maya Lin" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-tertiary focus:ring-tertiary">
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="email-addr" class="font-label text-label-md text-on-surface-variant">Email Address</label>
+                    <input id="email-addr" type="email" value="maya.lin@edumind.edu" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-tertiary focus:ring-tertiary">
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="grade-track" class="font-label text-label-md text-on-surface-variant">Academic Track</label>
+                    <select id="grade-track" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-tertiary focus:ring-tertiary">
+                      <option selected>Grade 11 · AP STEM Track</option>
+                      <option>Grade 12 · AP Honors</option>
+                      <option>Undergraduate · Engineering</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="target-exam" class="font-label text-label-md text-on-surface-variant">Target Exam Date</label>
+                    <input id="target-exam" type="text" value="May 12, 2027" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-tertiary focus:ring-tertiary">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="study-goal-bio" class="font-label text-label-md text-on-surface-variant">Study Goal</label>
+                  <textarea id="study-goal-bio" rows="2" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-tertiary focus:ring-tertiary">Score 5 on AP Calculus BC and AP Physics C using daily OCR practice sets.</textarea>
+                </div>
+              </article>
+            </section>
+
+            <!-- Password & Security Card -->
+            <section aria-label="Password and Security" class="gradient-border-wrap">
+              <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-9 h-9 rounded-full bg-secondary-container/30 border border-secondary/50 flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">lock</span>
+                    </span>
+                    <div>
+                      <h2 class="font-headline text-headline-sm text-on-surface">Password &amp; Security</h2>
+                      <p class="font-body text-body-sm text-on-surface-variant">Update your password and two-factor authentication</p>
+                    </div>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">2FA Active</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                    <label for="current-pw" class="font-label text-label-md text-on-surface-variant">Current Password</label>
+                    <input id="current-pw" type="password" value="••••••••••••" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-tertiary focus:ring-tertiary">
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="new-pw" class="font-label text-label-md text-on-surface-variant">New Password</label>
+                    <input id="new-pw" type="password" placeholder="Minimum 12 characters" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-tertiary">
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="confirm-pw" class="font-label text-label-md text-on-surface-variant">Confirm New Password</label>
+                    <input id="confirm-pw" type="password" placeholder="Re-enter new password" class="rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-tertiary">
+                  </div>
+                </div>
+
+                <!-- Password Strength Bar -->
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface-variant">Password Strength</span>
+                    <span class="font-label text-label-sm text-tertiary">Strong · 12+ chars</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full w-[85%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary"></div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+          </div>
+
+          <!-- Right Column (Span 5): AI & Learning Preferences -->
+          <section aria-label="Learning Preferences" class="lg:col-span-5 gradient-border-wrap">
+            <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-full bg-tertiary-container/25 border border-tertiary/50 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">tune</span>
+                </span>
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Preferences</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Customize AI Tutor behavior &amp; notifications</p>
+                </div>
+              </div>
+
+              <!-- Toggle Rows -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="cursor-pointer rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-on-surface">AI Socratic Hints</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Guide step-by-step before showing answers</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant bg-surface-container-high text-primary-container focus:ring-tertiary shrink-0">
+                </label>
+
+                <label class="cursor-pointer rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-on-surface">Handwritten OCR Auto-Grade</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Scan uploaded math work for partial credit</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant bg-surface-container-high text-primary-container focus:ring-tertiary shrink-0">
+                </label>
+
+                <label class="cursor-pointer rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-on-surface">Risk Early-Warning Alerts</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Notify when topic mastery dips below 75%</p>
+                  </div>
+                  <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant bg-surface-container-high text-primary-container focus:ring-tertiary shrink-0">
+                </label>
+
+                <label class="cursor-pointer rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-on-surface">Daily Roadmap Digest</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Morning email with today&#39;s priority tasks</p>
+                  </div>
+                  <input type="checkbox" class="h-5 w-5 rounded border-outline-variant bg-surface-container-high text-primary-container focus:ring-tertiary shrink-0">
+                </label>
+              </div>
+
+              <!-- Daily Goal Slider -->
+              <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <label for="daily-goal-range" class="font-label text-label-md text-on-surface">Daily Focus Target</label>
+                  <span id="daily-goal-val" class="font-display text-title-md text-tertiary tabular-nums">2.5 hrs / day</span>
+                </div>
+                <input id="daily-goal-range" type="range" min="1" max="5" step="0.5" value="2.5" class="w-full accent-tertiary cursor-pointer">
+                <div class="flex justify-between font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span>1.0h</span>
+                  <span>3.0h</span>
+                  <span>5.0h</span>
+                </div>
+              </div>
+
+              <!-- Explanation Style Pills -->
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-label text-label-md text-on-surface">Preferred AI Explanation Style</p>
+                <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Explanation style">
+                  <button type="button" class="style-pill px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm">Step-by-Step</button>
+                  <button type="button" class="style-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm">Visual Intuition</button>
+                  <button type="button" class="style-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm">Exam-Focused</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar');
+      var closeBtn = document.getElementById('close-sidebar');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var range = document.getElementById('daily-goal-range');
+      var rangeVal = document.getElementById('daily-goal-val');
+      if (range && rangeVal) {
+        range.addEventListener('input', function () {
+          rangeVal.textContent = parseFloat(range.value).toFixed(1) + ' hrs / day';
+        });
+      }
+
+      var stylePills = document.querySelectorAll('.style-pill');
+      stylePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          stylePills.forEach(function (p) {
+            p.className = 'style-pill px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label text-label-sm';
+          });
+          pill.className = 'style-pill px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm';
+        });
+      });
+
+      var saveBtn = document.getElementById('save-settings-btn');
+      var saveStatus = document.getElementById('save-status');
+      if (saveBtn && saveStatus) {
+        saveBtn.addEventListener('click', function () {
+          saveStatus.hidden = false;
+          setTimeout(function () {
+            saveStatus.hidden = true;
+          }, 2500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}AI Curriculum Agent — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<a href="{% url 'dashboard:teacher_dashboard' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">
+  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+  <span>Class Overview</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="gradient-border-wrap">
+  <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
+    <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container/25 border border-secondary/40 text-secondary font-label text-label-sm">
+      Phase 5 Placeholder · Teacher Tool-Calling Agent
+    </span>
+    <h2 class="font-display text-headline-md text-on-surface">AI Curriculum &amp; Intervention Agent</h2>
+    <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
+      This teacher-only view is wired and protected by role permissions. In Phase 5, the multi-tool Agentic AI workflow will analyze class weak topics and draft differentiated lesson plans here.
+    </p>
+    <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+      <a href="{% url 'dashboard:student_detail' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">Inspect Student Detail</a>
+      <a href="{% url 'quizzes:quiz_manage' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md">Quiz Studio</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

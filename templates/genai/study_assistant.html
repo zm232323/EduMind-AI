@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}AI Study Assistant — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<div class="flex items-center gap-gutter-sm">
+  <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-success/40 text-success font-label text-label-sm">
+    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+    <span>Sample Preview · Phase 5 GenAI</span>
+  </span>
+  <a href="{% url 'quizzes:quiz_list' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">upload_file</span>
+    <span class="hidden sm:inline">Upload Notes</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <!-- Left: Chat Tutor Interface (Span 7) -->
+  <section class="lg:col-span-7 gradient-border-wrap flex flex-col">
+    <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md min-h-[560px]">
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant/40">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center text-on-primary-container shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-title-lg text-on-surface">EduMind Tutor</h2>
+            <p class="font-body text-body-sm text-tertiary">Context: Ch. 5 Stereochemistry PDF (Sample)</p>
+          </div>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant">24 Sources Linked</span>
+      </div>
+
+      <div id="chat-thread" class="flex-1 overflow-y-auto flex flex-col gap-gutter-md pr-gutter-xs">
+        <div class="self-end max-w-[85%] rounded-lg rounded-br-sm bg-gradient-to-r from-primary-container to-secondary-container px-gutter-md py-gutter-md text-on-primary-container shadow-md">
+          <p class="font-body text-body-md">Can you break down Cahn-Ingold-Prelog (CIP) R/S priority rules and give me a quick memory trick?</p>
+        </div>
+
+        <div class="self-start max-w-[92%] rounded-lg rounded-bl-sm bg-surface-dim/90 border border-outline-variant/60 p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-tertiary">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">lightbulb</span>
+              <span>Step-by-Step Breakdown</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant">Sample Output</span>
+          </div>
+
+          <p class="font-body text-body-md text-on-surface">
+            Assign priorities <strong>1 to 4</strong> around the chiral carbon by <strong>atomic number</strong> of the directly attached atom: higher atomic number gets Priority 1 (e.g., <span class="text-tertiary">Br (35) &gt; Cl (17) &gt; O (8) &gt; C (6) &gt; H (1)</span>).
+          </p>
+
+          <div class="rounded bg-surface-container-low border border-outline-variant/50 p-gutter-md font-body text-body-sm text-on-surface-variant">
+            <p class="font-label text-label-sm text-primary mb-gutter-xs">Quick Rule</p>
+            Put Priority 4 in the back (dashed). Trace 1 &rarr; 2 &rarr; 3: clockwise = <strong class="text-on-surface">R</strong> (Right), counter-clockwise = <strong class="text-on-surface">S</strong> (Sinister/Left).
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-prompt="Explain meso compounds in simple words." class="quick-prompt px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-tertiary/50 font-label text-label-sm">Explain</button>
+          <button type="button" data-prompt="Summarize Ch. 5 Stereochemistry in 4 bullets." class="quick-prompt px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-tertiary/50 font-label text-label-sm">Summarize</button>
+          <button type="button" data-prompt="Generate 3 practice MCQs on R/S configuration." class="quick-prompt px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-tertiary/50 font-label text-label-sm">Generate MCQs</button>
+        </div>
+
+        <form id="chat-form" class="flex items-center gap-gutter-sm">
+          <input id="chat-input" type="text" placeholder="Ask a follow-up (sample preview)..." class="flex-1 rounded-full bg-surface-dim/90 border border-outline-variant px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          <button type="submit" aria-label="Send message" class="w-11 h-11 rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container flex items-center justify-center shadow-lg shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: Generated Notes / MCQs Panel (Span 5) -->
+  <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+    <div class="gradient-border-wrap flex-1">
+      <div class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60" role="tablist">
+            <button id="tab-notes" type="button" role="tab" aria-selected="true" class="py-gutter-xs px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">AI Notes</button>
+            <button id="tab-mcqs" type="button" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md">Practice MCQs</button>
+          </div>
+
+          <div id="panel-notes" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-on-surface">Ch. 5 Smart Notes</h3>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-tertiary font-label text-label-sm">Sample Notes</span>
+            </div>
+            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-primary">1. Chiral Carbon Identification</p>
+              <p class="font-body text-body-sm text-on-surface-variant">A tetrahedral carbon bonded to four distinct substituents lacks an internal plane of symmetry.</p>
+            </div>
+            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-secondary">2. Tie-Breaker Rule (CIP)</p>
+              <p class="font-body text-body-sm text-on-surface-variant">If two attached atoms are identical, move outward bond by bond until the first point of difference.</p>
+            </div>
+            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-tertiary">3. Meso Compounds</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Contain chiral centers yet remain optically inactive due to an internal mirror plane.</p>
+            </div>
+          </div>
+
+          <div id="panel-mcqs" class="hidden flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-on-surface">Generated MCQ Drill</h3>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary font-label text-label-sm">Sample MCQs</span>
+            </div>
+            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-md text-on-surface">Q1. Which substituent receives Priority 1 under CIP rules?</p>
+              <p class="font-body text-body-sm text-tertiary">A) -OCH&#x2083; &nbsp; B) -CH&#x2082;Br &nbsp; C) -NH&#x2082; &nbsp; D) -COOH</p>
+            </div>
+            <div class="rounded bg-surface-dim/85 border border-outline-variant/50 p-gutter-md flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-md text-on-surface">Q2. Enantiomers always differ in which property?</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Direction of rotation of plane-polarized light.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gradient-border-wrap">
+      <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-headline text-title-md text-on-surface">Topic Recall Readiness</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Live retention across subtopics (Sample)</p>
+          </div>
+          <span class="font-display text-title-lg text-tertiary tabular-nums">84%</span>
+        </div>
+
+        <div class="grid grid-cols-4 items-end gap-gutter-sm h-20" role="img" aria-label="Topic recall readiness bar chart">
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[88%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">CIP</span></div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[76%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container"></div><span class="font-label text-label-sm text-on-surface-variant">R / S</span></div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[92%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div><span class="font-label text-label-sm text-on-surface-variant">Meso</span></div>
+          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-full h-[64%] rounded-sm bg-gradient-to-t from-warning to-tertiary-container"></div><span class="font-label text-label-sm text-warning">Isomers</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var tabNotes = document.getElementById('tab-notes');
+    var tabMcqs = document.getElementById('tab-mcqs');
+    var panelNotes = document.getElementById('panel-notes');
+    var panelMcqs = document.getElementById('panel-mcqs');
+    tabNotes.addEventListener('click', function () {
+      tabNotes.className = 'py-gutter-xs px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md';
+      tabMcqs.className = 'py-gutter-xs px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md';
+      panelNotes.classList.remove('hidden');
+      panelMcqs.classList.add('hidden');
+      panelMcqs.classList.remove('flex');
+    });
+    tabMcqs.addEventListener('click', function () {
+      tabMcqs.className = 'py-gutter-xs px-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md';
+      tabNotes.className = 'py-gutter-xs px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md';
+      panelMcqs.classList.remove('hidden');
+      panelMcqs.classList.add('flex');
+      panelNotes.classList.add('hidden');
+    });
+
+    var chatInput = document.getElementById('chat-input');
+    document.querySelectorAll('.quick-prompt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        chatInput.value = btn.getAttribute('data-prompt');
+        chatInput.focus();
+      });
+    });
+  })();
+</script>
+{% endblock %}

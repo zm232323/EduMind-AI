@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}EduMind AI — Smart Education Platform{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "{% static 'js/three/three.module.min.js' %}"
+      }
+    }
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+  {% block body %}
+    <div class="relative min-h-screen flex flex-col lg:flex-row">
+      <!-- Ambient Aurora Background -->
+      <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+        <div class="{{ aurora_class|default:'aurora-radial-dash' }} absolute inset-0"></div>
+        <div class="absolute bottom-0 left-1/4 w-[480px] h-[480px] rounded-full bg-indigo-glow/10 blur-3xl"></div>
+      </div>
+
+      {% block sidebar %}{% include "partials/_sidebar.html" %}{% endblock %}
+
+      <div class="relative z-10 flex-1 flex flex-col min-w-0">
+        {% block navbar %}
+          <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/40 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+            {% include "partials/_app_header.html" %}
+            {% block header_actions %}{% endblock %}
+          </header>
+        {% endblock %}
+
+        <main class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex-1 flex flex-col gap-gutter-lg">
+          {% if messages %}
+            <div class="flex flex-col gap-gutter-sm" role="status" aria-live="polite">
+              {% for message in messages %}
+                <div class="rounded-lg border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm {% if message.tags == 'error' %}bg-error-container border-error/60 text-on-error-container{% else %}bg-success/15 border-success/50 text-success{% endif %}">
+                  <span class="font-label text-label-md">{{ message }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% block content %}{% endblock %}
+        </main>
+
+        {% block footer %}
+          {% include "partials/_footer.html" with compact_footer=True %}
+        {% endblock %}
+      </div>
+    </div>
+    <script src="{% static 'js/app.js' %}" defer></script>
+  {% endblock %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

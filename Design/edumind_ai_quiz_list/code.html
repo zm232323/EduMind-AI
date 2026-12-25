@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Quizzes — EduMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#7C3AED',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#06B6D4',
+        'on-tertiary-container': '#080E1D',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#F1F4FF',
+        'on-surface-variant': '#C7C4D8',
+        'outline': '#918FA1',
+        'outline-variant': '#464555',
+        'indigo-glow': '#4F46E5',
+        'violet-glow': '#7C3AED',
+        'cyan-glow': '#06B6D4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -12px rgba(8, 14, 29, 0.7), inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+    }
+    .gradient-border-wrap {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.45), rgba(124, 58, 237, 0.34), rgba(6, 182, 212, 0.45));
+      padding: 1px;
+      border-radius: 20px;
+    }
+    .aurora-radial-quiz {
+      background: radial-gradient(circle at 75% 18%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="relative min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="aurora-radial-quiz absolute inset-0"></div>
+      <div class="absolute bottom-0 left-1/3 w-[480px] h-[480px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface-dim/80 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Responsive Sidebar (Matching Student Shell) -->
+    <aside id="app-sidebar" aria-label="Student Navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-surface-container-low/95 backdrop-blur-xl border-r border-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-xl transform -translate-x-full lg:translate-x-0 lg:static lg:flex transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../landing-page/EduMindAILanding.html" class="flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg shrink-0">
+              <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+            </span>
+            <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden p-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/EduMindAIStudentDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../ai-agent/EduMindAIAgent.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">analytics</span>
+            <span>Performance</span>
+          </a>
+          <a href="../study-roadmap/EduMindAIStudyRoadmap.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">route</span>
+            <span>Study Roadmap</span>
+          </a>
+          <a href="../study-assistant/EduMindAIStudyAssistant.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_stories</span>
+            <span>AI Notes &amp; MCQs</span>
+          </a>
+          <a href="#quiz-list" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">document_scanner</span>
+            <span>Handwritten Scans</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Profile Card -->
+      <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-gutter-md flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0">
+          ML
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="font-label text-label-md text-on-surface">Maya Lin</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Grade 11 · AP Track</p>
+        </div>
+        <a href="../auth/EduMindAIAuth.html" aria-label="Account settings" class="text-on-surface-variant hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div id="quiz-list" class="relative z-10 flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/40 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden p-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-md text-on-surface">Adaptive Quizzes &amp; Scans</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">AI-Graded Practice Sets · Handwritten OCR Enabled</p>
+          </div>
+        </div>
+
+        <a href="../quiz/EduMindAIQuiz.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary shrink-0">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bolt</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Quick 10-Min Drill</span>
+        </a>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Top Row: Readiness Summary + Quiz Accuracy Gradient Chart -->
+        <section aria-label="Quiz Readiness and Accuracy Trend" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Readiness Summary (Span 5) -->
+          <div class="lg:col-span-5 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Quiz Readiness</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">14 of 18 AP Sets Completed</p>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">+4.2% Trend</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p class="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">91.8%</p>
+                <span class="font-label text-label-md text-tertiary tabular-nums">Avg. Quiz Score</span>
+              </div>
+
+              <div class="h-3 rounded-full bg-surface-dim overflow-hidden border border-outline-variant/40">
+                <div class="h-full w-[78%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+                  <p class="font-label text-label-sm text-on-surface-variant">OCR Recognition</p>
+                  <p class="font-display text-title-lg text-tertiary tabular-nums">98.4%</p>
+                </div>
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+                  <p class="font-label text-label-sm text-on-surface-variant">Avg. Pace</p>
+                  <p class="font-display text-title-lg text-on-surface tabular-nums">1.4 min/q</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiz Accuracy & Speed Gradient Chart (Span 7) -->
+          <div class="lg:col-span-7 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Quiz Accuracy &amp; Speed</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">6-week adaptive assessment trajectory</p>
+                </div>
+                <div class="flex items-center gap-gutter-md font-label text-label-sm text-on-surface-variant">
+                  <span class="inline-flex items-center gap-gutter-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span> Accuracy %
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Target 95%
+                  </span>
+                </div>
+              </div>
+
+              <div class="relative w-full h-44 sm:h-48">
+                <svg viewBox="0 0 600 170" class="w-full h-full overflow-visible" role="img" aria-label="Quiz accuracy climbed from 78% in Week 1 to 94% in Week 6">
+                  <defs>
+                    <linearGradient id="quizAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.34"></stop>
+                      <stop offset="60%" stop-color="#7C3AED" stop-opacity="0.14"></stop>
+                      <stop offset="100%" stop-color="#0D1322" stop-opacity="0"></stop>
+                    </linearGradient>
+                    <linearGradient id="quizLineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#4F46E5"></stop>
+                      <stop offset="50%" stop-color="#7C3AED"></stop>
+                      <stop offset="100%" stop-color="#4CD7F6"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <line x1="20" y1="30" x2="580" y2="30" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+                  <line x1="20" y1="78" x2="580" y2="78" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+                  <line x1="20" y1="126" x2="580" y2="126" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+
+                  <!-- Target Line -->
+                  <line x1="20" y1="22" x2="580" y2="22" stroke="#C3C0FF" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 5"></line>
+
+                  <!-- Area Fill -->
+                  <path d="M 35 122 L 143 102 L 251 86 L 359 64 L 467 44 L 575 28 L 575 142 L 35 142 Z" fill="url(#quizAreaGrad)"></path>
+
+                  <!-- Main Curve -->
+                  <path d="M 35 122 L 143 102 L 251 86 L 359 64 L 467 44 L 575 28" fill="none" stroke="url(#quizLineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                  <!-- Data Points -->
+                  <circle cx="35" cy="122" r="4.5" fill="#4F46E5" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="143" cy="102" r="4.5" fill="#6366F1" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="251" cy="86" r="4.5" fill="#7C3AED" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="359" cy="64" r="4.5" fill="#7C3AED" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="467" cy="44" r="5" fill="#06B6D4" stroke="#F1F4FF" stroke-width="2"></circle>
+                  <circle cx="575" cy="28" r="6" fill="#4CD7F6" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+                  <!-- Axis Labels -->
+                  <text x="35" y="160" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Wk 1 (78%)</text>
+                  <text x="143" y="160" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Wk 2 (82%)</text>
+                  <text x="251" y="160" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Wk 3 (85%)</text>
+                  <text x="359" y="160" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Wk 4 (89%)</text>
+                  <text x="467" y="160" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Wk 5 (92%)</text>
+                  <text x="575" y="160" text-anchor="middle" fill="#4CD7F6" font-size="11" font-weight="600" font-family="Inter, sans-serif">Wk 6 (94%)</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <section aria-label="Filter Quizzes" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Subject filters">
+            <button type="button" data-filter="all" class="quiz-filter px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-md">All Subjects</button>
+            <button type="button" data-filter="calculus" class="quiz-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">AP Calculus BC</button>
+            <button type="button" data-filter="physics" class="quiz-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">AP Physics C</button>
+            <button type="button" data-filter="chemistry" class="quiz-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">AP Chemistry</button>
+            <button type="button" data-filter="ocr" class="quiz-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">Handwritten OCR</button>
+          </div>
+          <p class="font-label text-label-md text-on-surface-variant tabular-nums">Showing <span id="visible-count" class="text-on-surface">6</span> Quizzes</p>
+        </section>
+
+        <!-- Quiz Cards Grid -->
+        <section aria-label="Available Quizzes" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg">
+
+          <!-- Quiz Card 1 (Active / Priority) -->
+          <div class="quiz-card gradient-border-wrap" data-subject="calculus" data-ocr="true">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 font-label text-label-sm text-primary">AP Calculus BC</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0">Due Today</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Integration by Parts &amp; Series</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Targeted remediation set covering tabular integration, Taylor remainder bounds, and handwritten step proofs.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">quiz</span> 15 Questions</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span> 25 min</span>
+                  <span class="inline-flex items-center gap-gutter-xs text-tertiary"><span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span> OCR Upload</span>
+                </div>
+
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant">Current Mastery</span>
+                  <span class="font-display text-title-md text-warning tabular-nums">82%</span>
+                </div>
+
+                <a href="../quiz/EduMindAIQuiz.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span>Start Quiz</span>
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiz Card 2 -->
+          <div class="quiz-card gradient-border-wrap" data-subject="physics" data-ocr="true">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 font-label text-label-sm text-secondary">AP Physics C</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm shrink-0">AI Recommended</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Gauss&#39;s Law &amp; Electric Flux</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Symmetry-based Gaussian surface derivations with instant diagram &amp; handwritten equation scanning.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">quiz</span> 12 Questions</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span> 20 min</span>
+                  <span class="inline-flex items-center gap-gutter-xs text-tertiary"><span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span> OCR Upload</span>
+                </div>
+
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant">Current Mastery</span>
+                  <span class="font-display text-title-md text-tertiary tabular-nums">78%</span>
+                </div>
+
+                <a href="../quiz/EduMindAIQuiz.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-primary/50 text-on-surface hover:bg-primary-container/30 font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span>Start Quiz</span>
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiz Card 3 -->
+          <div class="quiz-card gradient-border-wrap" data-subject="chemistry" data-ocr="false">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 font-label text-label-sm text-tertiary">AP Chemistry</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest border border-outline-variant/60 font-label text-label-sm text-on-surface-variant shrink-0">In Progress · 6/18</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Chemical Equilibrium &amp; Kc</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">ICE table calculations, Le Chatelier&#39;s principle shifts, and acid-base buffer titration curves.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">quiz</span> 18 Questions</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span> 30 min</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">checklist</span> MCQ + FRQ</span>
+                </div>
+
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant">Current Mastery</span>
+                  <span class="font-display text-title-md text-on-surface tabular-nums">88%</span>
+                </div>
+
+                <a href="../quiz/EduMindAIQuiz.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-primary/50 text-on-surface hover:bg-primary-container/30 font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span>Resume Quiz</span>
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">play_arrow</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiz Card 4 -->
+          <div class="quiz-card gradient-border-wrap" data-subject="calculus" data-ocr="true">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 font-label text-label-sm text-primary">AP Calculus BC</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">Completed · 94%</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Differential Equations &amp; Euler</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Slope fields, separable ODEs, logistic growth models, and Euler step approximations.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">quiz</span> 14 Questions</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span> 25 min</span>
+                  <span class="inline-flex items-center gap-gutter-xs text-tertiary"><span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span> OCR Graded</span>
+                </div>
+
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant">Best Score</span>
+                  <span class="font-display text-title-md text-success tabular-nums">94%</span>
+                </div>
+
+                <a href="../quiz/EduMindAIQuiz.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface hover:border-tertiary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span>Review Answers</span>
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">visibility</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiz Card 5 -->
+          <div class="quiz-card gradient-border-wrap" data-subject="physics" data-ocr="true">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 font-label text-label-sm text-secondary">AP Physics C</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container/40 border border-primary/50 font-label text-label-sm text-primary shrink-0">New AI Set</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Rotational Dynamics &amp; Torque</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Moment of inertia integrals, angular momentum conservation, and rolling motion problems.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">quiz</span> 10 Questions</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span> 18 min</span>
+                  <span class="inline-flex items-center gap-gutter-xs text-tertiary"><span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span> OCR Upload</span>
+                </div>
+
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant">Predicted Score</span>
+                  <span class="font-display text-title-md text-tertiary tabular-nums">86%</span>
+                </div>
+
+                <a href="../quiz/EduMindAIQuiz.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-primary/50 text-on-surface hover:bg-primary-container/30 font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span>Start Quiz</span>
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiz Card 6 -->
+          <div class="quiz-card gradient-border-wrap" data-subject="chemistry" data-ocr="false">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 font-label text-label-sm text-tertiary">AP Chemistry</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">Completed · 96%</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Thermodynamics &amp; Gibbs Free Energy</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Enthalpy, entropy, spontaneity predictions, and electrochemistry Nernst applications.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant tabular-nums">
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">quiz</span> 12 Questions</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">timer</span> 20 min</span>
+                  <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">checklist</span> MCQ Set</span>
+                </div>
+
+                <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant">Best Score</span>
+                  <span class="font-display text-title-md text-success tabular-nums">96%</span>
+                </div>
+
+                <a href="../quiz/EduMindAIQuiz.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface hover:border-tertiary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                  <span>Review Answers</span>
+                  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">visibility</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar');
+      var closeBtn = document.getElementById('close-sidebar');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var filterBtns = document.querySelectorAll('.quiz-filter');
+      var cards = document.querySelectorAll('.quiz-card');
+      var countEl = document.getElementById('visible-count');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.className = 'quiz-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors';
+          });
+          btn.className = 'quiz-filter px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-md';
+
+          var visible = 0;
+          cards.forEach(function (card) {
+            var subject = card.getAttribute('data-subject');
+            var ocr = card.getAttribute('data-ocr') === 'true';
+            var show = filter === 'all' || (filter === 'ocr' && ocr) || subject === filter;
+            card.hidden = !show;
+            if (show) visible++;
+          });
+          if (countEl) countEl.textContent = String(visible);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

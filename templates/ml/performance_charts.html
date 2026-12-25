@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Performance Charts — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<a href="{% url 'dashboard:teacher_dashboard' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">
+  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+  <span>Class Overview</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="gradient-border-wrap">
+  <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
+    <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
+      Phase 3 Placeholder · Scikit-Learn ML Analytics
+    </span>
+    <h2 class="font-display text-headline-md text-on-surface">Cohort Risk &amp; Performance Models</h2>
+    <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
+      This teacher-only view is wired and protected by role permissions. In Phase 3, scikit-learn regression and at-risk classification models will populate live cohort predictions here.
+    </p>
+    <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+      <a href="{% url 'dashboard:teacher_dashboard' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">Back to Class Overview</a>
+      <a href="{% url 'dashboard:student_detail' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md">Inspect Sample Student</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

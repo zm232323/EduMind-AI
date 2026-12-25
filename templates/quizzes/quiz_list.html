@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Adaptive Quizzes &amp; Scans — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<a href="{% url 'quizzes:quiz_take' 1 %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02]">
+  <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bolt</span>
+  <span class="hidden sm:inline">Quick 10-Min Drill</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<!-- Top Summary Metrics (Placeholder Data) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <div class="lg:col-span-5 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface">Quiz Readiness</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">14 of 18 AP Sets Completed (Sample)</p>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">+4.2% Trend</span>
+      </div>
+
+      <div class="flex items-baseline justify-between gap-gutter-md">
+        <p class="font-display text-display-md-mobile text-on-surface tabular-nums">91.8%</p>
+        <span class="font-label text-label-sm text-tertiary">Avg. Quiz Score</span>
+      </div>
+
+      <div class="h-2.5 rounded-full bg-surface-dim overflow-hidden">
+        <div class="h-full w-[78%] rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary-container"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+          <p class="font-label text-label-sm text-on-surface-variant">OCR Recognition</p>
+          <p class="font-display text-title-lg text-tertiary tabular-nums">98.4%</p>
+        </div>
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+          <p class="font-label text-label-sm text-on-surface-variant">Avg. Pace</p>
+          <p class="font-display text-title-lg text-on-surface tabular-nums">1.4 min/q</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="lg:col-span-7 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface">Quiz Accuracy &amp; Speed</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">6-week adaptive assessment trajectory (Sample)</p>
+        </div>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>Accuracy %</span>
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Target 95%</span>
+        </div>
+      </div>
+
+      <div class="rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md">
+        <svg viewBox="0 0 600 155" class="w-full h-36 sm:h-40 overflow-visible" role="img" aria-label="Quiz accuracy climbing from 78% to 94%">
+          <defs>
+            <linearGradient id="quizLineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4F46E5"></stop>
+              <stop offset="50%" stop-color="#7C3AED"></stop>
+              <stop offset="100%" stop-color="#4CD7F6"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="25" y1="25" x2="580" y2="25" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="25" y1="75" x2="580" y2="75" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="25" y1="125" x2="580" y2="125" stroke="#464555" stroke-opacity="0.5"></line>
+          <polyline points="35,112 140,96 245,84 350,68 455,50 565,36" fill="none" stroke="url(#quizLineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <circle cx="35" cy="112" r="4" fill="#C3C0FF"></circle>
+          <circle cx="140" cy="96" r="4" fill="#C3C0FF"></circle>
+          <circle cx="245" cy="84" r="4" fill="#D2BBFF"></circle>
+          <circle cx="350" cy="68" r="4" fill="#D2BBFF"></circle>
+          <circle cx="455" cy="50" r="4" fill="#4CD7F6"></circle>
+          <circle cx="565" cy="36" r="5.5" fill="#4CD7F6" stroke="#0D1322" stroke-width="2"></circle>
+          <text x="20" y="144" fill="#C7C4D8" font-size="10" font-family="Inter">Wk 1 (78%)</text>
+          <text x="125" y="144" fill="#C7C4D8" font-size="10" font-family="Inter">Wk 2 (82%)</text>
+          <text x="230" y="144" fill="#C7C4D8" font-size="10" font-family="Inter">Wk 3 (85%)</text>
+          <text x="335" y="144" fill="#C7C4D8" font-size="10" font-family="Inter">Wk 4 (89%)</text>
+          <text x="440" y="144" fill="#C7C4D8" font-size="10" font-family="Inter">Wk 5 (92%)</text>
+          <text x="536" y="144" fill="#4CD7F6" font-size="10" font-family="Inter" font-weight="600">Wk 6 (94%)</text>
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Subject Filter Chips -->
+<section class="flex flex-wrap items-center justify-between gap-gutter-md">
+  <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter quizzes by subject">
+    <button type="button" data-subject="all" class="subject-chip px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm">All Subjects</button>
+    <button type="button" data-subject="calc" class="subject-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-sm">AP Calculus BC</button>
+    <button type="button" data-subject="physics" class="subject-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-sm">AP Physics C</button>
+    <button type="button" data-subject="chem" class="subject-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-sm">AP Chemistry</button>
+  </div>
+  <span id="quiz-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">Showing {{ quizzes|length }} Quizzes</span>
+</section>
+
+<!-- Quizzes Card Grid -->
+<section id="quiz-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+  {% for q in quizzes %}
+    <div data-subject="{{ q.subject_key }}" class="quiz-card gradient-border-wrap">
+      <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">{{ q.subject }}</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full {{ q.badge_class }} font-label text-label-sm tabular-nums">{{ q.badge }}</span>
+          </div>
+          <h3 class="font-headline text-title-lg text-on-surface">{{ q.title }}</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ q.description }}</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant">
+            <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">help</span>{{ q.questions }} Questions</span>
+            <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">schedule</span>{{ q.duration }} min</span>
+            <span class="inline-flex items-center gap-gutter-xs {{ q.mode_color }}"><span class="material-symbols-outlined text-title-md" aria-hidden="true">{{ q.mode_icon }}</span>{{ q.mode }}</span>
+          </div>
+
+          <div class="rounded bg-surface-dim/80 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">{{ q.metric_label }}</span>
+            <span class="font-display text-title-md {{ q.metric_color }} tabular-nums">{{ q.metric_value }}</span>
+          </div>
+
+          {% if q.cta_type == 'result' %}
+            <a href="{% url 'quizzes:quiz_result' q.id %}" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-success/60 transition-colors">
+              <span>{{ q.cta_label }}</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">visibility</span>
+            </a>
+          {% else %}
+            <a href="{% url 'quizzes:quiz_take' q.id %}" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.01]">
+              <span>{{ q.cta_label }}</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+  {% endfor %}
+</section>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll('.subject-chip');
+    var cards = document.querySelectorAll('.quiz-card');
+    var countEl = document.getElementById('quiz-count');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var subject = chip.getAttribute('data-subject');
+        chips.forEach(function (c) {
+          c.className = 'subject-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+        });
+        chip.className = 'subject-chip px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm';
+        var visible = 0;
+        cards.forEach(function (card) {
+          var show = subject === 'all' || card.getAttribute('data-subject') === subject;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' Quiz' : ' Quizzes');
+      });
+    });
+  })();
+</script>
+{% endblock %}

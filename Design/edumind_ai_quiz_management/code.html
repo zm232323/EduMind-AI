@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Management — EduMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C3C0FF',
+        'on-primary': '#1D00A5',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#7C3AED',
+        'on-secondary-container': '#FFFFFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#06B6D4',
+        'on-tertiary-container': '#080E1D',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#F1F4FF',
+        'on-surface-variant': '#C7C4D8',
+        'outline': '#918FA1',
+        'outline-variant': '#464555',
+        'indigo-glow': '#4F46E5',
+        'violet-glow': '#7C3AED',
+        'cyan-glow': '#06B6D4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-card {
+      background: rgba(25, 31, 47, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px -12px rgba(8, 14, 29, 0.72), inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+    }
+    .gradient-border-wrap {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.48), rgba(124, 58, 237, 0.36), rgba(6, 182, 212, 0.48));
+      padding: 1px;
+      border-radius: 20px;
+    }
+    .aurora-radial-mgmt {
+      background: radial-gradient(circle at 75% 15%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.15) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <div class="relative min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <div class="aurora-radial-mgmt absolute inset-0"></div>
+      <div class="absolute bottom-0 left-1/3 w-[520px] h-[520px] rounded-full bg-cyan-glow/10 blur-3xl"></div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface-dim/80 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Responsive Teacher Sidebar -->
+    <aside id="app-sidebar" aria-label="Teacher Navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-[1024px] bg-surface-container-low/95 backdrop-blur-xl border-r border-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-xl transform -translate-x-full lg:translate-x-0 lg:static lg:flex transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../landing-page/EduMindAILanding.html" class="flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg shrink-0">
+              <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+            </span>
+            <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden p-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../teacher-dashboard/EduMindAITeacherDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span>Class Overview</span>
+          </a>
+          <a href="../student-detail/EduMindAIStudentDetail.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person_search</span>
+            <span>Student Detail</span>
+          </a>
+          <a href="#quiz-mgmt" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">edit_note</span>
+            <span>Quiz Management</span>
+          </a>
+          <a href="../quiz-list/EduMindAIQuizList.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">document_scanner</span>
+            <span>OCR Grading</span>
+          </a>
+          <a href="../ai-agent/EduMindAIAgent.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span>AI Curriculum Agent</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Teacher Profile Card -->
+      <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-gutter-md flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0">
+          EV
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="font-label text-label-md text-on-surface">Dr. Elena Vance</p>
+          <p class="font-body text-body-sm text-on-surface-variant">AP STEM Lead · 4 Classes</p>
+        </div>
+        <a href="../auth/EduMindAIAuth.html" aria-label="Account settings" class="text-on-surface-variant hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div id="quiz-mgmt" class="relative z-10 flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/40 px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="open-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden p-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-md text-on-surface truncate">Quiz Management &amp; Studio</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">Create, Edit, Delete &amp; AI-Generate Assessments</p>
+          </div>
+        </div>
+
+        <button id="create-quiz-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Create Quiz</span>
+        </button>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Top Overview Row: Quiz Bank Stats (5 cols) + Difficulty Pass Rate Chart (7 cols) -->
+        <section aria-label="Quiz Bank Analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-5 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Quiz Bank Overview</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Spring Term · 4 AP STEM Sections</p>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">64% AI-Assisted</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md">
+                  <p class="font-label text-label-sm text-on-surface-variant">Active Quizzes</p>
+                  <p id="quiz-count-kpi" class="font-display text-headline-md text-on-surface tabular-nums">12</p>
+                </div>
+                <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md">
+                  <p class="font-label text-label-sm text-on-surface-variant">Total Questions</p>
+                  <p class="font-display text-headline-md text-tertiary tabular-nums">168</p>
+                </div>
+                <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md">
+                  <p class="font-label text-label-sm text-on-surface-variant">Avg. Completion</p>
+                  <p class="font-display text-title-lg text-success tabular-nums">91.4%</p>
+                </div>
+                <div class="rounded-lg bg-surface-dim/85 border border-outline-variant/50 p-gutter-md">
+                  <p class="font-label text-label-sm text-on-surface-variant">OCR-Enabled</p>
+                  <p class="font-display text-title-lg text-on-surface tabular-nums">9 / 12</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="lg:col-span-7 gradient-border-wrap">
+            <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Question Pass Rate by Type</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Student accuracy across difficulty tiers &amp; OCR FRQs</p>
+                </div>
+                <span class="font-label text-label-sm text-tertiary">Target: 75%+</span>
+              </div>
+
+              <div class="relative w-full h-44 sm:h-48">
+                <svg viewBox="0 0 560 165" class="w-full h-full overflow-visible" role="img" aria-label="Pass rate by type: Easy 94%, Medium 82%, Hard 69%, OCR FRQ 76%">
+                  <defs>
+                    <linearGradient id="mgmtBarGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#4CD7F6"></stop>
+                      <stop offset="55%" stop-color="#7C3AED"></stop>
+                      <stop offset="100%" stop-color="#4F46E5"></stop>
+                    </linearGradient>
+                    <linearGradient id="mgmtWarnGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FBBF24"></stop>
+                      <stop offset="100%" stop-color="#7C3AED"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <line x1="20" y1="26" x2="540" y2="26" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+                  <line x1="20" y1="78" x2="540" y2="78" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+                  <line x1="20" y1="130" x2="540" y2="130" stroke="#464555" stroke-opacity="0.4"></line>
+
+                  <!-- Easy 94% -->
+                  <rect x="52" y="30" width="76" height="100" rx="8" fill="url(#mgmtBarGrad)"></rect>
+                  <text x="90" y="20" text-anchor="middle" fill="#4CD7F6" font-size="12" font-weight="600" font-family="Inter, sans-serif">94%</text>
+                  <text x="90" y="152" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Easy MCQ</text>
+
+                  <!-- Medium 82% -->
+                  <rect x="178" y="42" width="76" height="88" rx="8" fill="url(#mgmtBarGrad)"></rect>
+                  <text x="216" y="32" text-anchor="middle" fill="#4CD7F6" font-size="12" font-weight="600" font-family="Inter, sans-serif">82%</text>
+                  <text x="216" y="152" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">Medium MCQ</text>
+
+                  <!-- Hard 69% -->
+                  <rect x="304" y="56" width="76" height="74" rx="8" fill="url(#mgmtWarnGrad)"></rect>
+                  <text x="342" y="46" text-anchor="middle" fill="#FBBF24" font-size="12" font-weight="600" font-family="Inter, sans-serif">69%</text>
+                  <text x="342" y="152" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="600" font-family="Inter, sans-serif">Hard Proof</text>
+
+                  <!-- OCR FRQ 76% -->
+                  <rect x="430" y="48" width="76" height="82" rx="8" fill="url(#mgmtBarGrad)"></rect>
+                  <text x="468" y="38" text-anchor="middle" fill="#4CD7F6" font-size="12" font-weight="600" font-family="Inter, sans-serif">76%</text>
+                  <text x="468" y="152" text-anchor="middle" fill="#C7C4D8" font-size="11" font-family="Inter, sans-serif">OCR FRQ</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Main Split: Quiz Library (5 cols) + Question Editor & AI Generator (7 cols) -->
+        <section aria-label="Quiz Library and Question Studio" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left: Quiz Library (Create / Edit / Delete) -->
+          <div class="lg:col-span-5 gradient-border-wrap">
+            <article class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm text-on-surface">Your Quizzes</h2>
+                <span class="font-label text-label-sm text-on-surface-variant">Click to edit questions</span>
+              </div>
+
+              <div id="quiz-library-list" class="flex flex-col gap-gutter-sm">
+                <!-- Quiz 1 (Selected) -->
+                <div class="quiz-lib-item rounded-lg bg-primary-container/25 border border-tertiary p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="min-w-0">
+                      <span class="font-label text-label-sm text-tertiary">AP Calculus BC</span>
+                      <h3 class="font-headline text-title-md text-on-surface">Integration by Parts &amp; Series</h3>
+                    </div>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">Published</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">15 Questions · 25 min</span>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-quiz-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-primary/50 text-on-surface font-label text-label-sm">Edit</button>
+                      <button type="button" class="delete-quiz-btn px-gutter-sm py-gutter-xs rounded-full bg-error-container/80 text-on-error-container font-label text-label-sm">Delete</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quiz 2 -->
+                <div class="quiz-lib-item rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="min-w-0">
+                      <span class="font-label text-label-sm text-secondary">AP Physics C</span>
+                      <h3 class="font-headline text-title-md text-on-surface">Gauss&#39;s Law &amp; Electric Flux</h3>
+                    </div>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0">Published</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">12 Questions · 20 min</span>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-quiz-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface font-label text-label-sm">Edit</button>
+                      <button type="button" class="delete-quiz-btn px-gutter-sm py-gutter-xs rounded-full bg-error-container/80 text-on-error-container font-label text-label-sm">Delete</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quiz 3 -->
+                <div class="quiz-lib-item rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="min-w-0">
+                      <span class="font-label text-label-sm text-secondary">AP Physics C</span>
+                      <h3 class="font-headline text-title-md text-on-surface">Rotational Dynamics &amp; Torque</h3>
+                    </div>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm shrink-0">Draft</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">10 Questions · 18 min</span>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" class="edit-quiz-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface font-label text-label-sm">Edit</button>
+                      <button type="button" class="delete-quiz-btn px-gutter-sm py-gutter-xs rounded-full bg-error-container/80 text-on-error-container font-label text-label-sm">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Question Editor & AI Question Generator (7 cols) -->
+          <div class="lg:col-span-7 gradient-border-wrap">
+            <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-tertiary">Editing Active Quiz</span>
+                  <h2 id="active-quiz-title" class="font-headline text-headline-sm text-on-surface">Integration by Parts &amp; Series</h2>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button id="add-manual-q" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-on-surface hover:border-tertiary font-label text-label-sm transition-colors">
+                    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add_circle</span>
+                    <span>Add Question</span>
+                  </button>
+                  <button id="ai-gen-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-sm shadow-lg transition-transform duration-state-change hover:scale-[1.02]">
+                    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+                    <span>AI Generate</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- AI Question Generator Box -->
+              <div class="rounded-lg bg-gradient-to-r from-primary-container/25 via-secondary-container/20 to-tertiary-container/15 border border-primary/50 p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface">AI Question Generator</span>
+                  <span class="font-label text-label-sm text-tertiary">LaTeX + OCR Rubric Ready</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm">
+                  <input id="ai-topic-input" type="text" value="Lagrange Error Bound for Maclaurin Series" aria-label="Topic for AI question generation" class="sm:col-span-6 rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:border-tertiary focus:ring-tertiary">
+                  <select id="ai-diff-select" aria-label="Difficulty level" class="sm:col-span-3 rounded bg-surface-dim/90 border border-outline-variant/60 px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-tertiary focus:ring-tertiary">
+                    <option value="Medium">Medium</option>
+                    <option value="Hard" selected>Hard</option>
+                    <option value="Easy">Easy</option>
+                  </select>
+                  <button id="run-ai-gen" type="button" class="sm:col-span-3 px-gutter-md py-gutter-xs rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm whitespace-nowrap hover:opacity-90 transition-opacity">
+                    Generate
+                  </button>
+                </div>
+              </div>
+
+              <!-- Questions List -->
+              <div id="question-editor-list" class="flex flex-col gap-gutter-sm">
+                <!-- Question 1 -->
+                <div class="q-item rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container/30 text-primary font-label text-label-sm">Q1 · MCQ + OCR</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 pts · Medium</span>
+                    </div>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" class="q-del px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-error font-label text-label-sm">Delete</button>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface">Evaluate the indefinite integral ∫ x² · eˣ dx using repeated integration by parts.</p>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="q-item rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/30 text-secondary font-label text-label-sm">Q2 · AI-Generated</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums">5 pts · Hard</span>
+                    </div>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" class="q-del px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-error font-label text-label-sm">Delete</button>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface">Find the Lagrange error bound for the 3rd-degree Maclaurin polynomial of sin(x) at x = 0.5.</p>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="q-item rounded-lg bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/25 text-tertiary font-label text-label-sm">Q3 · Ratio Test</span>
+                      <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 pts · Medium</span>
+                    </div>
+                    <div class="flex items-center gap-gutter-xs">
+                      <button type="button" class="q-del px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-error font-label text-label-sm">Delete</button>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface">Determine the interval of convergence for the power series ∑ (x − 2)ⁿ / (n · 3ⁿ), including endpoints.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar');
+      var closeBtn = document.getElementById('close-sidebar');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      var qList = document.getElementById('question-editor-list');
+      function bindDeleteButtons() {
+        document.querySelectorAll('.q-del').forEach(function (btn) {
+          btn.onclick = function () {
+            var item = btn.closest('.q-item');
+            if (item) item.remove();
+          };
+        });
+        document.querySelectorAll('.delete-quiz-btn').forEach(function (btn) {
+          btn.onclick = function () {
+            var card = btn.closest('.quiz-lib-item');
+            if (card) card.remove();
+          };
+        });
+      }
+      bindDeleteButtons();
+
+      function appendQuestion(tag, promptText, diff) {
+        if (!qList) return;
+        var count = qList.querySelectorAll('.q-item').length + 1;
+        var div = document.createElement('div');
+        div.className = 'q-item rounded-lg bg-surface-dim/85 border border-tertiary/50 p-gutter-md flex flex-col gap-gutter-sm';
+        div.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/30 text-secondary font-label text-label-sm">Q' + count + ' · ' + tag + '</span>' +
+              '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 pts · ' + diff + '</span>' +
+            '</div>' +
+            '<button type="button" class="q-del px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 text-error font-label text-label-sm">Delete</button>' +
+          '</div>' +
+          '<p class="font-body text-body-md text-on-surface">' + promptText + '</p>';
+        qList.appendChild(div);
+        bindDeleteButtons();
+      }
+
+      var genBtn = document.getElementById('run-ai-gen');
+      var topAiBtn = document.getElementById('ai-gen-btn');
+      var topicInput = document.getElementById('ai-topic-input');
+      var diffSelect = document.getElementById('ai-diff-select');
+
+      function triggerAI() {
+        var topic = (topicInput && topicInput.value.trim()) || 'Integration by Parts';
+        var diff = (diffSelect && diffSelect.value) || 'Hard';
+        appendQuestion('AI-Generated', 'Derive and verify the bound for: ' + topic + ' (show all handwritten steps).', diff);
+      }
+      if (genBtn) genBtn.addEventListener('click', triggerAI);
+      if (topAiBtn) topAiBtn.addEventListener('click', triggerAI);
+
+      var addManualBtn = document.getElementById('add-manual-q');
+      if (addManualBtn) {
+        addManualBtn.addEventListener('click', function () {
+          appendQuestion('Custom MCQ', 'New question prompt — click to customize rubric and OCR tolerance.', 'Medium');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

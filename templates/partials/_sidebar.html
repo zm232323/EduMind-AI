@@ -1,0 +1,93 @@
+<!-- Mobile Backdrop -->
+<div id="sidebar-backdrop" class="fixed inset-0 bg-surface-dim/80 backdrop-blur-sm z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+<!-- Responsive Role-Aware Sidebar -->
+<aside id="app-sidebar" aria-label="Workspace Navigation" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-surface-container-low/95 backdrop-blur-xl border-r border-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-xl transform -translate-x-full lg:translate-x-0 lg:static lg:flex transition-transform duration-surface-enter ease-surface-enter shrink-0">
+  <div class="flex flex-col gap-gutter-xl">
+    <!-- Brand -->
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <a href="{% url 'dashboard:home' %}" class="flex items-center gap-gutter-sm rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center shadow-lg shrink-0">
+          <span class="material-symbols-outlined text-title-md text-on-primary-container" aria-hidden="true">psychology</span>
+        </span>
+        <span class="font-display text-title-lg text-on-surface tracking-tight">EduMind <span class="text-tertiary">AI</span></span>
+      </a>
+      <button id="close-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden p-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    {% if request.user.is_authenticated and request.user.is_teacher %}
+      <!-- Teacher Primary Nav -->
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Teacher Navigation">
+        <a href="{% url 'dashboard:teacher_dashboard' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'overview' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'overview' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">dashboard</span>
+          <span>Class Overview</span>
+        </a>
+        <a href="{% url 'dashboard:student_detail' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'student_detail' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'student_detail' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">person_search</span>
+          <span>Student Detail</span>
+        </a>
+        <a href="{% url 'quizzes:quiz_manage' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'quiz_manage' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'quiz_manage' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">edit_note</span>
+          <span>Quiz Management</span>
+        </a>
+        <a href="{% url 'ml:analytics' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'ml_charts' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'ml_charts' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">analytics</span>
+          <span>Performance Charts</span>
+        </a>
+        <a href="{% url 'deep_learning:ocr_grading' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'ocr_grading' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'ocr_grading' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">document_scanner</span>
+          <span>OCR Grading</span>
+        </a>
+        <a href="{% url 'agent:teacher_curriculum' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'curriculum' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'curriculum' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">auto_awesome</span>
+          <span>AI Curriculum Agent</span>
+        </a>
+      </nav>
+    {% else %}
+      <!-- Student Primary Nav -->
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Student Navigation">
+        <a href="{% url 'dashboard:student_dashboard' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'overview' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'overview' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="{% url 'agent:workspace' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'performance' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'performance' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">analytics</span>
+          <span>Performance</span>
+        </a>
+        <a href="{% url 'agent:roadmap' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'roadmap' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'roadmap' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">route</span>
+          <span>Study Roadmap</span>
+        </a>
+        <a href="{% url 'genai:assistant' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'genai' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'genai' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">auto_stories</span>
+          <span>AI Notes &amp; MCQs</span>
+        </a>
+        <a href="{% url 'quizzes:quiz_list' %}" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'quizzes' %}bg-gradient-to-r from-primary-container/30 to-secondary-container/20 border border-primary/50 text-on-surface{% else %}text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60{% endif %}">
+          <span class="material-symbols-outlined text-title-md {% if active_nav == 'quizzes' %}text-tertiary{% endif %} shrink-0" aria-hidden="true">document_scanner</span>
+          <span>Handwritten Scans</span>
+        </a>
+      </nav>
+    {% endif %}
+  </div>
+
+  <!-- User Profile & Sign Out Card -->
+  <div class="rounded-lg bg-surface-container/80 border {% if active_nav == 'profile' %}border-primary/60{% else %}border-outline-variant/60{% endif %} p-gutter-md flex items-center gap-gutter-sm">
+    <a href="{% url 'accounts:profile' %}" class="flex items-center gap-gutter-sm min-w-0 flex-1 group">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-display text-label-lg text-on-primary-container shrink-0">
+        {{ request.user.initials }}
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="font-label text-label-md text-on-surface truncate group-hover:text-tertiary transition-colors">{{ request.user.display_name }}</p>
+        <p class="font-body text-body-sm text-on-surface-variant truncate">{{ request.user.role_subtitle }}</p>
+      </div>
+    </a>
+    <form method="post" action="{% url 'accounts:logout' %}" class="shrink-0">
+      {% csrf_token %}
+      <button type="submit" aria-label="Sign out" title="Sign out" class="p-gutter-xs rounded text-on-surface-variant hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+      </button>
+    </form>
+  </div>
+</aside>

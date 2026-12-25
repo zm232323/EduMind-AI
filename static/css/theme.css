@@ -1,0 +1,132 @@
+/* EduMind AI — Core Design System Styles (derived from Design/edumind_ai_design_system.md) */
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.glass-card {
+  background: rgba(25, 31, 47, 0.74);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 48px -12px rgba(8, 14, 29, 0.65),
+    inset 0 1px 0 0 rgba(195, 192, 255, 0.14);
+}
+
+.gradient-border-wrap {
+  background: linear-gradient(
+    135deg,
+    rgba(79, 70, 229, 0.45),
+    rgba(124, 58, 237, 0.35),
+    rgba(6, 182, 212, 0.45)
+  );
+  padding: 1px;
+  border-radius: 20px;
+}
+
+.aurora-radial-hero {
+  background: radial-gradient(circle at 65% 40%, rgba(79, 70, 229, 0.28) 0%, rgba(124, 58, 237, 0.16) 38%, rgba(6, 182, 212, 0.1) 65%, transparent 80%);
+}
+
+.aurora-radial-cta {
+  background: radial-gradient(ellipse at 50% 50%, rgba(124, 58, 237, 0.26) 0%, rgba(79, 70, 229, 0.18) 45%, rgba(6, 182, 212, 0.1) 70%, transparent 85%);
+}
+
+.aurora-radial-auth {
+  background: radial-gradient(circle at 30% 35%, rgba(79, 70, 229, 0.28) 0%, rgba(124, 58, 237, 0.16) 40%, rgba(6, 182, 212, 0.1) 68%, transparent 82%);
+}
+
+.aurora-radial-dash {
+  background: radial-gradient(circle at 75% 15%, rgba(79, 70, 229, 0.22) 0%, rgba(124, 58, 237, 0.14) 36%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+}
+
+.aurora-radial-teacher {
+  background: radial-gradient(circle at 78% 15%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+}
+
+.aurora-radial-detail {
+  background: radial-gradient(circle at 76% 14%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.15) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+}
+
+.aurora-radial-settings {
+  background: radial-gradient(circle at 75% 15%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.15) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+}
+
+.aurora-radial-quiz {
+  background: radial-gradient(circle at 75% 18%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+}
+
+.aurora-radial-active-quiz {
+  background: radial-gradient(circle at 22% 18%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+}
+
+.aurora-radial-result {
+  background: radial-gradient(circle at 72% 16%, rgba(79, 70, 229, 0.25) 0%, rgba(124, 58, 237, 0.15) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+}
+
+.aurora-radial-mgmt {
+  background: radial-gradient(circle at 75% 15%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.15) 38%, rgba(6, 182, 212, 0.1) 66%, transparent 84%);
+}
+
+.aurora-radial-assist {
+  background: radial-gradient(circle at 75% 20%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+}
+
+.aurora-radial-agent {
+  background: radial-gradient(circle at 75% 20%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+}
+
+.aurora-radial-roadmap {
+  background: radial-gradient(circle at 75% 20%, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.14) 38%, rgba(6, 182, 212, 0.08) 65%, transparent 82%);
+}
+
+/* 3D Card Tilt & Hero Stage */
+[data-tilt-card] {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease-out;
+}
+
+[data-tilt-card].is-tilting {
+  transition: transform 60ms linear;
+}
+
+#hero-brain-canvas {
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+#hero-brain-canvas.is-ready {
+  opacity: 1;
+}
+
+#hero-brain-fallback {
+  transition: opacity 600ms ease-out;
+}
+
+#hero-brain-fallback.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt-card],
+  #hero-brain-canvas,
+  #hero-brain-fallback {
+    transition: none !important;
+  }
+}

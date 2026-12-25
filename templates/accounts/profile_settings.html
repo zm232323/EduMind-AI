@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Profile &amp; Settings — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<div class="flex items-center gap-gutter-sm">
+  <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-tertiary">
+    {{ request.user.get_role_display }}
+  </span>
+  <button type="submit" form="profile-form" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02]">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">save</span>
+    <span class="hidden sm:inline">Save Changes</span>
+  </button>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Top Row: User Profile Card + Weekly Study Rhythm -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <div class="lg:col-span-5 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-container via-secondary-container to-tertiary-container flex items-center justify-center font-display text-headline-md text-on-primary-container shadow-lg shrink-0">
+          {{ request.user.initials }}
+        </div>
+        <div class="min-w-0">
+          <h2 class="font-display text-headline-sm text-on-surface truncate">{{ request.user.display_name }}</h2>
+          <p class="font-body text-body-sm text-on-surface-variant truncate">{{ request.user.email }}</p>
+          <span class="inline-flex mt-gutter-xs items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
+            {{ request.user.get_role_display }} · {{ request.user.role_subtitle }}
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
+          <p class="font-label text-label-sm text-on-surface-variant">Study Streak (Sample)</p>
+          <p class="font-display text-headline-sm text-tertiary tabular-nums">11 Days</p>
+        </div>
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-md">
+          <p class="font-label text-label-sm text-on-surface-variant">Avg. Mastery (Sample)</p>
+          <p class="font-display text-headline-sm text-success tabular-nums">91.8%</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="lg:col-span-7 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface">Weekly Study Rhythm (Sample Telemetry)</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Daily focus hours logged against your {{ request.user.daily_focus_hours }}h goal</p>
+        </div>
+        <span class="font-label text-label-sm text-tertiary tabular-nums">17.8h This Week</span>
+      </div>
+
+      <div class="rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md">
+        <svg viewBox="0 0 560 130" class="w-full h-32 overflow-visible" role="img" aria-label="Study activity line chart from Monday to Sunday">
+          <defs>
+            <linearGradient id="settingsLineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4F46E5"></stop>
+              <stop offset="55%" stop-color="#7C3AED"></stop>
+              <stop offset="100%" stop-color="#4CD7F6"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="20" y1="25" x2="540" y2="25" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="20" y1="65" x2="540" y2="65" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="20" y1="100" x2="540" y2="100" stroke="#464555" stroke-opacity="0.5"></line>
+          <polyline points="30,85 110,72 195,62 280,76 365,50 450,56 530,40" fill="none" stroke="url(#settingsLineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <circle cx="30" cy="85" r="4" fill="#C3C0FF"></circle>
+          <circle cx="110" cy="72" r="4" fill="#C3C0FF"></circle>
+          <circle cx="195" cy="62" r="4" fill="#D2BBFF"></circle>
+          <circle cx="280" cy="76" r="4" fill="#D2BBFF"></circle>
+          <circle cx="365" cy="50" r="4" fill="#4CD7F6"></circle>
+          <circle cx="450" cy="56" r="4" fill="#4CD7F6"></circle>
+          <circle cx="530" cy="40" r="5" fill="#34D399" stroke="#0D1322" stroke-width="2"></circle>
+          <text x="22" y="120" fill="#C7C4D8" font-size="11" font-family="Inter">Mon</text>
+          <text x="102" y="120" fill="#C7C4D8" font-size="11" font-family="Inter">Tue</text>
+          <text x="186" y="120" fill="#C7C4D8" font-size="11" font-family="Inter">Wed</text>
+          <text x="272" y="120" fill="#C7C4D8" font-size="11" font-family="Inter">Thu</text>
+          <text x="358" y="120" fill="#C7C4D8" font-size="11" font-family="Inter">Fri</text>
+          <text x="442" y="120" fill="#C7C4D8" font-size="11" font-family="Inter">Sat</text>
+          <text x="506" y="120" fill="#4CD7F6" font-size="11" font-family="Inter" font-weight="600">Sun (3.1h)</text>
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Main Forms Row -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <!-- Left: Personal Info + Password -->
+  <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+    <div class="gradient-border-wrap">
+      <form id="profile-form" method="post" action="{% url 'accounts:profile' %}" class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Personal Information</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Keep your academic profile and contact details up to date</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="id_full_name" class="font-label text-label-md text-on-surface">Full Name</label>
+            <input id="id_full_name" name="full_name" type="text" value="{{ profile_form.full_name.value|default:request.user.display_name }}" class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="id_email" class="font-label text-label-md text-on-surface">Email Address</label>
+            <input id="id_email" name="email" type="email" value="{{ profile_form.email.value|default:request.user.email }}" class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="id_academic_track" class="font-label text-label-md text-on-surface">Academic Track / Department</label>
+            <input id="id_academic_track" name="academic_track" type="text" value="{{ profile_form.academic_track.value|default:request.user.role_subtitle }}" class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="id_target_exam_date" class="font-label text-label-md text-on-surface">Target Exam Date</label>
+            <input id="id_target_exam_date" name="target_exam_date" type="text" value="{{ profile_form.target_exam_date.value|default:request.user.target_exam_date }}" class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="id_study_goal" class="font-label text-label-md text-on-surface">Study Goal</label>
+          <textarea id="id_study_goal" name="study_goal" rows="2" class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary">{{ profile_form.study_goal.value|default:request.user.study_goal }}</textarea>
+        </div>
+        <input id="id_daily_focus_hours" name="daily_focus_hours" type="hidden" value="{{ request.user.daily_focus_hours }}">
+      </form>
+    </div>
+
+    <div class="gradient-border-wrap">
+      <form method="post" action="{% url 'accounts:profile' %}" class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="password">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Password &amp; Security</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Update your account password</p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Session Active</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="id_old_password" class="font-label text-label-md text-on-surface">Current Password</label>
+          <input id="id_old_password" name="old_password" type="password" required class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="id_new_password1" class="font-label text-label-md text-on-surface">New Password</label>
+            <input id="id_new_password1" name="new_password1" type="password" placeholder="Minimum 8 characters" required class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="id_new_password2" class="font-label text-label-md text-on-surface">Confirm New Password</label>
+            <input id="id_new_password2" name="new_password2" type="password" placeholder="Re-enter new password" required class="w-full rounded bg-surface-dim/90 border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-tertiary focus:ring-1 focus:ring-tertiary">
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary/60 transition-colors">
+            Update Password
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right: Learning Preferences -->
+  <div class="lg:col-span-5 gradient-border-wrap">
+    <section class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded bg-tertiary-container/25 border border-tertiary/40 flex items-center justify-center text-tertiary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">Preferences (Preview)</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Customize AI Tutor behavior &amp; notifications</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+          <div>
+            <p class="font-label text-label-md text-on-surface">AI Socratic Hints</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Guide step-by-step before showing answers</p>
+          </div>
+          <input type="checkbox" checked class="h-5 w-5 rounded bg-surface-container-high border-outline-variant text-primary-container focus:ring-tertiary">
+        </label>
+
+        <label class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+          <div>
+            <p class="font-label text-label-md text-on-surface">Handwritten OCR Auto-Grade</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Scan uploaded math work for partial credit</p>
+          </div>
+          <input type="checkbox" checked class="h-5 w-5 rounded bg-surface-container-high border-outline-variant text-primary-container focus:ring-tertiary">
+        </label>
+
+        <label class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+          <div>
+            <p class="font-label text-label-md text-on-surface">Risk Early-Warning Alerts</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Notify when topic mastery dips below 75%</p>
+          </div>
+          <input type="checkbox" checked class="h-5 w-5 rounded bg-surface-container-high border-outline-variant text-primary-container focus:ring-tertiary">
+        </label>
+      </div>
+
+      <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <label for="focus-hours" class="font-label text-label-md text-on-surface">Daily Focus Target</label>
+          <span id="focus-hours-val" class="font-display text-title-md text-tertiary tabular-nums">{{ request.user.daily_focus_hours }} hrs / day</span>
+        </div>
+        <input id="focus-hours" type="range" min="1" max="5" step="0.5" value="{{ request.user.daily_focus_hours }}" class="w-full accent-tertiary-container cursor-pointer">
+        <div class="flex justify-between font-label text-label-sm text-on-surface-variant">
+          <span>1.0h</span>
+          <span>3.0h</span>
+          <span>5.0h</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var slider = document.getElementById('focus-hours');
+    var sliderVal = document.getElementById('focus-hours-val');
+    var hiddenHours = document.getElementById('id_daily_focus_hours');
+    if (slider && sliderVal) {
+      slider.addEventListener('input', function () {
+        var val = parseFloat(slider.value).toFixed(1);
+        sliderVal.textContent = val + ' hrs / day';
+        if (hiddenHours) hiddenHours.value = val;
+      });
+    }
+  })();
+</script>
+{% endblock %}

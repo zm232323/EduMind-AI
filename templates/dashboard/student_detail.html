@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }} — Student Detail — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<div class="flex items-center gap-gutter-sm">
+  <a href="{% url 'dashboard:teacher_dashboard' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant hover:text-on-surface">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+    <span class="hidden sm:inline">All Students</span>
+  </a>
+  <a href="{% url 'agent:teacher_curriculum' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+    <span class="hidden sm:inline">Send Intervention Plan</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Top Student Prediction & Risk KPIs -->
+<section aria-label="Student Prediction Summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Predicted Category</span>
+        <span class="w-9 h-9 rounded bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+        </span>
+      </div>
+      <div>
+        <p class="font-display text-headline-md text-tertiary">{{ student.predicted_category }}</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">{{ student.projected_score }}</p>
+      </div>
+      <div class="rounded bg-surface-dim/80 border border-outline-variant/50 px-gutter-md py-gutter-xs flex items-center justify-between font-label text-label-sm">
+        <span class="text-on-surface-variant">With AI Plan</span>
+        <span class="text-success tabular-nums">{{ student.ai_plan_score }}</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Risk Level</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full {% if student.risk_tier == 'high' %}bg-error-container text-on-error-container{% else %}bg-warning text-on-warning{% endif %} font-label text-label-sm">{{ student.risk_status }}</span>
+      </div>
+      <div>
+        <p class="font-display text-headline-md text-error tabular-nums">{{ student.risk_index }} / 100 Risk Index</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">{{ student.risk_note }}</p>
+      </div>
+      <div class="h-2 rounded-full bg-surface-container-high overflow-hidden">
+        <div class="h-full rounded-full bg-gradient-to-r from-warning to-error" style="width: {{ student.risk_index }}%;"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Current Standing</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">Needs Review</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+          <p class="font-label text-label-sm text-on-surface-variant">Course Avg</p>
+          <p class="font-display text-title-lg text-on-surface tabular-nums">{{ student.current_avg }}</p>
+        </div>
+        <div class="rounded bg-surface-dim/80 border border-outline-variant/50 p-gutter-sm">
+          <p class="font-label text-label-sm text-on-surface-variant">Attendance</p>
+          <p class="font-display text-title-lg {{ student.attendance_class }} tabular-nums">{{ student.attendance }}</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Middle Row: Performance Chart + Weak Topics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <div class="lg:col-span-7 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">Performance History &amp; Forecast</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">8-week quiz trajectory + AI intervention projection (Sample)</p>
+        </div>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>Actual</span>
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Projected</span>
+        </div>
+      </div>
+
+      <div class="rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md">
+        <svg viewBox="0 0 560 185" class="w-full h-44 overflow-visible" role="img" aria-label="Student performance dip and projected AI recovery curve">
+          <defs>
+            <linearGradient id="studentDetailGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4CD7F6"></stop>
+              <stop offset="55%" stop-color="#7C3AED"></stop>
+              <stop offset="100%" stop-color="#FFB4AB"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="30" y1="35" x2="540" y2="35" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="30" y1="90" x2="540" y2="90" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="30" y1="145" x2="540" y2="145" stroke="#464555" stroke-opacity="0.5"></line>
+          <polyline points="40,70 150,78 260,96 360,122 420,132" fill="none" stroke="url(#studentDetailGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="420,132 480,104 530,72" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"></polyline>
+          <circle cx="40" cy="70" r="4" fill="#4CD7F6"></circle>
+          <circle cx="260" cy="96" r="4" fill="#D2BBFF"></circle>
+          <circle cx="420" cy="132" r="5" fill="#FFB4AB" stroke="#0D1322" stroke-width="2"></circle>
+          <circle cx="530" cy="72" r="5" fill="#34D399" stroke="#0D1322" stroke-width="2"></circle>
+          <text x="32" y="168" fill="#C7C4D8" font-size="11" font-family="Inter">Wk 1 (74%)</text>
+          <text x="242" y="168" fill="#C7C4D8" font-size="11" font-family="Inter">Wk 4 (71%)</text>
+          <text x="398" y="168" fill="#FFB4AB" font-size="11" font-family="Inter" font-weight="600">Now</text>
+          <text x="498" y="168" fill="#34D399" font-size="11" font-family="Inter" font-weight="600">Finals (79%)</text>
+        </svg>
+      </div>
+    </article>
+  </div>
+
+  <div class="lg:col-span-5 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">Weak Topics</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Lowest mastery areas from OCR &amp; quizzes</p>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">3 Gaps</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div>
+          <div class="flex justify-between font-label text-label-md mb-gutter-xs">
+            <span class="text-on-surface">Taylor Remainder &amp; Error</span>
+            <span class="text-error tabular-nums">58%</span>
+          </div>
+          <div class="h-2 rounded-full bg-surface-dim overflow-hidden">
+            <div class="h-full w-[58%] rounded-full bg-gradient-to-r from-error to-warning"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between font-label text-label-md mb-gutter-xs">
+            <span class="text-on-surface">Ratio Test Boundary Cases</span>
+            <span class="text-warning tabular-nums">64%</span>
+          </div>
+          <div class="h-2 rounded-full bg-surface-dim overflow-hidden">
+            <div class="h-full w-[64%] rounded-full bg-gradient-to-r from-warning to-secondary"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between font-label text-label-md mb-gutter-xs">
+            <span class="text-on-surface">Integration by Parts</span>
+            <span class="text-tertiary tabular-nums">71%</span>
+          </div>
+          <div class="h-2 rounded-full bg-surface-dim overflow-hidden">
+            <div class="h-full w-[71%] rounded-full bg-gradient-to-r from-primary-container to-tertiary-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded bg-surface-dim/80 border border-outline-variant/50 px-gutter-md py-gutter-sm flex items-center justify-between font-label text-label-sm">
+        <span class="text-on-surface-variant">Strongest: Improper Integrals</span>
+        <span class="text-success tabular-nums">89%</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Bottom Row: Recent Activity + AI Recommendations -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <div class="lg:col-span-6 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">Recent Activity &amp; History</h2>
+        <span class="font-label text-label-sm text-on-surface-variant">Last 14 Days</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-md text-on-surface">Quiz: Integration &amp; Series</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Dec 22 · Handwritten OCR Graded</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums">62%</span>
+        </div>
+        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-md text-on-surface">Attendance Alert: Lab Period 3</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Dec 19 · 2nd Unexcused Absence</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">Flagged</span>
+        </div>
+        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-label text-label-md text-on-surface">Quiz: Differential Equations</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Dec 11 · Slope Fields &amp; Euler</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">78%</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="lg:col-span-6 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">AI Recommendations</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Tailored interventions for {{ student.name }}</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">+15% Uplift</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="rounded bg-surface-dim/85 border border-tertiary/40 p-gutter-md flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-md text-on-surface">1. Assign 3-Day Taylor Error Sprint</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Auto-adds 45 minutes of Lagrange bound drills with step-by-step handwritten OCR hints.</p>
+        </div>
+        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-md text-on-surface">2. Schedule 15-Min Office Hours</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Address 2 missed lab sessions and review series convergence decision tree.</p>
+        </div>
+        <div class="rounded bg-surface-dim/85 border border-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-md text-on-surface">3. Enable AI Tutor Scaffold Mode</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Unlocks intermediate derivative hints during practice quizzes until mastery reaches 75%.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

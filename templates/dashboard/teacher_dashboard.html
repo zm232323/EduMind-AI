@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Command Center — EduMind AI{% endblock %}
+
+{% block header_actions %}
+<div class="flex items-center gap-gutter-sm">
+  <span class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant">
+    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+    <span>Spring Term · Week 8</span>
+  </span>
+  <a href="{% url 'quizzes:quiz_manage' %}" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+    <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">add_circle</span>
+    <span class="hidden sm:inline">Create AI Quiz</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Top Class KPIs (Placeholder Data) -->
+<section aria-label="Class Overview Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Class Average</span>
+        <span class="w-9 h-9 rounded bg-primary-container/30 border border-primary/40 flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+        </span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <p class="font-display text-headline-lg text-on-surface tabular-nums">86.4%</p>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">+3.8%</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">Across 4 AP STEM sections</p>
+    </article>
+  </div>
+
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">Attendance Rate</span>
+        <span class="w-9 h-9 rounded bg-tertiary-container/25 border border-tertiary/40 flex items-center justify-center text-tertiary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+        </span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <p class="font-display text-headline-lg text-on-surface tabular-nums">94.2%</p>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm tabular-nums">+1.4%</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">106 / 112 active this week</p>
+    </article>
+  </div>
+
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">At-Risk Students</span>
+        <span class="w-9 h-9 rounded bg-warning/15 border border-warning/40 flex items-center justify-center text-warning shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+        </span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <p class="font-display text-headline-lg text-warning tabular-nums">7</p>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm tabular-nums">2 High Risk</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">AI early-warning flagged</p>
+    </article>
+  </div>
+
+  <div class="gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-on-surface-variant">OCR Scans Graded</span>
+        <span class="w-9 h-9 rounded bg-secondary-container/30 border border-secondary/40 flex items-center justify-center text-secondary shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">document_scanner</span>
+        </span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <p class="font-display text-headline-lg text-on-surface tabular-nums">148</p>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm tabular-nums">94.9%</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">8 pending manual review</p>
+    </article>
+  </div>
+</section>
+
+<!-- Cohort Charts Row -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+  <div class="lg:col-span-8 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">Cohort Mastery Trajectory</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">8-week class average vs. 75% risk threshold (Sample)</p>
+        </div>
+        <div class="flex items-center gap-gutter-md font-label text-label-sm">
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>Class Avg</span>
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>Risk Line (75%)</span>
+        </div>
+      </div>
+
+      <div class="rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md">
+        <svg viewBox="0 0 640 190" class="w-full h-44 sm:h-48 overflow-visible" role="img" aria-label="Line chart of cohort average climbing from 78% to 86.4%">
+          <defs>
+            <linearGradient id="cohortGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4F46E5"></stop>
+              <stop offset="55%" stop-color="#7C3AED"></stop>
+              <stop offset="100%" stop-color="#4CD7F6"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="30" y1="35" x2="620" y2="35" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="30" y1="85" x2="620" y2="85" stroke="#464555" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+          <line x1="30" y1="125" x2="620" y2="125" stroke="#FBBF24" stroke-opacity="0.6" stroke-dasharray="6 4"></line>
+          <line x1="30" y1="155" x2="620" y2="155" stroke="#464555" stroke-opacity="0.5"></line>
+          <polyline points="40,120 140,112 240,100 340,88 440,76 540,62 610,55" fill="none" stroke="url(#cohortGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <circle cx="40" cy="120" r="4" fill="#C3C0FF"></circle>
+          <circle cx="240" cy="100" r="4" fill="#D2BBFF"></circle>
+          <circle cx="440" cy="76" r="4" fill="#4CD7F6"></circle>
+          <circle cx="610" cy="55" r="6" fill="#4CD7F6" stroke="#0D1322" stroke-width="2"></circle>
+          <text x="32" y="176" fill="#C7C4D8" font-size="11" font-family="Inter">Wk 1</text>
+          <text x="232" y="176" fill="#C7C4D8" font-size="11" font-family="Inter">Wk 3</text>
+          <text x="432" y="176" fill="#C7C4D8" font-size="11" font-family="Inter">Wk 5</text>
+          <text x="580" y="176" fill="#4CD7F6" font-size="11" font-family="Inter" font-weight="600">Wk 8 (86%)</text>
+        </svg>
+      </div>
+    </article>
+  </div>
+
+  <div class="lg:col-span-4 gradient-border-wrap">
+    <article class="h-full rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+      <div>
+        <h2 class="font-headline text-headline-sm text-on-surface">Score Distribution</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">112 students grouped by mastery band</p>
+      </div>
+
+      <div class="grid grid-cols-4 items-end gap-gutter-sm h-40 rounded bg-surface-dim/75 border border-outline-variant/50 p-gutter-md" role="img" aria-label="Score distribution bar chart">
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <span class="font-label text-label-sm text-tertiary tabular-nums">38</span>
+          <div class="w-full h-[64%] rounded-sm bg-gradient-to-t from-primary-container to-tertiary-container"></div>
+          <span class="font-label text-label-sm text-on-surface-variant">90–100%</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <span class="font-label text-label-sm text-primary tabular-nums">44</span>
+          <div class="w-full h-[78%] rounded-sm bg-gradient-to-t from-secondary-container to-tertiary"></div>
+          <span class="font-label text-label-sm text-on-surface-variant">80–89%</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <span class="font-label text-label-sm text-secondary tabular-nums">23</span>
+          <div class="w-full h-[42%] rounded-sm bg-gradient-to-t from-primary-container to-secondary-container"></div>
+          <span class="font-label text-label-sm text-on-surface-variant">70–79%</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <span class="font-label text-label-sm text-warning tabular-nums">7</span>
+          <div class="w-full h-[18%] rounded-sm bg-gradient-to-t from-error-container to-warning"></div>
+          <span class="font-label text-label-sm text-warning">&lt;70%</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- At-Risk Students Watchlist -->
+<section class="gradient-border-wrap">
+  <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded bg-warning/15 border border-warning/40 flex items-center justify-center text-warning shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-surface">At-Risk Students Watchlist</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Click any student to open their Student Detail diagnosis (Sample Data)</p>
+        </div>
+      </div>
+
+      <div class="inline-flex flex-wrap gap-gutter-xs p-gutter-xs rounded-full bg-surface-dim border border-outline-variant/60 self-start">
+        <button type="button" data-filter="all" class="risk-filter px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All (5)</button>
+        <button type="button" data-filter="high" class="risk-filter px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm">High Risk (2)</button>
+        <button type="button" data-filter="watchlist" class="risk-filter px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm">Watchlist (3)</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[680px]">
+        <thead>
+          <tr class="border-b border-outline-variant/40 font-label text-label-sm text-on-surface-variant">
+            <th class="pb-gutter-sm pr-gutter-md">Student</th>
+            <th class="pb-gutter-sm pr-gutter-md">Section &amp; Weak Topic</th>
+            <th class="pb-gutter-sm pr-gutter-md">Attendance</th>
+            <th class="pb-gutter-sm pr-gutter-md">Current Avg</th>
+            <th class="pb-gutter-sm pr-gutter-md">Risk Status</th>
+            <th class="pb-gutter-sm text-right">Intervention</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/30 font-body text-body-sm">
+          {% for st in students %}
+            <tr data-risk="{{ st.risk_tier }}" class="student-row hover:bg-surface-container-high/35 transition-colors">
+              <td class="py-gutter-md pr-gutter-md">
+                <a href="{% url 'dashboard:student_detail_by_id' st.id %}" class="flex items-center gap-gutter-sm group">
+                  <span class="w-9 h-9 rounded-full {{ st.avatar_class }} border flex items-center justify-center font-label text-label-sm shrink-0">{{ st.initials }}</span>
+                  <div>
+                    <p class="font-label text-label-md text-on-surface group-hover:text-tertiary transition-colors">{{ st.name }}</p>
+                    <p class="text-on-surface-variant">ID #{{ st.id }}</p>
+                  </div>
+                </a>
+              </td>
+              <td class="py-gutter-md pr-gutter-md">
+                <p class="text-on-surface">{{ st.section }}</p>
+                <p class="text-on-surface-variant">{{ st.weak_topic }}</p>
+              </td>
+              <td class="py-gutter-md pr-gutter-md tabular-nums {{ st.attendance_class }}">{{ st.attendance }}</td>
+              <td class="py-gutter-md pr-gutter-md tabular-nums text-on-surface">{{ st.current_avg }}</td>
+              <td class="py-gutter-md pr-gutter-md">
+                {% if st.risk_tier == 'high' %}
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">{{ st.risk_status }}</span>
+                {% else %}
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm">{{ st.risk_status }}</span>
+                {% endif %}
+              </td>
+              <td class="py-gutter-md text-right">
+                <a href="{% url 'dashboard:student_detail_by_id' st.id %}" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full {% if st.risk_tier == 'high' %}bg-primary-container text-on-primary-container hover:opacity-90{% else %}bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary/60{% endif %} font-label text-label-sm">
+                  {{ st.action_label }}
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<script>
+  (function () {
+    var filters = document.querySelectorAll('.risk-filter');
+    var rows = document.querySelectorAll('.student-row');
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-filter');
+        filters.forEach(function (b) {
+          b.className = 'risk-filter px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+        });
+        btn.className = 'risk-filter px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm';
+        rows.forEach(function (row) {
+          row.classList.toggle('hidden', mode !== 'all' && row.getAttribute('data-risk') !== mode);
+        });
+      });
+    });
+  })();
+</script>
+{% endblock %}

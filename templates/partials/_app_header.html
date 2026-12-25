@@ -1,0 +1,17 @@
+<div class="flex items-center gap-gutter-md min-w-0">
+  <button id="open-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden p-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary shrink-0">
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+  </button>
+  {% if header_back_url %}
+    <a href="{{ header_back_url }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant hover:text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      <span class="hidden sm:inline">{{ header_back_label|default:"Back" }}</span>
+    </a>
+  {% endif %}
+  <div class="min-w-0">
+    <h1 class="font-display text-headline-lg-mobile lg:text-headline-md text-on-surface truncate">{{ page_title|default:"EduMind AI" }}</h1>
+    {% if page_subtitle %}
+      <p class="font-body text-body-sm text-on-surface-variant truncate">{{ page_subtitle }}</p>
+    {% endif %}
+  </div>
+</div>
