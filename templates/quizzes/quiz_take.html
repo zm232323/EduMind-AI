@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ quiz.title }} — Active Quiz — EduMind AI{% endblock %}
 
@@ -20,59 +21,202 @@
 {% endblock %}
 
 {% block content %}
-<form id="quiz-submit-form" method="post" action="{% url 'quizzes:quiz_take' quiz.id %}" class="flex flex-col gap-gutter-lg">
-  {% csrf_token %}
-  <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <!-- Main MCQ Quiz Column -->
+  <form id="quiz-submit-form" method="post" action="{% url 'quizzes:quiz_take' quiz.id %}" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+    {% csrf_token %}
+    <input type="hidden" name="attempt_id" value="{{ attempt.id }}">
 
-  <!-- Progress Header -->
-  <section class="gradient-border-wrap">
-    <div class="rounded-lg glass-card p-gutter-md sm:p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-sm">
-        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 text-primary font-label text-label-sm tabular-nums">{{ questions|length }} Questions</span>
-        <span id="answered-status" class="font-body text-body-sm text-on-surface-variant">0 of {{ questions|length }} answered</span>
+    <!-- Progress Header -->
+    <section class="gradient-border-wrap">
+      <div class="rounded-lg glass-card p-gutter-md sm:p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container/30 border border-primary/40 text-primary font-label text-label-sm tabular-nums">{{ questions|length }} Questions</span>
+          <span id="answered-status" class="font-body text-body-sm text-on-surface-variant">0 of {{ questions|length }} answered</span>
+        </div>
+        <span class="font-label text-label-sm text-tertiary">Server-enforced timer: {{ quiz.time_limit_minutes }} minutes</span>
       </div>
-      <span class="font-label text-label-sm text-tertiary">Server-enforced timer: {{ quiz.time_limit_minutes }} minutes</span>
-    </div>
-  </section>
+    </section>
 
-  <!-- Questions List -->
-  <div class="flex flex-col gap-gutter-lg">
-    {% for q in questions %}
-      <div class="gradient-border-wrap">
-        <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">Q{{ forloop.counter }}</span>
-              {% if q.topic %}
-                <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label text-label-sm">{{ q.topic.name }}</span>
-              {% endif %}
+    <!-- Questions List -->
+    <div class="flex flex-col gap-gutter-lg">
+      {% for q in questions %}
+        <div class="gradient-border-wrap">
+          <article class="rounded-lg glass-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">Q{{ forloop.counter }}</span>
+                {% if q.topic %}
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container/30 border border-secondary/40 text-secondary font-label text-label-sm">{{ q.topic.name }}</span>
+                {% endif %}
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" data-select-ocr-question="{{ q.id }}" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/20 border border-tertiary/40 text-tertiary font-label text-label-sm hover:bg-tertiary-container/35">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">draw</span>
+                  <span>Write Answer</span>
+                </button>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">{{ q.points }} pts · {{ q.get_difficulty_display }}</span>
+              </div>
             </div>
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">{{ q.points }} pts · {{ q.get_difficulty_display }}</span>
+
+            <h2 class="font-display text-title-lg sm:text-headline-sm text-on-surface text-pretty">{{ q.prompt }}</h2>
+
+            <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Question {{ forloop.counter }} options">
+              {% for opt in q.options.all %}
+                <label class="quiz-choice rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md cursor-pointer transition-colors">
+                  <input type="radio"
+                         name="question_{{ q.id }}"
+                         value="{{ opt.id }}"
+                         data-question-id="{{ q.id }}"
+                         data-option-letter="{% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% elif forloop.counter == 4 %}D{% endif %}"
+                         class="quiz-radio h-4 w-4 text-primary-container bg-surface-container-high border-outline-variant focus:ring-tertiary">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-tertiary shrink-0">
+                    {% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% elif forloop.counter == 4 %}D{% else %}{{ forloop.counter }}{% endif %}
+                  </span>
+                  <span class="font-body text-body-md text-on-surface">{{ opt.text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="flex justify-end">
+      <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span>Submit &amp; Grade Quiz</span>
+      </button>
+    </div>
+  </form>
+
+  <!-- Sticky Handwritten Answer Recognition Panel (TensorFlow/Keras CNN) -->
+  <aside class="lg:col-span-5 lg:sticky lg:top-6">
+    <div class="gradient-border-wrap">
+      <section data-handwriting-ocr data-predict-url="{% url 'deep_learning:predict_letter' %}" class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 text-tertiary font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">neurology</span>
+              <span>CNN Letter Recognizer (A–D)</span>
+            </span>
+            <h3 class="font-display text-title-lg text-on-surface mt-gutter-xs">Handwritten Answer Pad</h3>
           </div>
+        </div>
 
-          <h2 class="font-display text-title-lg sm:text-headline-sm text-on-surface text-pretty">{{ q.prompt }}</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Draw or upload a handwritten option letter (<strong>A</strong>, <strong>B</strong>, <strong>C</strong>, or <strong>D</strong>), inspect the CNN confidence, then confirm or adjust before submitting.
+        </p>
 
-          <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Question {{ forloop.counter }} options">
-            {% for opt in q.options.all %}
-              <label class="quiz-choice rounded-lg bg-surface-dim/85 border border-outline-variant/60 hover:border-primary/60 p-gutter-md flex items-center gap-gutter-md cursor-pointer transition-colors">
-                <input type="radio" name="question_{{ q.id }}" value="{{ opt.id }}" class="quiz-radio h-4 w-4 text-primary-container bg-surface-container-high border-outline-variant focus:ring-tertiary">
-                <span class="font-body text-body-md text-on-surface">{{ opt.text }}</span>
-              </label>
+        <!-- Target Question Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="ocr-question-select" class="font-label text-label-sm text-on-surface-variant">Apply Answer To Question</label>
+          <select id="ocr-question-select" data-ocr-question-select class="w-full rounded-lg bg-surface-container-high border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:outline-none focus:border-tertiary">
+            {% for q in questions %}
+              <option value="{{ q.id }}" data-short-label="Q{{ forloop.counter }}">Q{{ forloop.counter }} — {{ q.prompt|truncatechars:42 }}</option>
             {% endfor %}
+          </select>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-ocr-tab="draw" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg border border-primary/60 bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">gesture</span>
+            <span>Draw Letter</span>
+          </button>
+          <button type="button" data-ocr-tab="upload" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg border border-outline-variant/60 bg-surface-container-high text-on-surface-variant font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload_file</span>
+            <span>Upload Photo</span>
+          </button>
+        </div>
+
+        <!-- Draw Panel -->
+        <div data-ocr-panel="draw" class="flex flex-col items-center gap-gutter-sm">
+          <div class="relative rounded-lg overflow-hidden border border-outline-variant/80 bg-black shadow-inner">
+            <canvas data-ocr-canvas width="240" height="240" class="block w-60 h-60 cursor-crosshair touch-none" aria-label="Draw handwritten letter A, B, C, or D"></canvas>
+            <div class="pointer-events-none absolute inset-3 border border-dashed border-white/15 rounded-md"></div>
           </div>
-        </article>
-      </div>
-    {% endfor %}
-  </div>
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant">Center one clear letter inside the box.</span>
+            <button type="button" data-ocr-clear class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">ink_eraser</span>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
 
-  <div class="flex justify-end">
-    <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-xl">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
-      <span>Submit &amp; Grade Quiz</span>
-    </button>
-  </div>
-</form>
+        <!-- Upload Panel -->
+        <div data-ocr-panel="upload" class="hidden flex flex-col gap-gutter-sm">
+          <label class="rounded-lg border border-dashed border-outline-variant bg-surface-dim/70 p-gutter-md flex flex-col items-center gap-gutter-xs cursor-pointer hover:border-tertiary/60">
+            <span class="material-symbols-outlined text-headline-sm text-tertiary" aria-hidden="true">add_photo_alternate</span>
+            <span class="font-label text-label-md text-on-surface">Choose PNG, JPG, JPEG, or WEBP</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Maximum size: 5 MB</span>
+            <input type="file" data-ocr-file accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="sr-only">
+          </label>
+          <div data-ocr-preview-wrap class="hidden rounded-lg bg-surface-container-high border border-outline-variant/60 p-gutter-sm flex items-center gap-gutter-md">
+            <img data-ocr-preview-img alt="Uploaded handwriting preview" class="w-16 h-16 object-contain rounded bg-black">
+            <div class="min-w-0 flex-1">
+              <p data-ocr-file-name class="font-label text-label-sm text-on-surface truncate"></p>
+              <p class="font-body text-body-sm text-on-surface-variant">Ready for CNN preprocessing (28×28 grayscale)</p>
+            </div>
+          </div>
+        </div>
 
+        <!-- Predict Action -->
+        <button type="button" data-ocr-predict class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-ocr-predict-label>Recognize Letter</span>
+        </button>
+
+        <!-- Error Message -->
+        <div data-ocr-error role="alert" class="hidden rounded-lg bg-error-container/25 border border-error/60 p-gutter-sm font-body text-body-sm text-error"></div>
+
+        <!-- Prediction Output & Confirmation -->
+        <div data-ocr-result class="hidden rounded-lg bg-surface-dim/90 border border-outline-variant/70 p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span data-ocr-pred-letter class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-tertiary-container/30 border border-tertiary/60 font-display text-headline-md text-tertiary">A</span>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Predicted Answer</p>
+                <p class="font-display text-title-md text-on-surface tabular-nums">Confidence: <span data-ocr-pred-conf class="text-tertiary">--%</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Low Confidence Retry Prompt (< 65%) -->
+          <div data-ocr-low-conf class="hidden rounded-lg bg-error-container/20 border border-error/50 p-gutter-sm font-body text-body-sm text-error">
+            Confidence is below 65%. Please clear and write larger/clearer, upload a sharper crop, or choose an option manually below.
+          </div>
+
+          <p data-ocr-pred-msg class="font-body text-body-sm text-on-surface-variant"></p>
+
+          <!-- Class Probability Bars -->
+          <div data-ocr-probs class="flex flex-col gap-gutter-xs"></div>
+
+          <!-- Override Option Buttons -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Confirm or Change Letter:</span>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <button type="button" data-ocr-override="A" class="py-gutter-xs rounded-lg border font-label text-label-md">A</button>
+              <button type="button" data-ocr-override="B" class="py-gutter-xs rounded-lg border font-label text-label-md">B</button>
+              <button type="button" data-ocr-override="C" class="py-gutter-xs rounded-lg border font-label text-label-md">C</button>
+              <button type="button" data-ocr-override="D" class="py-gutter-xs rounded-lg border font-label text-label-md">D</button>
+            </div>
+          </div>
+
+          <button type="button" data-ocr-confirm class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">done_all</span>
+            <span data-ocr-confirm-label>Confirm &amp; Apply Answer</span>
+          </button>
+
+          <div data-ocr-applied class="hidden rounded-lg bg-tertiary-container/20 border border-tertiary/50 p-gutter-sm font-body text-body-sm text-tertiary"></div>
+        </div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<script src="{% static 'js/handwriting_ocr.js' %}"></script>
 <script>
   (function () {
     var timerEl = document.getElementById('quiz-timer');

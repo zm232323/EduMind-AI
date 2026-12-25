@@ -24,6 +24,9 @@ media/
 # Jupyter Notebooks
 .ipynb_checkpoints/
 
+# Large binary raw EMNIST archive (downloaded into data/raw/emnist/)
+data/raw/emnist/
+
 # IDE & OS
 .vscode/
 .idea/

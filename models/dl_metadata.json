@@ -1,0 +1,49 @@
+{
+  "dataset": "EMNIST Letters (A, B, C, D merged upper & lowercase)",
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "input_shape": [
+    28,
+    28,
+    1
+  ],
+  "train_samples": 16320,
+  "val_samples": 2880,
+  "test_samples": 3200,
+  "epochs_trained": 14,
+  "test_accuracy": 0.9897,
+  "test_precision": 0.9897,
+  "test_recall": 0.9897,
+  "test_f1": 0.9897,
+  "confusion_matrix": [
+    [
+      792,
+      2,
+      2,
+      4
+    ],
+    [
+      4,
+      788,
+      2,
+      6
+    ],
+    [
+      2,
+      1,
+      795,
+      2
+    ],
+    [
+      4,
+      3,
+      1,
+      792
+    ]
+  ],
+  "low_confidence_threshold": 0.65
+}

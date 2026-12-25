@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}OCR Grading Queue — EduMind AI{% endblock %}
+{% block title %}Handwritten Answer CNN Recognition — EduMind AI{% endblock %}
 
 {% block header_actions %}
 <a href="{% url 'dashboard:teacher_dashboard' %}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">
@@ -10,19 +11,154 @@
 {% endblock %}
 
 {% block content %}
-<div class="gradient-border-wrap">
-  <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
-    <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 text-tertiary font-label text-label-sm">
-      Phase 4 Placeholder · TensorFlow/Keras Deep Learning
-    </span>
-    <h2 class="font-display text-headline-md text-on-surface">Handwritten Answer OCR Grading</h2>
-    <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
-      This teacher-only view is wired and protected by role permissions. In Phase 4, the trained TensorFlow/Keras handwritten recognition model will grade uploaded student derivations here.
-    </p>
-    <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
-      <a href="{% url 'quizzes:quiz_manage' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md">Open Quiz Management</a>
-      <a href="{% url 'dashboard:teacher_dashboard' %}" class="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md">Class Overview</a>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <!-- CNN Model Metrics & Confusion Matrix -->
+  <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+    <div class="gradient-border-wrap">
+      <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
+        <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container/25 border border-tertiary/40 text-tertiary font-label text-label-sm">
+          TensorFlow / Keras CNN · EMNIST Letters (A–D)
+        </span>
+        <h2 class="font-display text-headline-md text-on-surface">Handwritten Answer Recognition Model</h2>
+        <p class="font-body text-body-md text-on-surface-variant">
+          Students can draw or photograph handwritten MCQ options (<strong>A</strong>, <strong>B</strong>, <strong>C</strong>, or <strong>D</strong>) directly inside quizzes. Images are normalized to EMNIST's upright 28×28 grayscale format before inference.
+        </p>
+
+        {% if dl_meta %}
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-xs">
+            <div class="rounded-lg bg-surface-dim/80 border border-outline-variant/60 p-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-variant">Test Accuracy</p>
+              <p class="font-display text-headline-sm text-tertiary tabular-nums mt-1">{{ dl_meta.test_accuracy_pct|default:dl_meta.test_accuracy }}</p>
+            </div>
+            <div class="rounded-lg bg-surface-dim/80 border border-outline-variant/60 p-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-variant">Precision (Macro)</p>
+              <p class="font-display text-headline-sm text-primary tabular-nums mt-1">{{ dl_meta.test_precision_pct|default:dl_meta.test_precision }}</p>
+            </div>
+            <div class="rounded-lg bg-surface-dim/80 border border-outline-variant/60 p-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-variant">Recall (Macro)</p>
+              <p class="font-display text-headline-sm text-secondary tabular-nums mt-1">{{ dl_meta.test_recall_pct|default:dl_meta.test_recall }}</p>
+            </div>
+            <div class="rounded-lg bg-surface-dim/80 border border-outline-variant/60 p-gutter-md">
+              <p class="font-label text-label-sm text-on-surface-variant">F1 Score (Macro)</p>
+              <p class="font-display text-headline-sm text-on-surface tabular-nums mt-1">{{ dl_meta.test_f1_pct|default:dl_meta.test_f1 }}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-md text-body-sm font-body text-on-surface-variant pt-gutter-xs">
+            <span>Train: <strong class="text-on-surface">{{ dl_meta.train_samples }}</strong></span>
+            <span>Validation: <strong class="text-on-surface">{{ dl_meta.val_samples }}</strong></span>
+            <span>Test: <strong class="text-on-surface">{{ dl_meta.test_samples }}</strong></span>
+            <span>Epochs Trained: <strong class="text-on-surface">{{ dl_meta.epochs_trained }}</strong></span>
+            <span>Low-Confidence Threshold: <strong class="text-tertiary">{{ dl_meta.low_confidence_threshold }}</strong></span>
+          </div>
+        {% else %}
+          <p class="font-body text-body-sm text-error">Model metadata not found yet. Run notebooks/02_deep_learning.ipynb to train the CNN.</p>
+        {% endif %}
+      </section>
     </div>
-  </section>
+
+    {% if cm_rows %}
+      <div class="gradient-border-wrap">
+        <section class="rounded-lg glass-card p-gutter-xl flex flex-col gap-gutter-md">
+          <h3 class="font-display text-title-lg text-on-surface">Test Set Confusion Matrix (True vs. Predicted)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 font-label text-label-sm text-on-surface-variant">
+                  <th class="py-gutter-sm px-gutter-md">True \ Pred</th>
+                  {% for cls in classes %}
+                    <th class="py-gutter-sm px-gutter-md text-center">{{ cls }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in cm_rows %}
+                  <tr class="border-b border-outline-variant/30 font-body text-body-md">
+                    <td class="py-gutter-sm px-gutter-md font-label text-tertiary">{{ row.label }}</td>
+                    {% for count in row.counts %}
+                      <td class="py-gutter-sm px-gutter-md text-center tabular-nums text-on-surface">{{ count }}</td>
+                    {% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Live Teacher CNN Sandbox -->
+  <aside class="lg:col-span-5">
+    <div class="gradient-border-wrap">
+      <section data-handwriting-ocr data-predict-url="{% url 'deep_learning:predict_letter' %}" class="rounded-lg glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        {% csrf_token %}
+        <span class="inline-flex w-fit items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container/25 border border-primary/40 text-primary font-label text-label-sm">
+          Live Model Tester
+        </span>
+        <h3 class="font-display text-title-lg text-on-surface">Test Handwritten Recognition</h3>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Test the CNN directly by drawing A, B, C, or D on the pad or uploading a sample photo.
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-ocr-tab="draw" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg border border-primary/60 bg-primary-container text-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">gesture</span>
+            <span>Draw Letter</span>
+          </button>
+          <button type="button" data-ocr-tab="upload" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg border border-outline-variant/60 bg-surface-container-high text-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload_file</span>
+            <span>Upload Photo</span>
+          </button>
+        </div>
+
+        <div data-ocr-panel="draw" class="flex flex-col items-center gap-gutter-sm">
+          <div class="relative rounded-lg overflow-hidden border border-outline-variant/80 bg-black">
+            <canvas data-ocr-canvas width="240" height="240" class="block w-60 h-60 cursor-crosshair touch-none"></canvas>
+            <div class="pointer-events-none absolute inset-3 border border-dashed border-white/15 rounded-md"></div>
+          </div>
+          <div class="w-full flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Write A, B, C, or D</span>
+            <button type="button" data-ocr-clear class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant">Clear</button>
+          </div>
+        </div>
+
+        <div data-ocr-panel="upload" class="hidden flex flex-col gap-gutter-sm">
+          <label class="rounded-lg border border-dashed border-outline-variant bg-surface-dim/70 p-gutter-md flex flex-col items-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-headline-sm text-tertiary" aria-hidden="true">add_photo_alternate</span>
+            <span class="font-label text-label-md text-on-surface">Upload PNG, JPG, JPEG, or WEBP (max 5 MB)</span>
+            <input type="file" data-ocr-file accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="sr-only">
+          </label>
+          <div data-ocr-preview-wrap class="hidden rounded-lg bg-surface-container-high border border-outline-variant/60 p-gutter-sm flex items-center gap-gutter-md">
+            <img data-ocr-preview-img alt="Uploaded handwriting preview" class="w-16 h-16 object-contain rounded bg-black">
+            <p data-ocr-file-name class="font-label text-label-sm text-on-surface truncate flex-1"></p>
+          </div>
+        </div>
+
+        <button type="button" data-ocr-predict class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md shadow-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-ocr-predict-label>Recognize Letter</span>
+        </button>
+
+        <div data-ocr-error role="alert" class="hidden rounded-lg bg-error-container/25 border border-error/60 p-gutter-sm font-body text-body-sm text-error"></div>
+
+        <div data-ocr-result class="hidden rounded-lg bg-surface-dim/90 border border-outline-variant/70 p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span data-ocr-pred-letter class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-tertiary-container/30 border border-tertiary/60 font-display text-headline-md text-tertiary">A</span>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant">Predicted Class</p>
+              <p class="font-display text-title-md text-on-surface tabular-nums">Confidence: <span data-ocr-pred-conf class="text-tertiary">--%</span></p>
+            </div>
+          </div>
+          <div data-ocr-low-conf class="hidden rounded-lg bg-error-container/20 border border-error/50 p-gutter-sm font-body text-body-sm text-error">
+            Low confidence (&lt; 65%). Please retry with a clearer letter.
+          </div>
+          <p data-ocr-pred-msg class="font-body text-body-sm text-on-surface-variant"></p>
+          <div data-ocr-probs class="flex flex-col gap-gutter-xs"></div>
+        </div>
+      </section>
+    </div>
+  </aside>
 </div>
+<script src="{% static 'js/handwriting_ocr.js' %}"></script>
 {% endblock %}

@@ -13,10 +13,9 @@ nbformat>=5.10.0
 nbconvert>=7.16.0
 ipykernel>=6.29.0
 
-# --- Future Phases ---
 # Phase 5: Deep Learning
-# tensorflow
-# pillow
+tensorflow>=2.20.0
+pillow>=10.0.0
 
 # Phase 6: Generative AI & Agentic AI
 # google-genai
