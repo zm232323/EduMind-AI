@@ -270,7 +270,7 @@ class AgenticAIPhase7Tests(TestCase):
                 data=json.dumps({'allow_fallback': False}),
                 content_type='application/json',
             )
-        events_err = _parse_ndjson(resp_err)
+            events_err = _parse_ndjson(resp_err)
         err_ev = next(e for e in events_err if e['type'] == 'error')
         self.assertEqual(err_ev['code'], 'missing_key')
         self.assertTrue(err_ev['can_fallback'])
@@ -283,7 +283,7 @@ class AgenticAIPhase7Tests(TestCase):
                 data=json.dumps({'allow_fallback': True}),
                 content_type='application/json',
             )
-        events_fb = _parse_ndjson(resp_fb)
+            events_fb = _parse_ndjson(resp_fb)
         done_fb = next(e for e in events_fb if e['type'] == 'completed')
         self.assertTrue(done_fb['is_fallback'])
         self.assertEqual(done_fb['step_count'], 6)
@@ -318,3 +318,19 @@ class AgenticAIPhase7Tests(TestCase):
         done_t = next(e for e in events_t if e['type'] == 'completed')
         self.assertEqual(AgentRun.objects.get(id=done_t['run_id']).triggered_by_id, self.teacher.id)
         self.assertEqual(AgentRun.objects.get(id=done_t['run_id']).student_id, self.weak_profile.id)
+
+        # Student 2 cannot inspect Student 1's AgentRun or toggle Student 1's StudyPlan
+        weak_task = StudyPlan.objects.filter(student=self.weak_profile).first()
+        self.client.force_login(self.strong_student)
+        self.assertEqual(self.client.get(reverse('agent:run_detail', args=[done_t['run_id']])).status_code, 404)
+        if weak_task:
+            self.assertEqual(self.client.post(reverse('agent:roadmap'), {'plan_id': weak_task.id}).status_code, 404)
+
+        # Teacher targeting non-existent student gets 404
+        self.client.force_login(self.teacher)
+        bad_target = self.client.post(
+            reverse('agent:run_stream'),
+            data=json.dumps({'student_id': 999999}),
+            content_type='application/json',
+        )
+        self.assertEqual(bad_target.status_code, 404)

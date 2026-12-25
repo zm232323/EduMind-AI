@@ -1,72 +1,80 @@
 # EduMind AI — AI-Powered Smart Education Platform
 
-EduMind AI is an end-to-end smart education web platform built with Django, SQLite, and Tailwind CSS, designed to combine **Exploratory Data Analysis (EDA)**, **Machine Learning (ML)**, **Deep Learning (DL)**, **Generative AI**, and **Agentic AI** into one connected learning experience for students and teachers.
+EduMind AI is a full-stack smart education platform built with **Django**, **SQLite**, **Tailwind CSS**, **Scikit-learn**, **TensorFlow/Keras**, and the **Google Gemini SDK (`google-genai`)**. It brings together **EDA**, **Machine Learning**, **Deep Learning**, **Generative AI**, and **Agentic AI** into one integrated role-based learning platform for **students** and **teachers**.
 
 ---
 
-## Project Structure (Folder Guide)
+## Core Capabilities
 
-Here is what each folder in the project is for, in simple words:
-
-### Top-Level Folders
-
-- **`config/`** — The main Django project folder. It holds global settings (`settings.py`), main URL routing (`urls.py`), and server entry points (`wsgi.py`, `asgi.py`).
-- **`apps/`** — Contains all the feature modules (Django apps) of the website, organized cleanly by responsibility:
-  - **`apps/accounts/`** — Handles user sign-up, login, logout, student/teacher roles, and profile settings.
-  - **`apps/dashboard/`** — Serves the landing page, student dashboard, teacher dashboard, and individual student detail pages.
-  - **`apps/quizzes/`** — Manages quiz lists, taking quizzes, grading, quiz results, and teacher quiz creation/management.
-  - **`apps/ml/`** — Connects trained scikit-learn Machine Learning models to predict student performance and spot at-risk students.
-  - **`apps/deep_learning/`** — Connects trained TensorFlow/Keras Deep Learning models (such as handwritten answer or document recognition).
-  - **`apps/genai/`** — Powers Generative AI study tools: topic-wise study notes, practice MCQs, simple concept explanations, and summaries.
-  - **`apps/agent/`** — Powers the tool-calling Agentic AI that inspects student data, finds weak topics, and builds a personalized study roadmap and plan.
-- **`templates/`** — Holds all HTML templates rendered by Django:
-  - **`templates/base.html`** — The shared base HTML page with Tailwind CSS configuration, Google Fonts (`Sora` & `Inter`), and dark aurora styling.
-  - **`templates/partials/`** — Reusable HTML pieces shared across pages (like navigation bars, sidebars, footers, and alert messages).
-  - **`templates/<app_name>/`** — One template folder per app (`accounts/`, `dashboard/`, `quizzes/`, `ml/`, `deep_learning/`, `genai/`, `agent/`).
-- **`static/`** — Holds frontend files served directly to the browser:
-  - **`static/css/`** — Custom stylesheets (glassmorphism cards, aurora glows, and base theme styles).
-  - **`static/js/`** — JavaScript files for interactive UI behavior (menus, modals, charts, and dynamic calls).
-  - **`static/images/`** — Images, icons, and illustrations used on the site.
-  - **`static/3d/`** — 3D visual assets or interactive 3D scripts for future UI enhancements.
-- **`notebooks/`** — Jupyter Notebooks for exploring datasets (EDA), cleaning data, and training/evaluating ML and DL models.
-- **`data/`** — Stores datasets used by the AI pipeline:
-  - **`data/raw/`** — Original, untouched datasets as downloaded or collected.
-  - **`data/processed/`** — Cleaned and prepared datasets ready for ML/DL training.
-- **`models/`** — Stores saved, trained Machine Learning (`.joblib`/`.pkl`) and Deep Learning (`.keras`/`.h5`) model files loaded by Django.
-- **`Design/`** — Original UI mockups and design system (`edumind_ai_design_system.md` and HTML references). Kept unchanged as visual reference.
-- **`Docs/`** — Official project brief and exam requirements (`Final Exam.docx`).
-
-### Key Root Files
-
-- **`manage.py`** — Django's command-line tool for running the server, migrations, and management commands.
-- **`requirements.txt`** — List of Python packages needed by the project.
-- **`.env.example`** — Sample environment file showing which secret keys and settings to put in your own `.env` file (never commit `.env`).
-- **`.gitignore`** — Tells Git which files and folders to ignore (such as `.venv/`, `.env`, and `db.sqlite3`).
+1. **Role-Based Web Platform (`apps/accounts/`, `apps/dashboard/`, `apps/quizzes/`)**
+   - Separate Student & Teacher registration, login, role guards, dashboards, and server-timed auto-graded quizzes with weak-topic diagnosis.
+2. **EDA & Machine Learning (`notebooks/01_eda_ml.ipynb`, `apps/ml/`)**
+   - Analyzes `2,000` cleaned synthetic student academic records, trains regression & classification pipelines, and predicts Final Exam Score and At-Risk status directly on dashboards.
+3. **Deep Learning Handwriting Recognition (`notebooks/02_deep_learning.ipynb`, `apps/deep_learning/`)**
+   - Trains a TensorFlow/Keras CNN on EMNIST Letters (`A–D`, `98.97%` test accuracy) and lets students draw on an HTML5 canvas or upload photos to answer quiz MCQs.
+4. **Generative AI Suite (`apps/genai/`)**
+   - Single `google-genai` service layer using `.env` (`GEMINI_API_KEY`, `GEMINI_MODEL`), strict Pydantic structured JSON, `nh3` HTML sanitization, saved study library reopening, and a teacher MCQ review/edit/save studio.
+5. **Agentic AI Diagnostic & Study Planner (`apps/agent/`)**
+   - 6-tool Gemini function-calling workflow (`get_student_performance`, `predict_performance_and_risk`, `find_weak_topics`, `recommend_resources`, `create_study_plan`, `save_study_plan`) with live NDJSON step streaming, database step logging, labeled rule-based fallback, and interactive Study Roadmap task tracking.
 
 ---
 
-## Quick Setup (Phase 1 Skeleton)
+## Quick Setup & Run Commands (Windows PowerShell)
 
-1. **Create and activate the virtual environment** (Windows PowerShell):
+1. **Create and activate a virtual environment**:
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
-
-2. **Install dependencies**:
+2. **Install Python dependencies**:
    ```powershell
    pip install -r requirements.txt
    ```
-
-3. **Configure environment variables**:
-   Copy `.env.example` to `.env` and fill in your own keys (never hardcode API keys in code):
+3. **Configure environment variables** (`.env` is gitignored):
    ```powershell
    Copy-Item .env.example .env
    ```
-
-4. **Run database migrations and start the development server**:
+   Edit `.env` and set `GEMINI_API_KEY=<your-google-ai-studio-key>` and `GEMINI_MODEL=gemini-2.5-flash`.
+4. **Apply database migrations & seed demo data**:
    ```powershell
    python manage.py migrate
-   python manage.py runserver
+   python manage.py seed_demo
    ```
-   Then open `http://127.0.0.1:8000/` in your browser.
+5. **Run the development server & open in browser**:
+   ```powershell
+   python manage.py runserver 127.0.0.1:8000
+   ```
+   Open `http://127.0.0.1:8000/`.
+6. **Run the automated test suite**:
+   ```powershell
+   python manage.py test
+   ```
+
+---
+
+## Seeded Demo Accounts (Synthetic Data)
+
+| Role | Email | Password | Notes |
+| :--- | :--- | :--- | :--- |
+| **Teacher** | `elena.vance@edumind.demo` | `DemoTeacher123!` | Quiz Studio, ML Analytics, OCR Monitor, AI MCQ Studio, Curriculum Agent |
+| **Student (Strong)** | `maya.lin@edumind.demo` | `DemoStudent123!` | High attendance & scores (`Low Risk`, Mastery & Enrichment plan) |
+| **Student (At-Risk)** | `jordan.rivera@edumind.demo` | `DemoStudent123!` | Low exam/quiz trajectory (`High Risk`, Intensive Recovery plan) |
+
+---
+
+## Project Folder Guide
+
+- `config/` — Django project settings (`settings.py`), root URLs (`urls.py`), WSGI/ASGI.
+- `apps/accounts/` — Custom `User` model (`student`/`teacher`), `StudentProfile`, registration, login, role decorators.
+- `apps/dashboard/` — Landing page, student/teacher dashboards, `Subject`, `Topic`, `AcademicRecord`.
+- `apps/quizzes/` — Timed quizzes, `Question`, `Option`, `QuizAttempt`, `AttemptAnswer`, teacher quiz CRUD.
+- `apps/ml/` — Cached scikit-learn `.joblib` prediction service (`predict_student_performance`) & analytics view.
+- `apps/deep_learning/` — Cached Keras CNN loader, image validation/EMNIST preprocessing, `/dl/predict/`, teacher OCR view.
+- `apps/genai/` — Single Gemini API service, student 5-tool AI Study Assistant + DB persistence, teacher MCQ generator.
+- `apps/agent/` — 6-tool Gemini function-calling runner, streaming trace, `AgentRun`/`AgentStep`/`StudyResource`/`StudyPlan`.
+- `templates/` & `static/` — Offline-ready Tailwind CSS (`static/css/tailwind.css`), Three.js/GSAP landing animations, OCR/GenAI/Agent JS.
+- `notebooks/` — `01_eda_ml.ipynb` and `02_deep_learning.ipynb`.
+- `data/` & `models/` — Synthetic CSVs, EMNIST sample letters, saved `.joblib` pipelines, and `.keras` CNN.
+- `Docs/` — Official exam brief plus full setup, architecture, DB diagram, results, agent workflow, limitations, demo script, `.pptx` slides, and Roman Urdu viva Q&As.
+
+See [Docs/Setup_Guide.md](Docs/Setup_Guide.md) for detailed instructions and troubleshooting.

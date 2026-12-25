@@ -144,3 +144,68 @@ class AuthenticationAndRoleAccessTests(TestCase):
         for url in student_urls:
             blocked = self.client.get(url)
             self.assertEqual(blocked.status_code, 403, f'Expected 403 for teacher at {url}')
+
+    def test_duplicate_email_invalid_login_profile_update_and_anon_redirects(self):
+        # Anonymous users are redirected to login across protected endpoints
+        for url_name in [
+            'dashboard:student_dashboard',
+            'dashboard:teacher_dashboard',
+            'quizzes:quiz_list',
+            'ml:analytics',
+            'deep_learning:ocr_grading',
+            'genai:assistant',
+            'agent:workspace',
+            'agent:roadmap',
+        ]:
+            resp = self.client.get(reverse(url_name))
+            self.assertEqual(resp.status_code, 302, f'Expected login redirect for {url_name}')
+
+        # Registering a duplicate email fails cleanly
+        self.client.post(
+            reverse('accounts:register'),
+            {
+                'full_name': 'First User',
+                'email': 'dup@edumind.edu',
+                'password': 'StrongPassword123!',
+                'role': 'student',
+            },
+        )
+        self.client.post(reverse('accounts:logout'))
+        dup_resp = self.client.post(
+            reverse('accounts:register'),
+            {
+                'full_name': 'Second User',
+                'email': 'dup@edumind.edu',
+                'password': 'StrongPassword123!',
+                'role': 'student',
+            },
+        )
+        self.assertEqual(dup_resp.status_code, 200)
+        self.assertContains(dup_resp, 'already exists')
+
+        # Wrong password fails cleanly
+        bad_login = self.client.post(
+            reverse('accounts:login'),
+            {'email': 'dup@edumind.edu', 'password': 'WrongPassword!', 'role': 'student'},
+        )
+        self.assertEqual(bad_login.status_code, 200)
+
+        # Valid student logs in and updates daily_focus_hours & study_goal
+        self.client.post(
+            reverse('accounts:login'),
+            {'email': 'dup@edumind.edu', 'password': 'StrongPassword123!', 'role': 'student'},
+        )
+        prof_resp = self.client.post(
+            reverse('accounts:profile'),
+            {
+                'full_name': 'First User',
+                'email': 'dup@edumind.edu',
+                'academic_track': 'AP STEM',
+                'target_exam_date': 'May 15, 2027',
+                'study_goal': 'Score 90+ in Calc BC',
+                'daily_focus_hours': '3.5',
+            },
+        )
+        self.assertRedirects(prof_resp, reverse('accounts:profile'))
+        updated_user = User.objects.get(email='dup@edumind.edu')
+        self.assertEqual(float(updated_user.daily_focus_hours), 3.5)

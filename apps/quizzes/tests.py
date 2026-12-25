@@ -256,3 +256,26 @@ class Phase3QuizAndDataIsolationTests(TestCase):
         self.assertContains(detail, 'Bob Two')
         self.assertContains(detail, '58.0%')
         self.assertContains(detail, 'At-Risk Prob')
+
+    def test_student_blocked_from_quiz_crud_and_forged_attempt_id(self):
+        quiz = Quiz.objects.create(
+            title='Security Check Quiz',
+            subject=self.subject,
+            created_by=self.teacher_a,
+            time_limit_minutes=15,
+            is_published=True,
+        )
+        q = Question.objects.create(quiz=quiz, topic=self.topic_1, prompt='Q1', points=5, order=1)
+        Option.objects.create(question=q, text='Opt A', is_correct=True, order=1)
+        Option.objects.create(question=q, text='Opt B', is_correct=False, order=2)
+
+        self.client.force_login(self.student_1)
+        self.assertEqual(self.client.post(reverse('quizzes:quiz_create'), {'title': 'Hack'}).status_code, 403)
+        self.assertEqual(self.client.post(reverse('quizzes:quiz_delete', args=[quiz.id])).status_code, 403)
+
+        # Student 1 creates an attempt; Student 2 cannot submit using Student 1's attempt_id
+        self.client.get(reverse('quizzes:quiz_take', args=[quiz.id]))
+        s1_att = QuizAttempt.objects.get(student=self.student_1, quiz=quiz)
+        self.client.force_login(self.student_2)
+        forged = self.client.post(reverse('quizzes:quiz_take', args=[quiz.id]), {'attempt_id': s1_att.id})
+        self.assertEqual(forged.status_code, 404)

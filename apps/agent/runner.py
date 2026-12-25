@@ -9,6 +9,7 @@ from apps.accounts.models import StudentProfile
 from apps.genai.services import (
     GenAIServiceError,
     create_gemini_client,
+    generate_content_with_failover,
     map_gemini_exception,
     sanitize_plain_text,
 )
@@ -331,18 +332,26 @@ def stream_agent_workflow(
     contents = [types.Content(role='user', parts=[types.Part.from_text(text=clean_goal)])]
     step_count = 0
     latest_outputs = {}
+    current_model = model_name
 
     try:
         while step_count < MAX_AGENT_STEPS:
-            response = client.models.generate_content(
-                model=model_name,
+            response, active_model = generate_content_with_failover(
+                client,
+                current_model,
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=SYSTEM_INSTRUCTION,
                     tools=[AGENT_TOOL_DECLARATIONS],
                     temperature=0.2,
                 ),
+                # Stay pinned to the winning model after Turn 1 so Gemini thought_signatures stay valid.
+                allow_failover=(step_count == 0),
             )
+            current_model = active_model
+            if active_model != run.model_name:
+                run.model_name = active_model
+                run.save(update_fields=['model_name'])
 
             fn_calls = getattr(response, 'function_calls', None) or []
             if not fn_calls:

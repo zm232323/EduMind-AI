@@ -18,7 +18,8 @@ from google.genai import types
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 
-DEFAULT_TIMEOUT_MS = 45_000
+DEFAULT_TIMEOUT_MS = 35_000
+FALLBACK_GEMINI_MODELS = ('gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.5-flash')
 ALLOWED_HTML_TAGS = {'h3', 'h4', 'p', 'br', 'strong', 'em', 'code', 'ul', 'ol', 'li'}
 
 _PLACEHOLDER_KEYS = {
@@ -46,7 +47,8 @@ class GenAIServiceError(Exception):
 def sanitize_plain_text(value: str) -> str:
     """Strip any raw HTML tags and normalize whitespace for safe storage/display."""
     cleaned = nh3.clean(str(value or ''), tags=set())
-    return cleaned.strip()
+    # Decode nh3's ampersand entity so plain-text titles stay clean before Django auto-escaping.
+    return cleaned.replace('&amp;', '&').strip()
 
 
 def sanitize_html_fragment(html_fragment: str) -> str:
@@ -274,6 +276,12 @@ def map_gemini_exception(exc: Exception) -> GenAIServiceError:
                 504,
                 'The AI request timed out. Please try again with a shorter prompt.',
             )
+        if status_code == 503 or 'unavailable' in err_text or 'high demand' in err_text:
+            return GenAIServiceError(
+                'unavailable',
+                503,
+                'The Gemini service is temporarily busy. Please try again in a moment.',
+            )
         return GenAIServiceError(
             'api_error',
             502,
@@ -296,8 +304,58 @@ def _create_client(api_key: str) -> genai.Client:
     """Create a configured google-genai Client with a bounded HTTP timeout."""
     return genai.Client(
         api_key=api_key,
-        http_options=types.HttpOptions(timeout=DEFAULT_TIMEOUT_MS),
+        http_options=types.HttpOptions(
+            timeout=DEFAULT_TIMEOUT_MS,
+            retry_options=types.HttpRetryOptions(attempts=2, initial_delay=1.0),
+        ),
     )
+
+
+def _is_model_failover_eligible(exc: Exception) -> bool:
+    """Return True when a model error is due to outage, deadline timeout, per-model quota, or deprecation."""
+    if isinstance(exc, (TimeoutError, httpx2.TimeoutException)):
+        return True
+    if isinstance(exc, genai_errors.APIError):
+        code = getattr(exc, 'code', None)
+        msg = str(exc).lower()
+        if code in (404, 408, 429, 500, 503, 504):
+            return True
+        if any(tok in msg for tok in ('deadline_exceeded', 'unavailable', 'not_found', 'high demand', 'timeout', 'resource_exhausted')):
+            return True
+    return False
+
+
+def generate_content_with_failover(
+    client: genai.Client,
+    primary_model: str,
+    *,
+    contents,
+    config: types.GenerateContentConfig,
+    allow_failover: bool = True,
+) -> tuple[object, str]:
+    """Call primary_model from .env first; optionally fail over to healthy Flash models on 503/504/404."""
+    candidates = [primary_model]
+    if allow_failover:
+        for fb in FALLBACK_GEMINI_MODELS:
+            if fb != primary_model:
+                candidates.append(fb)
+
+    last_exc = None
+    for idx, candidate in enumerate(candidates):
+        try:
+            response = client.models.generate_content(
+                model=candidate,
+                contents=contents,
+                config=config,
+            )
+            return response, candidate
+        except Exception as exc:
+            last_exc = exc
+            has_next = idx < (len(candidates) - 1)
+            if has_next and _is_model_failover_eligible(exc):
+                continue
+            raise
+    raise last_exc
 
 
 def _generate_structured(prompt: str, schema_cls: type[BaseModel], system_instruction: str) -> tuple[BaseModel, str]:
@@ -306,8 +364,9 @@ def _generate_structured(prompt: str, schema_cls: type[BaseModel], system_instru
     client = _create_client(api_key)
 
     try:
-        response = client.models.generate_content(
-            model=model_name,
+        response, used_model = generate_content_with_failover(
+            client,
+            model_name,
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
@@ -316,44 +375,8 @@ def _generate_structured(prompt: str, schema_cls: type[BaseModel], system_instru
                 temperature=0.4,
             ),
         )
-    except genai_errors.APIError as exc:
-        status_code = getattr(exc, 'code', None)
-        err_text = str(exc).lower()
-        if status_code == 429 or 'resource_exhausted' in err_text or 'rate' in err_text:
-            raise GenAIServiceError(
-                'rate_limit',
-                429,
-                'The Gemini API rate limit was reached. Please wait a moment and try again.',
-            ) from exc
-        if status_code in (401, 403) or 'api_key' in err_text or 'permission' in err_text:
-            raise GenAIServiceError(
-                'invalid_key',
-                503,
-                'Gemini API authentication failed. Verify GEMINI_API_KEY in your .env file.',
-            ) from exc
-        if status_code in (408, 504) or 'deadline' in err_text or 'timeout' in err_text:
-            raise GenAIServiceError(
-                'timeout',
-                504,
-                'The AI request timed out. Please try again with a shorter prompt.',
-            ) from exc
-        raise GenAIServiceError(
-            'api_error',
-            502,
-            'The Gemini service returned an unexpected error. Please try again shortly.',
-        ) from exc
-    except (TimeoutError, httpx2.TimeoutException) as exc:
-        raise GenAIServiceError(
-            'timeout',
-            504,
-            'Connection to the Gemini API timed out. Please try again.',
-        ) from exc
     except Exception as exc:
-        raise GenAIServiceError(
-            'api_error',
-            502,
-            'Unable to reach the Gemini service right now. Please check your network and try again.',
-        ) from exc
+        raise map_gemini_exception(exc) from exc
 
     parsed = getattr(response, 'parsed', None)
     try:
@@ -373,7 +396,7 @@ def _generate_structured(prompt: str, schema_cls: type[BaseModel], system_instru
             'The AI returned a malformed or incomplete response. Please try generating again.',
         ) from exc
 
-    return validated, model_name
+    return validated, used_model
 
 
 # ---------------------------------------------------------------------------

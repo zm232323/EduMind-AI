@@ -108,7 +108,7 @@ MODELS_DIR = BASE_DIR / 'models'
 
 # Generative AI configuration (loaded from .env; never hardcode keys)
 GEMINI_API_KEY = os.getenv('GEMINI_API_KEY') or os.getenv('GENAI_API_KEY', '')
-GEMINI_MODEL = os.getenv('GEMINI_MODEL') or os.getenv('GENAI_MODEL', 'gemini-2.5-flash')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL') or os.getenv('GENAI_MODEL', 'gemini-3.1-flash-lite')
 GENAI_API_KEY = GEMINI_API_KEY
 GENAI_MODEL = GEMINI_MODEL
 
